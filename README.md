@@ -40,6 +40,8 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 - [Operar UFM y sus carpetas](docs/ingestion-local.md).
 - [F005: motor OpenAI y metadatos](docs/features/F005-procesamiento-ia-proposal.md).
 - [Configurar y consultar metadatos](docs/processing-local.md).
+- [F008 propuesta: empezar consumo real de IA](docs/features/F008-ia-real-piloto-proposal.md).
+- [F009 propuesta: clasificación archivística, confianza y Excel](docs/features/F009-clasificacion-archivistica-proposal.md).
 - [Contrato OpenAPI actual](docs/api/F005-openapi.json).
 - [Contrato de la entrega F003](docs/api/F003-openapi.json).
 - [Desarrollo y verificación local](docs/development.md).

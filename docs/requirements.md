@@ -25,6 +25,14 @@ Este documento registra requisitos; no acredita funcionalidades implementadas.
 | R16 | Guardar los secretos operativos en el `.env` de la raíz, excluido de Git. `.env.example` solo documenta nombres y valores ficticios/vacíos. Los certificados y claves TLS siguen en archivos protegidos referenciados desde la configuración. |
 | R17 | Usar cuentas locales administradas por el superusuario. F003 implementa y verifica localmente sesiones revocables, permisos, auditoría y esquema PostgreSQL por TLS. |
 | R18 | F005 consolida motor OpenAI con API key en .env, perfiles versionados, resultados completos y gestión auditada de fallidos. Aprobada el 2026-11-26. Pruebas sintéticas, sin inferencia de pago; consumidor Linux en FINAL. |
+| R19 | Prioridad institucional de personas/autores y distinción de roles. El sentido de la prioridad y la lista concreta están por aclarar. |
+| R20 | Clasificar cartas y subtipos (presentación, Navidad), artículos y otras agrupaciones. Definir el caso con/sin columna de Guatemala y conservar las características documentales pertinentes. |
+| R21 | Consultar referencias identificadas por tipo mediante un índice vectorial para ayudar a clasificar y hallar relaciones. El backend y el corpus deben concretarse. |
+| R22 | Configurar metadatos mediante perfiles/prompts según clase documental y exportar a Excel por los grupos acordados. |
+| R23 | Mostrar confianza alto/medio/bajo con causa de coincidencia clara, ambigua o no encontrada, en resultados, Excel y registro maestro. El cálculo detallado es propuesta de F009. |
+| R24 | Mantener un registro maestro de todo lo procesado y su historia, sujeto a permisos, además de los Excel por grupo. |
+| R25 | Comenzar consumo real de OpenAI. Se propone F008 de piloto aislado; adelantar Linux/Docker, presupuesto y conjunto requieren decisión. Las pruebas automáticas siguen sin consumo de pago. |
+| R26 | Usar un perfil archivístico institucional compatible con estándares de descripción, autoridades y relaciones; no basta clasificar visualmente ni añadir un nombre de norma. |
 
 El superusuario de la aplicación no implica permisos de administrador del sistema,
 de Docker o de PostgreSQL. El acceso a documentos y reportes deberá considerar el
@@ -83,6 +91,8 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F005 — Procesamiento OpenAI aprobado | [Entrega consolidada](features/F005-procesamiento-ia-proposal.md): motor PDF, perfiles, metadatos, recuperación y fallidos implementados con pruebas sintéticas. Cuenta/datos reales y worker Linux conservan verificaciones posteriores. |
 | F006 — Metadatos configurables | Perfiles y esquema versionados incluidos en F005. |
 | F007 — Resultados y operación | Consulta y acciones auditadas sobre fallidos incluidas en F005. Dashboard/reportes avanzados posteriores. |
+| F008 — Piloto real (propuesto) | [Entorno aislado](features/F008-ia-real-piloto-proposal.md) para consumir OpenAI con worker Linux. Requiere decidir el adelanto de Docker/parte de FINAL y presupuesto. |
+| F009 — Clasificación archivística (propuesta) | [Flujo conjunto](features/F009-clasificacion-archivistica-proposal.md): autoridades/prioridad, tipos/subtipos/facetas, referencias vectoriales, confianza, Excel y maestro. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 
 La base técnica y F002/F002B/F003/F004A/F004B/F005 están aprobadas; las entregas siguientes

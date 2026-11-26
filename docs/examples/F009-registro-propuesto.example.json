@@ -1,0 +1,95 @@
+{
+  "example_only": true,
+  "schema_status": "proposal_not_compatible_with_F005_import",
+  "document_code": "DEMO009",
+  "fonds": "UFM",
+  "classification": {
+    "document_type": "carta",
+    "document_subtype": "navidad",
+    "presentation": "hoja_suelta",
+    "recording_techniques": [
+      "manuscrito"
+    ],
+    "guatemala_column": {
+      "value": null,
+      "state": "definition_pending"
+    }
+  },
+  "reference_match": {
+    "state": "clara",
+    "confidence": "alto",
+    "reference_ids": [
+      "REF-DEMO-CARTA-01"
+    ],
+    "reason": "Ejemplo ficticio de tipología validada; no prueba quién escribió este PDF."
+  },
+  "authorship": {
+    "principal_author": null,
+    "state": "ambiguo",
+    "confidence": "medio",
+    "reason": "El documento ficticio dice A. Pérez; dos autoridades coinciden con esa variante.",
+    "literal": "A. Pérez",
+    "pages": [
+      1
+    ],
+    "candidates": [
+      {
+        "authority_id": "DEMO-P-001",
+        "authorized_name": "Ana Pérez (persona ficticia)",
+        "role": "autor_posible",
+        "institutional_priority": 1
+      },
+      {
+        "authority_id": "DEMO-P-002",
+        "authorized_name": "Alberto Pérez (persona ficticia)",
+        "role": "autor_posible",
+        "institutional_priority": 2
+      }
+    ],
+    "priority_applied": false,
+    "priority_reason": "La prioridad no resuelve por sí sola la identidad del firmante."
+  },
+  "fields": {
+    "date": {
+      "value": "1947-12",
+      "literal": "diciembre de 1947",
+      "format": "EDTF",
+      "precision": "month",
+      "state": "presente",
+      "source": "documento",
+      "pages": [
+        1
+      ],
+      "confidence": "alto",
+      "reason": "Mes y año explícitos en este ejemplo sintético; día no consignado."
+    },
+    "recipient": {
+      "value": null,
+      "state": "ilegible",
+      "source": "documento",
+      "pages": [
+        1
+      ],
+      "confidence": "bajo",
+      "reason": "La zona del destinatario del ejemplo no permite una lectura sustentada."
+    }
+  },
+  "quality": {
+    "global_confidence": "medio",
+    "rule": "ejemplo_politica_criticos_v1",
+    "calibrated_probability": false,
+    "reason": "Autoría principal ambigua, aunque la tipología tiene coincidencia clara."
+  },
+  "provenance": {
+    "profile_version": "DEMO-v2",
+    "authority_policy_version": "DEMO-autores-v1",
+    "reference_corpus_version": "DEMO-corpus-v1",
+    "model": "to_be_captured_at_execution",
+    "api_called": false
+  },
+  "notes": [
+    "Todos los datos son ficticios y solo ilustran el contrato propuesto.",
+    "Esta referencia no se carga en producción ni describe una función implementada.",
+    "Si no hay referencia, reference_match.confidence debe ser bajo y state no_encontrada; conservar la confianza de cada campo por separado."
+  ]
+}

@@ -97,3 +97,31 @@ F005A/ADR 0008 se conservan sustituidos sin implementar.
 - Docker y worker Linux siguen en la feature final, sin consumidor Windows alternativo.
 
 Sin envío de PDF ni llamadas de pago durante estas pruebas. Clave solo en `.env`.
+
+## Actualización: IA real y clasificación archivística, 2026-11-26
+
+El responsable pidió iniciar consumo real y ampliar autores, tipos, búsqueda por
+referencias, confianza y Excel/registro maestro. Requisitos recibidos R19–R26.
+Las propuestas [F008](features/F008-ia-real-piloto-proposal.md),
+[F009](features/F009-clasificacion-archivistica-proposal.md) y
+[ADR 0010](decisions/0010-clasificacion-archivistica-proposal.md) son concretas pero
+no están implementadas ni convierten decisiones nuevas en aprobadas.
+
+- Adelantar Docker/Linux para un piloto aislado, o conservar su orden FINAL. Se
+  propone el piloto para habilitar IA real sin consumir el backlog operativo.
+- Presupuesto y documentos del primer lote real; primer envío recomendado ficticio.
+  No pedir la clave en chat. Las pruebas automatizadas permanecen simuladas.
+- Qué significa prioridad: autor principal, orden de procesamiento o ambos; lista,
+  variantes y reglas de empate. Se consultó al responsable.
+- Corpus de ejemplos, índice vectorial y plantillas Excel existentes o por crear.
+  Se consultó; backend propuesto pgvector, alternativa OpenAI Vector Stores.
+- Definición institucional de «columna de Guatemala». Se consultó; no inferir su significado.
+- Perfil de aplicación archivístico y cuadro de clasificación, nivel de unidad,
+  reglas de autores y campos por tipo/subtipo; revisión del responsable archivístico.
+- Esquema/ámbitos/grants de autoridades, referencias, confianza y exportación.
+- Excel por vistas que pueden superponerse o grupo principal exclusivo; alcance
+  de maestro y futuras unidades múltiples dentro de un PDF.
+
+Solicitud de IA real no significa que el worker ya esté habilitado ni que puedan
+enviarse documentos institucionales no identificados. Esta actualización solo
+registra planificación; no cambia .env, servicios, confianza, base ni secretos.
