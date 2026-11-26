@@ -1,3 +1,4 @@
+import { ProcessingApi } from "./processing";
 import type {
     AuditEntry,
     Readiness,
@@ -148,6 +149,9 @@ function intakeEvent(value: unknown): IntakeEvent {
 
 /** Same-origin, verified HTTPS only. The browser keeps HttpOnly cookies; no token storage. */
 export class IdentityApi {
+    readonly processing = new ProcessingApi((path, method, body, signal) =>
+        this.request(path, method, body, signal),
+    );
     constructor(private readonly unauthorized: () => void = () => {}) {}
     private async request(
         path: string,

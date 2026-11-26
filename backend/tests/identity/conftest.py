@@ -20,6 +20,8 @@ def new_environment() -> tuple:
     settings = settings.model_copy(
         update={
             "db_name": "document_platform_test_" + uuid4().hex[:16],
+            "ai_enabled": False,
+            "ai_api_key": None,
             "tls_ca_file": settings.tls_ca_file.resolve(),
         }
     )

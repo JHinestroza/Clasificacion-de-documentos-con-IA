@@ -162,6 +162,35 @@ def initialize_database(settings: DatabaseAdminSettings) -> None:
         connection.execute(
             sql.SQL("GRANT SELECT,INSERT,DELETE ON ingestion.user_fonds TO {}").format(role_name)
         )
+    with connect_database(settings, admin=True) as connection:
+        role_name = sql.Identifier(settings.db_user)
+        connection.execute("REVOKE ALL ON SCHEMA processing FROM PUBLIC")
+        connection.execute("REVOKE ALL ON ALL TABLES IN SCHEMA processing FROM PUBLIC")
+        connection.execute(sql.SQL("REVOKE ALL ON SCHEMA processing FROM {}").format(role_name))
+        connection.execute(
+            sql.SQL("REVOKE ALL ON ALL TABLES IN SCHEMA processing FROM {}").format(role_name)
+        )
+        connection.execute(sql.SQL("GRANT USAGE ON SCHEMA processing TO {}").format(role_name))
+        for table in ("profiles", "results"):
+            connection.execute(
+                sql.SQL("GRANT SELECT,INSERT ON processing.{} TO {}").format(
+                    sql.Identifier(table), role_name
+                )
+            )
+        for table in (
+            "assignments",
+            "executions",
+            "provider_calls",
+            "locations",
+            "file_moves",
+            "failures",
+            "outbox",
+        ):
+            connection.execute(
+                sql.SQL("GRANT SELECT,INSERT,UPDATE ON processing.{} TO {}").format(
+                    sql.Identifier(table), role_name
+                )
+            )
     with connect_database(settings) as connection:
         connection.execute("SELECT id FROM identity.users LIMIT 1")
 

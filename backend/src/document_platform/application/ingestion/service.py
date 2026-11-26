@@ -285,6 +285,11 @@ class IngestionService:
             "failed",
             "pending_publish",
             "queued",
+            "running",
+            "waiting",
+            "finalizing",
+            "succeeded",
+            "blocked",
         }:
             raise IdentityError("Invalid filter")
 

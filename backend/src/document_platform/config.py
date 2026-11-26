@@ -6,7 +6,7 @@ import ssl
 from collections.abc import Mapping
 from ipaddress import ip_address
 from pathlib import Path
-from typing import Any, Self
+from typing import Any, Literal, Self
 
 from dotenv.parser import parse_stream
 from pydantic import (
@@ -101,6 +101,37 @@ class Settings(BaseSettings):
     intake_batch_limit: int = Field(default=1000, ge=1, le=10000)
     dependency_timeout_seconds: int = Field(default=3, ge=2, le=10)
     log_level: str = Field(default="INFO", pattern=r"^(DEBUG|INFO|WARNING|ERROR|CRITICAL)$")
+
+    ai_enabled: bool = False
+    ai_provider: Literal["openai"] = "openai"
+    ai_model: str = Field(
+        default="gpt-5.4-mini-2026-03-17", pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+    )
+    ai_api_key: SecretStr | None = Field(default=None, repr=False, exclude=True)
+    ai_timeout_seconds: int = Field(default=120, ge=2, le=300)
+    ai_lease_seconds: int = Field(default=600, ge=120, le=3600)
+    ai_fragment_bytes: int = Field(default=10_000_000, ge=1000, le=40_000_000)
+    ai_fragment_pages: int = Field(default=25, ge=1, le=500)
+    ai_max_fragments: int = Field(default=20, ge=1, le=200)
+    ai_max_calls: int = Field(default=24, ge=1, le=500)
+    ai_max_output_tokens: int = Field(default=8192, ge=512, le=32768)
+
+    @field_validator("ai_api_key", mode="before")
+    @classmethod
+    def optional_ai_secret(cls, value: Any) -> Any:
+        return None if value == "" else value
+
+    @model_validator(mode="after")
+    def validate_ai(self) -> Self:
+        if self.ai_api_key is not None:
+            raw = self.ai_api_key.get_secret_value()
+            if not raw or len(raw) > 4096 or any(c.isspace() or c == "\0" for c in raw):
+                raise ValueError("Invalid AI credential")
+        if self.ai_enabled and self.ai_api_key is None:
+            raise ValueError("AI enabled requires its credential")
+        if self.ai_lease_seconds <= self.ai_timeout_seconds + 30:
+            raise ValueError("AI lease must exceed its network deadline")
+        return self
 
     auth_allowed_origins: tuple[str, ...] = ("https://localhost:8443", "https://127.0.0.1:8443")
     auth_idle_seconds: int = Field(default=1800, ge=60, le=86400)

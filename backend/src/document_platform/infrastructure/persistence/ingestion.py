@@ -90,30 +90,33 @@ class IngestionRepository(IdentityRepository):
 
     def batch(self, batch_id: UUID) -> Record | None:
         row = self.connection.execute(
-            "SELECT * FROM ingestion.batches WHERE id=%s", (batch_id,)
+            "SELECT * FROM ingestion.batches WHERE id=%s",
+            (batch_id,),
         ).fetchone()
         if row is not None:
             row["counts"] = {
                 r["state"]: r["n"]
                 for r in self.connection.execute(
-                    (
-                        "SELECT CASE WHEN i.state='admitted' THEN j.state ELSE i.state END"
-                        " AS state,count(*) AS n\n"
-                        "              FROM ingestion.intake_items i LEFT JOIN "
-                        "ingestion.documents d ON d.item_id=i.id\n"
-                        "              LEFT JOIN ingestion.jobs j ON j.document_id=d.id "
-                        "WHERE i.batch_id=%s GROUP BY 1"
-                    ),
+                    """SELECT CASE WHEN i.state='admitted' THEN
+                    COALESCE(NULLIF(e.state,'pending'),j.state) ELSE i.state END AS state,
+                    count(*) AS n FROM ingestion.intake_items i
+                    LEFT JOIN ingestion.documents d ON d.item_id=i.id
+                    LEFT JOIN LATERAL (SELECT id,state FROM ingestion.jobs
+                        WHERE document_id=d.id ORDER BY attempt DESC LIMIT 1) j ON true
+                    LEFT JOIN processing.executions e ON e.job_id=j.id
+                    WHERE i.batch_id=%s GROUP BY 1""",
                     (batch_id,),
                 ).fetchall()
             }
             blocked = self.connection.execute(
-                (
-                    "SELECT count(*) AS n FROM ingestion.outbox o JOIN ingestion.jobs "
-                    "j ON j.id=o.job_id JOIN ingestion.documents d ON "
-                    "d.id=j.document_id JOIN ingestion.intake_items i ON "
-                    "i.id=d.item_id WHERE i.batch_id=%s AND o.state='blocked'"
-                ),
+                """SELECT count(*) AS n FROM (
+                    SELECT job_id,state FROM ingestion.outbox
+                    UNION ALL SELECT job_id,state FROM processing.outbox
+                ) o JOIN ingestion.jobs j ON j.id=o.job_id
+                JOIN ingestion.documents d ON d.id=j.document_id
+                JOIN ingestion.intake_items i ON i.id=d.item_id
+                WHERE i.batch_id=%s AND o.state='blocked' AND j.attempt=(
+                    SELECT max(j2.attempt) FROM ingestion.jobs j2 WHERE j2.document_id=d.id)""",
                 (batch_id,),
             ).fetchone()
             assert blocked is not None
@@ -121,31 +124,28 @@ class IngestionRepository(IdentityRepository):
         return row
 
     def items(
-        self, batch_id: UUID, limit: int, offset: int, search: str, state: str
+        self,
+        batch_id: UUID,
+        limit: int,
+        offset: int,
+        search: str,
+        state: str,
     ) -> list[Record]:
+        escaped = "%" + search.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
         return self.connection.execute(
-            (
-                "SELECT "
-                "i.id,i.original_name,i.code,i.state,i.reason,i.size_bytes,i.sha256,i.pages,i.created_at,"
-                "\n"
-                "          j.state AS job_state FROM ingestion.intake_items i\n"
-                "          LEFT JOIN ingestion.documents d ON d.item_id=i.id LEFT "
-                "JOIN ingestion.jobs j ON j.document_id=d.id\n"
-                "          WHERE i.batch_id=%s AND (%s='' OR i.original_name ILIKE"
-                " %s ESCAPE '!')\n"
-                "          AND (%s='' OR i.state=%s OR j.state=%s)\n"
-                "          ORDER BY i.created_at,i.id LIMIT %s OFFSET %s"
-            ),
-            (
-                batch_id,
-                search,
-                "%" + search.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%",
-                state,
-                state,
-                state,
-                limit,
-                offset,
-            ),
+            """SELECT i.id,i.original_name,i.code,i.state,
+            COALESCE(e.reason,i.reason) AS reason,i.size_bytes,i.sha256,i.pages,i.created_at,
+            COALESCE(NULLIF(e.state,'pending'),j.state) AS job_state
+            FROM ingestion.intake_items i
+            LEFT JOIN ingestion.documents d ON d.item_id=i.id
+            LEFT JOIN LATERAL (SELECT id,state FROM ingestion.jobs
+                WHERE document_id=d.id ORDER BY attempt DESC LIMIT 1) j ON true
+            LEFT JOIN processing.executions e ON e.job_id=j.id
+            WHERE i.batch_id=%s AND (%s='' OR i.original_name ILIKE %s ESCAPE '!')
+            AND (%s='' OR i.state=%s OR COALESCE(NULLIF(e.state,'pending'),j.state)=%s
+                 OR (%s='failed' AND e.state='blocked'))
+            ORDER BY i.created_at,i.id LIMIT %s OFFSET %s""",
+            (batch_id, search, escaped, state, state, state, state, limit, offset),
         ).fetchall()
 
     def events(self, batch_id: UUID, limit: int, offset: int) -> list[Record]:
@@ -456,6 +456,15 @@ class IngestionRepository(IdentityRepository):
                 "          WHERE o.job_id=j.id AND i.batch_id=%s AND "
                 "o.state='blocked'"
             ),
+            (batch_id,),
+        )
+
+        self.connection.execute(
+            """UPDATE processing.outbox o SET state='pending',attempts=0,
+            available_at=now(),lease_until=NULL,reason=NULL
+            FROM ingestion.jobs j JOIN ingestion.documents d ON d.id=j.document_id
+            JOIN ingestion.intake_items i ON i.id=d.item_id
+            WHERE o.job_id=j.id AND i.batch_id=%s AND o.state='blocked'""",
             (batch_id,),
         )
 

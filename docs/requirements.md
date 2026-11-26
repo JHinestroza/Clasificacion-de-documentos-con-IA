@@ -24,6 +24,7 @@ Este documento registra requisitos; no acredita funcionalidades implementadas.
 | R15 | El responsable confirma cifrado en las ubicaciones actuales de datos. La cobertura de futuros volúmenes, respaldos y servidor se verificará antes del despliegue con documentos reales. Esta confirmación no es una auditoría técnica del host. |
 | R16 | Guardar los secretos operativos en el `.env` de la raíz, excluido de Git. `.env.example` solo documenta nombres y valores ficticios/vacíos. Los certificados y claves TLS siguen en archivos protegidos referenciados desde la configuración. |
 | R17 | Usar cuentas locales administradas por el superusuario. F003 implementa y verifica localmente sesiones revocables, permisos, auditoría y esquema PostgreSQL por TLS. |
+| R18 | F005 consolida motor OpenAI con API key en .env, perfiles versionados, resultados completos y gestión auditada de fallidos. Aprobada el 2026-11-26. Pruebas sintéticas, sin inferencia de pago; consumidor Linux en FINAL. |
 
 El superusuario de la aplicación no implica permisos de administrador del sistema,
 de Docker o de PostgreSQL. El acceso a documentos y reportes deberá considerar el
@@ -79,12 +80,12 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F003 — Usuarios y permisos | Cuentas locales, sesiones revocables, permisos y auditoría implementados y verificados con PostgreSQL TLS nativo Windows. |
 | F004A — Portal React | Portal React de acceso, cuentas, permisos y auditoría verificado en navegador por HTTPS con confianza autorizada para Usuario. |
 | F004B — Ingreso por carpetas (verificado) | [Alcance aprobado para UFM](features/F004B-ingestion-carpetas-proposal.md): carpeta por fondo, ingreso recuperable, estados e historial y publicación RabbitMQ. |
-| F005 — Procesamiento por IA (consolidación propuesta) | [Entrega conjunta](features/F005-procesamiento-ia-proposal.md): PDF por API, perfiles, metadatos validados, recuperación y fallidos. OpenAI elegido; tratamiento/esquema pendientes. Worker Linux en la feature final. |
-| F006 — Metadatos configurables | Se propone incluir perfiles y esquema versionados en F005 consolidada. |
-| F007 — Resultados y operación | Se propone incluir consulta de metadatos y acciones auditadas sobre fallidos en F005. Dashboard/reportes avanzados posteriores. |
+| F005 — Procesamiento OpenAI aprobado | [Entrega consolidada](features/F005-procesamiento-ia-proposal.md): motor PDF, perfiles, metadatos, recuperación y fallidos implementados con pruebas sintéticas. Cuenta/datos reales y worker Linux conservan verificaciones posteriores. |
+| F006 — Metadatos configurables | Perfiles y esquema versionados incluidos en F005. |
+| F007 — Resultados y operación | Consulta y acciones auditadas sobre fallidos incluidas en F005. Dashboard/reportes avanzados posteriores. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 
-La base técnica y F002/F002B/F003/F004A/F004B están aprobadas; las entregas siguientes
+La base técnica y F002/F002B/F003/F004A/F004B/F005 están aprobadas; las entregas siguientes
 requieren su propio alcance.
 El dashboard y los reportes avanzados
 se planificarán después. Las funciones de seguridad, historial y recuperación
@@ -104,9 +105,9 @@ admisión iniciada y conserva pendientes. React o Vue autorizado; F004A adopta R
 
 ## Solicitud del 2026-11-26 — agrupar procesamiento y metadatos
 
-El responsable pide revisar más requisitos por entrega y usar una API key en el
-`.env` para que el motor examine el PDF y extraiga metadatos. Se prepara
-[F005 consolidada](features/F005-procesamiento-ia-proposal.md), que reemplaza la
-propuesta F005A sin implementar. El responsable eligió OpenAI en esta conversación. Pendientes: tratamiento real de
-datos y aprobación del esquema/permisos e integración descritos. Modelo inicial
-propuesto configurable. No se cambia la decisión Docker final.
+El responsable pidió agrupar requisitos y eligió OpenAI con clave en el .env.
+Aprobó [F005 consolidada](features/F005-procesamiento-ia-proposal.md) mediante
+«Continuemos»: esquema/grants, perfiles, límites, portal y pruebas sintéticas están
+autorizados. Se implementa esa entrega y se conserva F005A como antecedente sin
+implementar. Pendientes: condiciones de la cuenta, tratamiento y calidad con datos
+reales autorizados, y despliegue/consumidor Linux de FINAL.

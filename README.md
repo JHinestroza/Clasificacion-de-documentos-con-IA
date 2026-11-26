@@ -7,8 +7,9 @@ El backend local dispone de HTTPS, cuentas locales, permisos y auditoría persis
 en PostgreSQL con TLS. RabbitMQ está integrado por AMQPS. F004A incorpora un portal React
 para cuentas y auditoría. F004B añade ingreso por carpetas para UFM, lotes con
 controles, movimientos recuperables, estados e historial y publicación por AMQPS.
-La extracción de texto y los metadatos siguen pendientes.
-Docker se ha diferido a una feature final.
+F005 incorpora el motor OpenAI, perfiles versionados, consulta de metadatos y gestión
+de fallidos con pruebas sintéticas. Docker y el consumidor Celery Linux siguen en
+la feature final; la cola operativa todavía no se procesa automáticamente.
 
 ## Desarrollo por features
 
@@ -37,7 +38,9 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 - [Compilar y utilizar el portal](docs/react-portal.md).
 - [F004B: ingreso recuperable por carpetas](docs/features/F004B-ingestion-carpetas-proposal.md).
 - [Operar UFM y sus carpetas](docs/ingestion-local.md).
-- [Contrato OpenAPI actual](docs/api/F004B-openapi.json).
+- [F005: motor OpenAI y metadatos](docs/features/F005-procesamiento-ia-proposal.md).
+- [Configurar y consultar metadatos](docs/processing-local.md).
+- [Contrato OpenAPI actual](docs/api/F005-openapi.json).
 - [Contrato de la entrega F003](docs/api/F003-openapi.json).
 - [Desarrollo y verificación local](docs/development.md).
 - [Arquitectura y patrones actuales](docs/architecture.md).
@@ -69,5 +72,6 @@ volcados de base de datos al repositorio. Las pruebas utilizarán datos sintéti
 Consultar [Ingreso local — UFM](docs/ingestion-local.md). Arrancar API y proceso
 de ingreso, depositar PDF completos en `.local/documents/UFM/incoming` y pulsar
 **Iniciar lote** en [el portal HTTPS](https://localhost:8443/#ingreso). `En cola`
-no equivale a metadatos completados; `success` se reserva para esa etapa futura.
+no equivale a metadatos completados. F005 verifica el motor con un arnés sintético;
+el consumidor automático Linux queda en FINAL. Consultar [procesamiento](docs/processing-local.md).
 El ayudante de depósito prepara `.part` y publica `.pdf` sin sobrescribir archivos.

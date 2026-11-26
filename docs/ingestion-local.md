@@ -2,8 +2,9 @@
 
 F004B recibe PDF desde una carpeta, conserva su historia y publica trabajos por
 AMQPS. El documento admitido queda **En cola**, físicamente en `processing`.
-La extracción de texto, los metadatos y las acciones de reencolar/retirar fallidos
-se entregarán después. `success` está reservado a metadatos terminados.
+[F005](processing-local.md) implementa el motor OpenAI, los metadatos y las acciones
+de reprocesar/retirar fallidos. `success` exige metadatos terminados. El consumidor
+automático Celery Linux sigue en FINAL; el proceso de ingreso no hace inferencias.
 
 ## Arranque habitual
 

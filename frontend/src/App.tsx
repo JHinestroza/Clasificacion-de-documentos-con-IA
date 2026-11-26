@@ -16,11 +16,13 @@ import { Home } from "./pages/Home";
 import { UsersPage } from "./pages/Users";
 import { AuditPage } from "./pages/Audit";
 import { IntakePage } from "./pages/Intake";
+import { ProcessingPage } from "./pages/Processing";
 import { AccountPage } from "./pages/Account";
 
 const labels: Record<string, string> = {
     inicio: "Inicio",
     ingreso: "Ingreso de documentos",
+    procesamiento: "Documentos y metadatos",
     usuarios: "Usuarios y permisos",
     auditoria: "Auditoría",
     cuenta: "Mi cuenta",
@@ -86,7 +88,18 @@ export function App() {
                 "processing.stop",
             ].includes(p),
         );
+    const canProcessing =
+        user.is_superuser ||
+        user.permissions.some((p) =>
+            ["documents.read", "failed.read"].includes(p),
+        );
     const links = [
+        {
+            id: "procesamiento",
+            label: "Documentos y metadatos",
+            icon: BookOpen,
+            allowed: canProcessing,
+        },
         {
             id: "ingreso",
             label: "Ingreso de documentos",
@@ -110,6 +123,7 @@ export function App() {
     ];
     const denied =
         (page === "ingreso" && !canIntake) ||
+        (page === "procesamiento" && !canProcessing) ||
         (page === "usuarios" && !user.is_superuser) ||
         (page === "auditoria" && !canAudit);
     return (
@@ -201,6 +215,8 @@ export function App() {
                             <Home />
                         ) : page === "ingreso" ? (
                             <IntakePage />
+                        ) : page === "procesamiento" ? (
+                            <ProcessingPage />
                         ) : page === "usuarios" ? (
                             <UsersPage />
                         ) : page === "auditoria" ? (

@@ -16,6 +16,7 @@ from document_platform.infrastructure.operator import operator
 from document_platform.infrastructure.persistence.ingestion import IngestionUnitOfWork
 from document_platform.infrastructure.storage.intake import IntakeStorage
 from document_platform.infrastructure.storage.pdf import pdf_pages
+from document_platform.processing_runtime import publish_pending
 
 
 def build_ingestion_service(settings: Settings, identity: IdentityService) -> IngestionService:
@@ -93,6 +94,7 @@ def main() -> int:
             while True:
                 try:
                     worked = runner.step()
+                    worked = publish_pending(settings) or worked
                 except Exception:
                     print("intake_cycle_unavailable; state preserved; no raw diagnostics printed.")
                     if args.once:

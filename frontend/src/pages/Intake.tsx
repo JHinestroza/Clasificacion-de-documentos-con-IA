@@ -37,6 +37,10 @@ const labels: Record<string, string> = {
     admitted: "Admitido",
     pending_publish: "Pendiente de publicar",
     queued: "En cola",
+    succeeded: "Procesado",
+    waiting: "Esperando reintento",
+    finalizing: "Guardando resultado",
+    blocked: "Requiere revisión",
     failed: "Fallido",
     skipped: "Omitido",
 };

@@ -18,6 +18,12 @@ account/device or machine-wide scope requires a new security decision.
 F004B ingestion by folders, its additive schema/resource scopes, exact broker grants
 and bounded PDF validation were expressly approved on 2026-11-13. The first fonds
 is UFM. Do not request this approval again; implement and verify before merging.
+F005 consolidated processing with OpenAI, profiles, additive processing schema,
+scoped results/failed actions and exact failed-queue producer grants was approved
+by the user's Continuemos on 2026-11-26, following the concrete proposal in
+`docs/features/F005-procesamiento-ia-proposal.md`. Do not request that approval again.
+Real inference calls and institutional data are excluded from tests; Docker and
+Celery Linux runtime remain deferred to FINAL.
 Keep a modular application with separate API and worker processes. Do not build
 independent microservices by default.
 

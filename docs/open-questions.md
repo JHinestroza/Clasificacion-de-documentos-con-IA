@@ -37,10 +37,12 @@ Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature a
 - Medir páginas habituales/máximas y picos de carga antes de dimensionar producción.
   Límites iniciales de validación aprobados: 5 000 páginas, 30 segundos y 512 MiB.
 - Controles por lote confirmados: finalizar la admisión iniciada al pausar/detener;
-  conservar pendientes. El efecto sobre la futura ejecución del worker se diseñará en F005.
-- Política de reintentos, errores transitorios, documentos sin texto y fallos
-  permanentes. Diferenciar cancelar un trabajo de detener el servicio.
-- Primeros campos de metadatos, ejemplos sintéticos y esquema de salida esperado.
+  conservar pendientes. No purga la cola ni cancela una petición externa iniciada;
+  la parada del worker Linux se verifica en FINAL.
+- F005 define reintentos transitorios limitados y resultado desconocido sin reenvío
+  automático; los PDF sin texto local pueden analizarse visualmente por la API.
+- F005 incorpora perfil inicial ficticio editable y esquema tipado por fondo;
+  ajustar campos y evaluar exactitud con ejemplos institucionales autorizados.
 - Motor por API OpenAI elegido; concretar tratamiento de datos de la cuenta.
   Las pruebas siguen usando proveedor simulado, sin servicios de pago.
 
@@ -82,14 +84,15 @@ su alcance posterior. No volver a pedir esa aprobación.
 
 ## F005 — procesamiento por API y metadatos
 
-Solicitud de agrupación recibida el 2026-11-26. [Propuesta consolidada](features/F005-procesamiento-ia-proposal.md) y
-[ADR 0009](decisions/0009-procesamiento-ia-api-proposal.md), pendientes de aprobación.
+El responsable aprobó la [entrega consolidada](features/F005-procesamiento-ia-proposal.md)
+y el [ADR 0009](decisions/0009-procesamiento-ia-api-proposal.md) el 2026-11-26.
+Esquema, grants, límites, perfiles y portal están autorizados; no volver a consultarlos.
 F005A/ADR 0008 se conservan sustituidos sin implementar.
 
-- Proveedor resuelto: OpenAI. Modelo inicial propuesto: gpt-5.4-mini-2026-03-17, configurable.
+- Resuelto: OpenAI, modelo inicial configurable gpt-5.4-mini-2026-03-17.
 - Condiciones de la cuenta para PDF sensibles; store=false no equivale a retención cero.
-- Límites de llamadas/páginas/tokens, tamaño por fragmento y política de estado desconocido.
-- Esquema y permisos de procesamiento, perfiles, resultados y fallidos.
+- Resueltos e implementados: límites, estado desconocido, esquema y permisos por fondo.
+- Verificar calidad/costes del modelo con una muestra autorizada antes del uso real.
 - Revisar el [perfil UFM ficticio](examples/ufm-metadata-profile.example.json); los campos seguirán siendo configurables.
 - Docker y worker Linux siguen en la feature final, sin consumidor Windows alternativo.
 

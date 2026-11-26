@@ -6,7 +6,9 @@ Un paquete Python contiene API, dominio, casos de uso y adaptadores. Windows eje
 FastAPI HTTPS, PostgreSQL nativo TLS y RabbitMQ AMQPS. React/TypeScript se compila y
 sirve desde la API; no existe un servidor Node operativo ni otro backend web.
 F004B añade un proceso independiente de ingreso/validación/publicación. El worker
-Celery Linux y Docker continúan diferidos a la feature final. No hay OCR/metadatos.
+Celery Linux y Docker continúan diferidos a la feature final. F005 implementa el
+motor OpenAI, perfiles, resultados y fallidos con un arnés sintético; no hay
+consumidor documental automático en Windows.
 
 ```mermaid
 flowchart LR
@@ -94,10 +96,34 @@ PKI institucional/renovación, retención y despliegue final siguen pendientes.
 [ADR 0006](decisions/0006-ingestion-operation-proposal.md) y
 [ADR React](decisions/0007-react-portal.md) completan el detalle operativo.
 
-## Dirección propuesta del 2026-11-26 — pendiente de aprobación
+## Procesamiento F005 aprobado el 2026-11-26
 
-[F005 consolidada](features/F005-procesamiento-ia-proposal.md) agrupa motor PDF por API,
-perfiles de metadatos, persistencia, movimientos y gestión de fallidos. El responsable
-ya eligió OpenAI; los detalles técnicos siguen pendientes. [ADR 0009](decisions/0009-procesamiento-ia-api-proposal.md) describe
-las alternativas y el tratamiento propuesto. No modifica la arquitectura operativa
-actual ni habilita consumo Windows. Docker y worker Linux conservan la entrega final.
+[F005](features/F005-procesamiento-ia-proposal.md) añade perfiles inmutables,
+ejecuciones con lease, registro de llamadas, resultados, ubicaciones/movimientos,
+fallidos y outbox en el esquema aditivo processing (migración 0003). La API compone
+consultas y comandos; el handler se compone aparte y no conecta al importar.
+
+El motor serializa ejecuciones mediante bloqueos PostgreSQL y de archivo. Cada
+petición externa tiene intención confirmada; la transacción se cierra antes de
+esperar la red. La recuperación distingue respuesta completada, rechazo y resultado
+desconocido. Token de lease y revalidación de permisos protegen cambios de estado
+y nuevos envíos. Un resultado permanece oculto hasta confirmar el movimiento.
+
+La preparación PDF usa un hijo con límites de memoria/CPU/plazo y comprueba cobertura
+completa y hashes antes de enviar. Los fragmentos y respuestas normalizadas están
+en artefactos privados, fuera de Git y del servidor estático. El adaptador OpenAI
+usa un endpoint HTTPS fijo, SDK sin reintentos, PDF en línea y Structured Outputs;
+la aplicación valida tipos, límites y páginas de evidencia. No ejecuta herramientas.
+
+El portal usa los permisos existentes y fondo: documents.read, documents.content.read,
+failed.read/retry/dismiss. Solo el superusuario gestiona perfiles. Las acciones y
+versiones mantienen auditoría; reprocesar crea otro intento del mismo documento.
+
+El ingreso publica también notificaciones y reintentos persistidos, sin analizar
+ni consumir documentos. El productor incorpora configure/write de failed y conserva
+sus permisos de lectura anteriores. Las pruebas AMQPS usan ingestion_test, sin
+purga ni consumo operativo. El registro de tarea rechaza Windows; ciclo de vida,
+ACK/redelivery y consumidor Linux se verifican en FINAL.
+
+[ADR 0009](decisions/0009-procesamiento-ia-api-proposal.md) y
+[operación local](processing-local.md) detallan tratamiento, límites y configuración.

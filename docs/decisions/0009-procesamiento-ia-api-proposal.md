@@ -1,11 +1,11 @@
 # ADR 0009 — Motor de metadatos mediante API
 
-- Estado: **proveedor OpenAI elegido; alcance técnico propuesto**.
+- Estado: **aprobado el 2026-11-26; implementado en F005, aplicación de grants del broker pendiente de reinicio**.
 - Fecha: 2026-11-26.
 - Feature: [F005 consolidada](../features/F005-procesamiento-ia-proposal.md).
 - Antecedente: F005A y ADR 0008 eran propuestas sin implementar.
 
-## Solicitud y propuesta
+## Solicitud y decisión aprobada
 
 El responsable pide avanzar agrupando requisitos y que el motor examine el PDF
 mediante una API key guardada en `.env`. Se propone unir extracción, perfiles,
@@ -42,9 +42,9 @@ con causa antes de omitir páginas. Limitar peticiones/tokens/concurrencia.
 
 ## Secretos, tratamiento y costes
 
-Propuesta de nombres: `APP_AI_PROVIDER`, `APP_AI_MODEL`, `APP_AI_API_KEY` y
+Nombres implementados: `APP_AI_PROVIDER`, `APP_AI_MODEL`, `APP_AI_API_KEY` y
 `APP_AI_ENABLED=false`. Clave literal tipo secreto, excluida de Git, errores,
-serialización y builds React. El `.env` no se modificó al redactar este ADR.
+serialización y builds React. El configurador local añadió los nombres faltantes al .env conservando valores y ACL.
 
 Proveedor resuelto: OpenAI. Pendiente comprobar condiciones de uso/retención/región
 de la cuenta antes de documentos sensibles. La API no usa datos para entrenamiento
@@ -73,6 +73,10 @@ funcionalidades documentadas, no una evaluación propia ni autorización de dato
 - [Modelo y snapshot](https://developers.openai.com/api/docs/models/gpt-5.4-mini).
 - [Tratamiento y retención de datos](https://developers.openai.com/api/docs/guides/your-data).
 
-La elección del proveedor por el responsable no sustituye la aprobación de los
-cambios de esquema, grants y alcance detallados en F005. La configuración real
-de la cuenta no se ha inspeccionado y no se ha hecho ninguna llamada de inferencia.
+El responsable aprobó también el alcance consolidado, esquema, grants y límites
+mediante «Continuemos». La implementación conserva los permisos existentes por
+acción/fondo y versiones inmutables por intento. Se elige PDF multimodal directo
+porque permite examinar texto e imágenes sin exigir una capa OCR local; la API ya
+es la opción solicitada. No se infiere calidad ni menor coste a partir de esa elección.
+La configuración real de la cuenta no se ha inspeccionado y no se hizo inferencia
+de pago. El arnés sintético y sus límites quedan en la ficha F005.

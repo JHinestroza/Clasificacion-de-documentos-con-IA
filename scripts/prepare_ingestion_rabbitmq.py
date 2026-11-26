@@ -13,6 +13,8 @@ from scripts.prepare_rabbitmq_local import _credentials_match, assert_operator, 
 
 CONFIGURE = r"^document_platform[.](integration|tasks|processing|ingestion_test)$"
 READ = r"^document_platform[.](integration|tasks|ingestion_test)$"
+# F005 approved producer extension, without queue consumption.
+PROCESSING_CONFIGURE = r"^document_platform[.](integration|tasks|processing|ingestion_test|failed)$"
 
 
 def expanded_definitions(settings: Settings, existing: dict[str, Any]) -> dict[str, Any]:
@@ -25,6 +27,10 @@ def expanded_definitions(settings: Settings, existing: dict[str, Any]) -> dict[s
     expected["users"][0]["password_hash"] = users[0]["password_hash"]
     updated = copy.deepcopy(expected)
     updated["permissions"][0].update(configure=CONFIGURE, write=CONFIGURE, read=READ)
+    processing = copy.deepcopy(updated)
+    processing["permissions"][0].update(configure=PROCESSING_CONFIGURE, write=PROCESSING_CONFIGURE)
+    if existing == processing:
+        return processing
     if existing != expected and existing != updated:
         raise ValueError("Unexpected broker topology or permissions; no changes applied")
     return updated

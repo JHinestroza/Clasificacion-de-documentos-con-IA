@@ -18,8 +18,13 @@ try {
     $intakeCli=Join-Path ${env:ProgramFiles} 'RabbitMQ Server\rabbitmq_server-4.4.0\sbin\rabbitmqctl.bat'
     if (-not (Test-Path -LiteralPath $intakeCli -PathType Leaf)) { throw 'Installed RabbitMQ 4.4.0 CLI not found; set the verified installation path.' }
     Copy-Item -LiteralPath $intakeStage -Destination $intakeServiceFile
-    $intakeCliOutput=& $intakeCli import_definitions $intakeServiceFile 2>&1
-    if ($LASTEXITCODE -ne 0) {
+    $intakePreviousErrorAction=$ErrorActionPreference
+    try {
+        $ErrorActionPreference='Continue'
+        $intakeCliOutput=& $intakeCli import_definitions $intakeServiceFile 2>&1
+        $intakeCliExit=$LASTEXITCODE
+    } finally { $ErrorActionPreference=$intakePreviousErrorAction }
+    if ($intakeCliExit -ne 0) {
         Write-Output 'Local CLI authentication unavailable; applying staged definitions through the Windows service restart.'
         $intakeRestartScript=Join-Path $PSScriptRoot 'configure_rabbitmq_windows.ps1'
         $intakePrincipal=[Security.Principal.WindowsPrincipal]$intakeIdentity

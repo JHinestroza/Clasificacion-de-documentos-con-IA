@@ -6,9 +6,11 @@ Backend local Windows con HTTPS, cuentas locales, permisos y auditoría PostgreS
 PostgreSQL y RabbitMQ están provisionados con TLS verificado. F004A añade un portal
 React de cuentas/auditoría verificado en navegador. Su CA tiene confianza autorizada
 en el almacén Windows de Usuario. F004B incorpora ingreso de PDF por carpeta y publicación de trabajos; la extracción
-y los metadatos siguen pendientes. Docker y los workers Linux se difieren a
+y los metadatos se implementan en F005 mediante OpenAI, perfiles y consulta de fallidos.
+El núcleo se verifica con un arnés sintético; Docker y los workers Linux se difieren a
 la feature final por indicación del responsable.
 
+- [Procesamiento con OpenAI](processing-local.md): clave .env, perfiles, resultados y fallidos.
 - [Ingreso local de PDF — UFM](ingestion-local.md): carpetas, lotes, proceso de ingreso,
   recuperación y permisos.
 - [Portal React](react-portal.md): compilar, ejecutar por HTTPS y estado de confianza del navegador.
