@@ -93,3 +93,11 @@ PKI institucional/renovación, retención y despliegue final siguen pendientes.
 [Ingreso UFM](ingestion-local.md), [identidad](identity-local.md),
 [ADR 0006](decisions/0006-ingestion-operation-proposal.md) y
 [ADR React](decisions/0007-react-portal.md) completan el detalle operativo.
+
+## Dirección propuesta del 2026-11-26 — pendiente de aprobación
+
+[F005 consolidada](features/F005-procesamiento-ia-proposal.md) agrupa motor PDF por API,
+perfiles de metadatos, persistencia, movimientos y gestión de fallidos. El responsable
+ya eligió OpenAI; los detalles técnicos siguen pendientes. [ADR 0009](decisions/0009-procesamiento-ia-api-proposal.md) describe
+las alternativas y el tratamiento propuesto. No modifica la arquitectura operativa
+actual ni habilita consumo Windows. Docker y worker Linux conservan la entrega final.

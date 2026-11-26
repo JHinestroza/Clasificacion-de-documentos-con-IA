@@ -1,6 +1,6 @@
 # Preguntas y decisiones pendientes
 
-Actualizado: 2026-11-18. Cerrar cada decisión antes de implementar la feature afectada.
+Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature afectada.
 
 ## Decisiones cerradas
 
@@ -41,8 +41,8 @@ Actualizado: 2026-11-18. Cerrar cada decisión antes de implementar la feature a
 - Política de reintentos, errores transitorios, documentos sin texto y fallos
   permanentes. Diferenciar cancelar un trabajo de detener el servicio.
 - Primeros campos de metadatos, ejemplos sintéticos y esquema de salida esperado.
-- Motor inicial: reglas, simulador o IA real; proveedor y autorización de tratamiento
-  de datos antes de usar un servicio externo.
+- Motor por API OpenAI elegido; concretar tratamiento de datos de la cuenta.
+  Las pruebas siguen usando proveedor simulado, sin servicios de pago.
 
 ## Antes del primer release
 
@@ -79,3 +79,18 @@ el 2026-11-13. Esquema/ámbito, reglas adicionales, validación/entrega completa
 grants están autorizados; la rama `feature/ingestion-carpetas` entrega implementación y evidencia verificada
 antes de integrar en develop. Docker y extracción/metadatos conservan
 su alcance posterior. No volver a pedir esa aprobación.
+
+## F005 — procesamiento por API y metadatos
+
+Solicitud de agrupación recibida el 2026-11-26. [Propuesta consolidada](features/F005-procesamiento-ia-proposal.md) y
+[ADR 0009](decisions/0009-procesamiento-ia-api-proposal.md), pendientes de aprobación.
+F005A/ADR 0008 se conservan sustituidos sin implementar.
+
+- Proveedor resuelto: OpenAI. Modelo inicial propuesto: gpt-5.4-mini-2026-03-17, configurable.
+- Condiciones de la cuenta para PDF sensibles; store=false no equivale a retención cero.
+- Límites de llamadas/páginas/tokens, tamaño por fragmento y política de estado desconocido.
+- Esquema y permisos de procesamiento, perfiles, resultados y fallidos.
+- Revisar el [perfil UFM ficticio](examples/ufm-metadata-profile.example.json); los campos seguirán siendo configurables.
+- Docker y worker Linux siguen en la feature final, sin consumidor Windows alternativo.
+
+Sin envío de PDF ni llamadas de pago durante estas pruebas. Clave solo en `.env`.

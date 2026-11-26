@@ -1,6 +1,6 @@
 # Requisitos y restricciones
 
-Actualizado: 2026-11-18. Fuente: instrucciones del responsable del proyecto.
+Actualizado: 2026-11-26. Fuente: instrucciones del responsable del proyecto.
 Este documento registra requisitos; no acredita funcionalidades implementadas.
 
 ## Acordado
@@ -59,8 +59,8 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
   una cola separada de fallidos.
 - Una reejecución autorizada crea un intento para el mismo documento, no una nueva
   ingestión que entre en conflicto con el control de código repetido.
-- Perfiles, esquema de metadatos y prompts versionados por ejecución. Empezar con
-  reglas o simulador hasta aprobar un proveedor y su tratamiento de datos.
+- Perfiles, esquema de metadatos y prompts versionados por ejecución. Proveedor elegido: OpenAI; las
+  pruebas usarán un simulador hasta verificar su integración y tratamiento real de datos.
 - Un fallo puede ocurrir antes o después de generar artefactos parciales. Solo una
   ejecución completada publica metadatos válidos; se conserva la causa y etapa del
   fallo para diagnóstico. La retirada lógica no debe borrar esa evidencia.
@@ -79,9 +79,9 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F003 — Usuarios y permisos | Cuentas locales, sesiones revocables, permisos y auditoría implementados y verificados con PostgreSQL TLS nativo Windows. |
 | F004A — Portal React | Portal React de acceso, cuentas, permisos y auditoría verificado en navegador por HTTPS con confianza autorizada para Usuario. |
 | F004B — Ingreso por carpetas (verificado) | [Alcance aprobado para UFM](features/F004B-ingestion-carpetas-proposal.md): carpeta por fondo, ingreso recuperable, estados e historial y publicación RabbitMQ. |
-| F005 — Extracción recuperable | Workers, texto por página, fallos, cola separada, reencolado e idempotencia comprobada. |
-| F006 — Metadatos configurables | Perfil de fondo, esquema y prompt versionados; propuestas validadas con evidencia. |
-| F007 — Resultados y operación | Completar consulta operativa y acciones auditadas sobre fallidos; sin aprobación humana obligatoria de los procesados correctamente. |
+| F005 — Procesamiento por IA (consolidación propuesta) | [Entrega conjunta](features/F005-procesamiento-ia-proposal.md): PDF por API, perfiles, metadatos validados, recuperación y fallidos. OpenAI elegido; tratamiento/esquema pendientes. Worker Linux en la feature final. |
+| F006 — Metadatos configurables | Se propone incluir perfiles y esquema versionados en F005 consolidada. |
+| F007 — Resultados y operación | Se propone incluir consulta de metadatos y acciones auditadas sobre fallidos en F005. Dashboard/reportes avanzados posteriores. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 
 La base técnica y F002/F002B/F003/F004A/F004B están aprobadas; las entregas siguientes
@@ -101,3 +101,12 @@ La integración real local no sustituye el despliegue Linux/Compose de la featur
 Código completo sin extensión: CAB01.pdf → CAB01, CAB02.pdf → CAB02. Conservar
 ceros; máximo de 100 MB por PDF. Controles por lote: pausar/detener finaliza la
 admisión iniciada y conserva pendientes. React o Vue autorizado; F004A adopta React.
+
+## Solicitud del 2026-11-26 — agrupar procesamiento y metadatos
+
+El responsable pide revisar más requisitos por entrega y usar una API key en el
+`.env` para que el motor examine el PDF y extraiga metadatos. Se prepara
+[F005 consolidada](features/F005-procesamiento-ia-proposal.md), que reemplaza la
+propuesta F005A sin implementar. El responsable eligió OpenAI en esta conversación. Pendientes: tratamiento real de
+datos y aprobación del esquema/permisos e integración descritos. Modelo inicial
+propuesto configurable. No se cambia la decisión Docker final.
