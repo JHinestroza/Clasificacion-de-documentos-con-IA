@@ -1,5 +1,6 @@
 """Synthetic processing contracts; prevent accidental external network use."""
 
+import os
 import socket
 
 import pytest
@@ -11,9 +12,15 @@ from document_platform.domain.processing.models import Profile
 @pytest.fixture(autouse=True)
 def deny_external_network(monkeypatch):
     original = socket.create_connection
+    allowed = {"localhost", "127.0.0.1", "::1"}
+    if (
+        os.environ.get("RUN_LINUX_WORKER") == "1"
+        and os.environ.get("APP_BROKER_VHOST") == "document_platform_pilot_checks"
+    ):
+        allowed.update({"postgres-pilot", "rabbitmq-pilot"})
 
     def connect(address, *args, **kwargs):
-        if address[0] not in {"localhost", "127.0.0.1", "::1"}:
+        if address[0] not in allowed:
             raise AssertionError("External network is prohibited in processing tests")
         return original(address, *args, **kwargs)
 

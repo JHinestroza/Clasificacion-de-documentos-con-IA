@@ -16,8 +16,8 @@ permiso de ver estados no concede acceso al contenido. No se sirve el PDF privad
 ni los artefactos del motor mediante un directorio web.
 
 **Límite operativo:** la API y el proceso de ingreso funcionan en Windows. El
-consumidor Celery y su operación Linux se verificarán en la feature FINAL con
-Docker. F005 implementa el handler y su registro de tarea, y verifica el flujo
+consumidor Celery y su operación Linux se verificarán en el [piloto F008](pilot-linux.md)
+aprobado, aislado y con Docker. F005 implementa el handler y su registro de tarea, y verifica el flujo
 mediante un arnés sintético. No hay consumidor Windows alternativo. Configurar la
 clave y arrancar el ingreso no empieza a analizar automáticamente la cola.
 
@@ -144,8 +144,10 @@ La validación comprueba forma, tipos y citas; no acredita exactitud factual.
 Antes de datos institucionales, verificar condiciones de la cuenta, retención,
 región, modelo, presupuesto y cifrado de datos/respaldos. `store=false` no equivale
 a retención cero. No se han realizado llamadas reales de pago ni evaluado calidad
-sobre documentos institucionales. El worker Linux, ACK/redelivery real, recuperación
-de infraestructura agotada, volúmenes y reinicios quedan en FINAL.
+sobre documentos institucionales. F008 prepara el worker Linux y las pruebas de
+ACK/redelivery con proveedor simulado; siguen pendientes de Docker. El despliegue
+institucional, volúmenes/respaldos cifrados y recuperación integral quedan en FINAL.
+La primera petición real exige confirmación económica, sin añadir saldo.
 
 La evidencia verificable y sus límites están en
 [F005](features/F005-procesamiento-ia-proposal.md). El contrato HTTP estático es

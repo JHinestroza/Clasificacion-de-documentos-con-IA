@@ -9,7 +9,7 @@ from document_platform.infrastructure.tls import broker_ssl_options
 
 
 def create_celery(settings: Settings) -> Celery:
-    """Configure an idle foundation worker; document tasks arrive in later features."""
+    """Configure verified AMQPS, explicit queues and late-ACK document task transport."""
     app = Celery("document_platform", broker=broker_url(settings).get_secret_value())
     # Kombu's entity constructors do not expose annotations to strict type checking.
     exchange = Exchange(  # type: ignore[no-untyped-call]

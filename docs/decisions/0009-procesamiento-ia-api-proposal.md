@@ -23,9 +23,10 @@ Conservar el diseño modular, outbox de ingreso y mensajes con IDs. Añadir esqu
 de procesamiento y registro recuperable de ubicación. Perfil/prompt por versión
 capturados al iniciar cada intento. El motor no redefine código ni fondo.
 
-Docker y ejecución Celery Linux siguen diferidos a la feature final. Desarrollar
-el handler y probar el flujo con un arnés sintético no habilita un worker Windows.
-Si se necesita consumo automático real antes, requiere cambiar esa decisión.
+La decisión inicial difería Docker y Celery Linux a FINAL. El responsable aprobó
+adelantar el piloto aislado F008 el 2026-11-26, primer PDF ficticio y techo USD 5;
+[ADR 0011](0011-piloto-linux.md) concreta la excepción. El despliegue institucional
+sigue en FINAL. No se habilita un worker Windows ni consumo real en pruebas.
 
 ## Alternativas
 

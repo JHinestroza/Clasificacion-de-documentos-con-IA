@@ -67,6 +67,47 @@ def test_busy_delivery_is_deferred_without_losing_it_or_sending_content(ai_setti
     assert handler.call_count == 1
 
 
+@pytest.mark.parametrize("outcome", ["busy", "lease_lost", "disabled", "infrastructure"])
+def test_celery_preserves_delivery_after_many_infrastructure_retries(
+    ai_settings, monkeypatch, outcome
+):
+    from celery.exceptions import Retry
+
+    from document_platform.infrastructure.messaging.intake import TASK
+    from document_platform.infrastructure.messaging.worker import create_celery
+
+    monkeypatch.setattr(document_task, "os", SimpleNamespace(name="posix"))
+    handler = Mock(return_value=outcome)
+    private_error = "synthetic-private-connection-error"
+    if outcome == "infrastructure":
+        handler.side_effect = RuntimeError(private_error)
+    monkeypatch.setattr(document_task, "handle_document", handler)
+    app = create_celery(ai_settings)
+    try:
+        document_task.register_document_task(app, ai_settings)
+        task = app.tasks[TASK]
+        assert task.acks_late and task.reject_on_worker_lost
+        # The real Celery retry implementation must survive its default limit of three.
+        # Eager request context prevents publication; invoke run directly to avoid recursion.
+        task.push_request(
+            called_directly=False,
+            is_eager=True,
+            retries=50,
+            args=(),
+            kwargs={"version": 1},
+            delivery_info={},
+        )
+        try:
+            with pytest.raises(Retry) as caught:
+                task.run(version=1)
+            assert private_error not in str(caught.value)
+            assert handler.call_count == 1
+        finally:
+            task.pop_request()
+    finally:
+        app.close()
+
+
 def test_document_task_refuses_windows_or_disabled_ai(settings, monkeypatch):
     monkeypatch.setattr(document_task, "os", SimpleNamespace(name="nt"))
     with pytest.raises(RuntimeError, match="Linux"):

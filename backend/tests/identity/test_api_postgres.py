@@ -11,6 +11,57 @@ from .conftest import TEST_PASSWORD
 ORIGIN = "https://localhost:8443"
 
 
+def test_pilot_session_cookies_do_not_replace_or_revoke_local_session(account) -> None:
+    settings, service, admin, _, user = account
+    local = Settings(
+        _env_file=None,
+        **settings.model_dump(),
+        db_password=settings.db_password,
+        broker_password=settings.broker_password,
+    )
+    pilot = local.model_copy(
+        update={"deployment": "pilot", "auth_allowed_origins": ["https://localhost:9443"]}
+    )
+    with (
+        TestClient(create_app(local, identity=service), base_url=ORIGIN) as main_client,
+        TestClient(
+            create_app(pilot, identity=service), base_url="https://localhost:9443"
+        ) as pilot_client,
+    ):
+        assert sign_in(main_client, admin.username).status_code == 200
+        original = main_client.cookies.get("__Host-session")
+        # Browsers send host cookies to both ports. The pilot must ignore local names.
+        pilot_client.cookies.update(main_client.cookies)
+        assert pilot_client.get("/api/v1/auth/me").status_code == 401
+        assert pilot_client.cookies.get("__Host-session") == original
+        csrf = pilot_client.get("/api/v1/auth/csrf").json()["csrf_token"]
+        response = pilot_client.post(
+            "/api/v1/auth/login",
+            json={"username": user.username, "password": TEST_PASSWORD},
+            headers={"Origin": "https://localhost:9443", "X-CSRF-Token": csrf},
+        )
+        assert response.status_code == 200
+        assert pilot_client.cookies.get("__Host-pilot-session")
+        assert pilot_client.cookies.get("__Host-pilot-csrf")
+        assert pilot_client.cookies.get("__Host-session") == original
+        assert pilot_client.get("/api/v1/auth/me").json()["id"] == str(user.id)
+        main_client.cookies.update(pilot_client.cookies)
+        assert main_client.get("/api/v1/auth/me").json()["id"] == str(admin.id)
+        response = pilot_client.post(
+            "/api/v1/auth/logout",
+            headers={
+                "Origin": "https://localhost:9443",
+                "X-CSRF-Token": response.json()["csrf_token"],
+            },
+        )
+        assert response.status_code == 200
+        assert "__Host-pilot-session" not in pilot_client.cookies
+        assert pilot_client.cookies.get("__Host-session") == original
+        assert main_client.get("/api/v1/auth/me").status_code == 200
+        schemas = create_app(pilot, identity=service).openapi()["components"]["securitySchemes"]
+        assert schemas["sessionCookie"]["name"] == "__Host-pilot-session"
+
+
 @pytest.fixture
 def api(account: tuple):
     settings, service, admin, login, user = account

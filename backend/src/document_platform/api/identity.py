@@ -19,6 +19,13 @@ SESSION_COOKIE = "__Host-session"
 CSRF_COOKIE = "__Host-csrf"
 
 
+def cookie_names(settings: Settings) -> tuple[str, str]:
+    """Keep local and pilot browser sessions distinct on the shared localhost host."""
+    if settings.deployment == "pilot":
+        return "__Host-pilot-session", "__Host-pilot-csrf"
+    return SESSION_COOKIE, CSRF_COOKIE
+
+
 class InputModel(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
 
@@ -92,12 +99,12 @@ def no_cache(response: Response) -> None:
 
 
 def session_token(request: Request) -> str:
-    return request.cookies.get(SESSION_COOKIE, "")
+    return request.cookies.get(request.app.state.session_cookie_name, "")
 
 
 def csrf_token(request: Request, service: IdentityService, settings: Settings) -> str:
     supplied = request.headers.get("x-csrf-token", "")
-    cookie = request.cookies.get(CSRF_COOKIE, "")
+    cookie = request.cookies.get(cookie_names(settings)[1], "")
     if (
         request.headers.get("origin") not in settings.auth_allowed_origins
         or re.fullmatch(r"[A-Za-z0-9_-]{32,128}", cookie) is None
@@ -109,6 +116,7 @@ def csrf_token(request: Request, service: IdentityService, settings: Settings) -
 
 
 def identity_router(service: IdentityService, settings: Settings) -> APIRouter:
+    session_cookie, csrf_cookie = cookie_names(settings)
     router = APIRouter(
         prefix="/api/v1",
         dependencies=[Depends(no_cache)],
@@ -126,11 +134,11 @@ def identity_router(service: IdentityService, settings: Settings) -> APIRouter:
 
     # Publish the cookie contract in OpenAPI; the service still enforces authentication.
     authenticated = [
-        Depends(APIKeyCookie(name=SESSION_COOKIE, scheme_name="sessionCookie", auto_error=False))
+        Depends(APIKeyCookie(name=session_cookie, scheme_name="sessionCookie", auto_error=False))
     ]
 
     def token(request: Request) -> str:
-        return request.cookies.get(SESSION_COOKIE, "")
+        return session_token(request)
 
     def csrf(request: Request) -> str:
         return csrf_token(request, service, settings)
@@ -143,7 +151,7 @@ def identity_router(service: IdentityService, settings: Settings) -> APIRouter:
             else secrets.token_urlsafe(32)
         )
         response.set_cookie(
-            CSRF_COOKIE, value, secure=True, httponly=True, samesite="strict", path="/"
+            csrf_cookie, value, secure=True, httponly=True, samesite="strict", path="/"
         )
         return {"csrf_token": value}
 
@@ -156,7 +164,7 @@ def identity_router(service: IdentityService, settings: Settings) -> APIRouter:
             )
         )
         response.set_cookie(
-            SESSION_COOKIE,
+            session_cookie,
             result.token,
             secure=True,
             httponly=True,
@@ -165,7 +173,7 @@ def identity_router(service: IdentityService, settings: Settings) -> APIRouter:
             max_age=settings.auth_absolute_seconds,
         )
         response.set_cookie(
-            CSRF_COOKIE, result.csrf_token, secure=True, httponly=True, samesite="strict", path="/"
+            csrf_cookie, result.csrf_token, secure=True, httponly=True, samesite="strict", path="/"
         )
         return {"user": result.user.public(), "csrf_token": result.csrf_token}
 
@@ -177,7 +185,7 @@ def identity_router(service: IdentityService, settings: Settings) -> APIRouter:
     def logout(request: Request, response: Response) -> dict[str, str]:
         value = csrf(request)
         invoke(lambda: service.logout(token(request), value))
-        for name in (SESSION_COOKIE, CSRF_COOKIE):
+        for name in (session_cookie, csrf_cookie):
             response.delete_cookie(name, path="/", secure=True, httponly=True, samesite="strict")
         return {"status": "signed_out"}
 
@@ -194,7 +202,7 @@ def identity_router(service: IdentityService, settings: Settings) -> APIRouter:
                 body.new_password.get_secret_value(),
             )
         )
-        for name in (SESSION_COOKIE, CSRF_COOKIE):
+        for name in (session_cookie, csrf_cookie):
             response.delete_cookie(name, path="/", secure=True, httponly=True, samesite="strict")
         return {"status": "password_changed_sessions_revoked"}
 

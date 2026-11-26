@@ -8,8 +8,10 @@ en PostgreSQL con TLS. RabbitMQ está integrado por AMQPS. F004A incorpora un po
 para cuentas y auditoría. F004B añade ingreso por carpetas para UFM, lotes con
 controles, movimientos recuperables, estados e historial y publicación por AMQPS.
 F005 incorpora el motor OpenAI, perfiles versionados, consulta de metadatos y gestión
-de fallidos con pruebas sintéticas. Docker y el consumidor Celery Linux siguen en
-la feature final; la cola operativa todavía no se procesa automáticamente.
+de fallidos con pruebas sintéticas. F008 prepara un piloto Docker/Linux aislado,
+aprobado para un PDF ficticio y un techo de USD 5; su ejecución aún requiere Docker.
+La cola operativa Windows todavía no se procesa automáticamente. La IA del piloto
+permanece bloqueada hasta confirmar la primera prueba concreta.
 
 ## Desarrollo por features
 
@@ -40,9 +42,12 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 - [Operar UFM y sus carpetas](docs/ingestion-local.md).
 - [F005: motor OpenAI y metadatos](docs/features/F005-procesamiento-ia-proposal.md).
 - [Configurar y consultar metadatos](docs/processing-local.md).
-- [F008 propuesta: empezar consumo real de IA](docs/features/F008-ia-real-piloto-proposal.md).
+- [F008: piloto aprobado, verificación Linux pendiente](docs/features/F008-ia-real-piloto-proposal.md).
+- [Arrancar el piloto sin consumo de IA](docs/pilot-linux.md).
+- [ADR: aislamiento y autorización económica](docs/decisions/0011-piloto-linux.md).
 - [F009 propuesta: clasificación archivística, confianza y Excel](docs/features/F009-clasificacion-archivistica-proposal.md).
-- [Contrato OpenAPI actual](docs/api/F005-openapi.json).
+- [Contrato OpenAPI del piloto F008](docs/api/F008-openapi.json).
+- [Contrato OpenAPI local F005](docs/api/F005-openapi.json).
 - [Contrato de la entrega F003](docs/api/F003-openapi.json).
 - [Desarrollo y verificación local](docs/development.md).
 - [Arquitectura y patrones actuales](docs/architecture.md).
@@ -51,7 +56,8 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 
 Base aprobada: Python/FastAPI, PostgreSQL, RabbitMQ y Celery con una aplicación
 modular y procesos API/workers separados. Docker Compose y el arranque de servicios
-Linux se comprobarán en la feature final; no están implementados en F002.
+Linux institucionales se comprobarán en la feature final. F008 adelanta solo el
+piloto aislado; no forma parte de F002.
 
 ## Protección de la información
 
@@ -75,5 +81,6 @@ Consultar [Ingreso local — UFM](docs/ingestion-local.md). Arrancar API y proce
 de ingreso, depositar PDF completos en `.local/documents/UFM/incoming` y pulsar
 **Iniciar lote** en [el portal HTTPS](https://localhost:8443/#ingreso). `En cola`
 no equivale a metadatos completados. F005 verifica el motor con un arnés sintético;
-el consumidor automático Linux queda en FINAL. Consultar [procesamiento](docs/processing-local.md).
+el consumidor Linux del piloto se verifica en [F008](docs/pilot-linux.md).
+El despliegue institucional queda en FINAL. Consultar [procesamiento](docs/processing-local.md).
 El ayudante de depósito prepara `.part` y publica `.pdf` sin sobrescribir archivos.

@@ -1,6 +1,8 @@
 # ADR 0010 — Descripción archivística asistida y recuperación de referencias
 
-- Estado: **propuesto; sin aprobación de cambios de arquitectura/base/seguridad**.
+- Estado: **propuesta archivística; solo el punto 1 (piloto F008) fue aprobado**.
+- El piloto se concreta en [ADR 0011](0011-piloto-linux.md), con techo USD 5 y primer
+  PDF ficticio. F009 conserva sus decisiones de arquitectura/base/seguridad pendientes.
 - Fecha: 2026-11-26.
 - Features: [F008](../features/F008-ia-real-piloto-proposal.md) y [F009](../features/F009-clasificacion-archivistica-proposal.md).
 
@@ -9,8 +11,8 @@
 El responsable quiere comenzar uso real de OpenAI y añadir autores prioritarios,
 tipos/subtipos documentales, referencias vectoriales, confianza y Excel por grupos
 con registro maestro. F005 ofrece motor/perfiles/resultado básicos; la ejecución
-Linux/Docker permanece diferida a FINAL y el resultado actual no incluye todo este
-modelo archivístico. Un prompt mayor por sí solo no implementa esos requisitos.
+Linux/Docker institucional permanece en FINAL; se aprobó adelantar el piloto
+F008 aislado. El resultado actual no incluye todo este modelo archivístico. Un prompt mayor por sí solo no implementa esos requisitos.
 
 ## Propuesta
 
@@ -83,10 +85,12 @@ instalaciones, envío de corpus o consumo de pago por sí mismas.
 
 ## Decisiones que faltan
 
-- Adelantar el piloto Linux/Docker y acordar presupuesto/conjunto.
+- Resuelto para F008: piloto aislado, primer PDF ficticio y techo USD 5; el
+  responsable instalará Docker Desktop. Consumo concreto requiere confirmación.
 - Precisar la prioridad de autoría y «columna de Guatemala».
 - Identificar corpus y plantillas, y elegir backend de recuperación.
 - Revisar perfil institucional, esquema, permisos y exportaciones de F009.
 
-**No implementado:** esta propuesta no cambia servicios, base, SDK, secretos ni
-confianza. Las alternativas siguen propuestas hasta la decisión del responsable.
+**F009 no implementada:** las alternativas archivísticas siguen propuestas.
+F008 tiene implementación preparada en su rama, sin consumo real y con verificación
+Docker/Linux pendiente. No implica aprobación del corpus/vector/esquema de F009.

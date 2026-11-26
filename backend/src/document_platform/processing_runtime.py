@@ -36,11 +36,16 @@ def build_processing_engine(
             with artifacts.worker_lock() as files_locked:
                 yield files_locked
 
+    selected = provider or OpenAIProvider(settings)
+    if provider is None and settings.deployment == "pilot":
+        from document_platform.infrastructure.ai.pilot import ApprovedPilotProvider
+
+        selected = ApprovedPilotProvider(settings, uow, selected)
     return ProcessingEngine(
         uow,
         IntakeStorage(settings.storage_root),
         artifacts,
-        provider or OpenAIProvider(settings),
+        selected,
         lock,
         settings,
     )

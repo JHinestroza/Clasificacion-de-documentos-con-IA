@@ -5,7 +5,10 @@
 Institutional PDF/OCR processing with metadata proposals, durable job history and
 least privilege. Approved stack: Python/FastAPI, PostgreSQL, RabbitMQ/Celery and
 Docker Compose with Linux services. Docker installation, container definitions and
-full runtime integration are explicitly deferred to a FINAL feature by the user.
+institutional runtime integration remain FINAL, with the following approved exception:
+on 2026-11-26 the user approved F008, an isolated Docker/Linux pilot, initially one
+synthetic PDF and an overall ceiling of USD 5. Compose passes explicit required
+environment variables at runtime; never bake .env/secrets into images.
 F002 covers a local backend and verified TLS, not a Linux deployment. The user
 reports storage locations are encrypted; final deployment verification is pending.
 The user approved React or Vue; F004A adopts React/TypeScript/Vite, with compiled
@@ -22,8 +25,11 @@ F005 consolidated processing with OpenAI, profiles, additive processing schema,
 scoped results/failed actions and exact failed-queue producer grants was approved
 by the user's Continuemos on 2026-11-26, following the concrete proposal in
 `docs/features/F005-procesamiento-ia-proposal.md`. Do not request that approval again.
-Real inference calls and institutional data are excluded from tests; Docker and
-Celery Linux runtime remain deferred to FINAL.
+Real inference calls and institutional data remain excluded from automated tests.
+F008 advances the isolated Linux pilot; F009 remains a proposal. The user supplies a
+prepaid API key. NEVER add funds, purchase credit, alter billing or accept a paid
+subscription. Ask before every economic action; obtain fresh confirmation for the
+concrete pilot before any real API consumption, even within the USD 5 ceiling.
 Keep a modular application with separate API and worker processes. Do not build
 independent microservices by default.
 

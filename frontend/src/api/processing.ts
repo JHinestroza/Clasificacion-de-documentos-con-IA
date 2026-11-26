@@ -72,6 +72,7 @@ export interface ProcessingOverview {
     enabled: boolean;
     key_configured: boolean | null;
     worker_deferred: boolean;
+    payment_approval_required: boolean;
 }
 type Transport = (
     path: string,
@@ -153,6 +154,10 @@ export class ProcessingApi {
             key_configured:
                 r.key_configured === null ? null : bool(r.key_configured),
             worker_deferred: bool(r.worker_deferred),
+            payment_approval_required:
+                r.payment_approval_required === undefined
+                    ? false
+                    : bool(r.payment_approval_required),
             fonds: rows(r.fonds).map((v) => {
                 const f = object(v);
                 return {

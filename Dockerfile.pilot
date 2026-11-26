@@ -1,0 +1,37 @@
+# Application configuration and credentials are passed only at runtime.
+FROM node:24.19.0-bookworm-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df AS web
+WORKDIR /build
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build
+
+FROM python:3.14.6-slim-bookworm@sha256:4c92ffcde4dd6f1ff72a24518f49fd4990b27134987dfa31a733badde66df9f8 AS runtime
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 platform \
+    && useradd --uid 10001 --gid 10001 --create-home platform
+WORKDIR /opt/app
+COPY backend/requirements.lock backend/requirements.lock
+RUN python -m pip install --no-cache-dir -r backend/requirements.lock
+COPY backend/pyproject.toml backend/alembic.ini backend/
+COPY backend/src/ backend/src/
+COPY backend/migrations/ backend/migrations/
+RUN python -m pip install --no-cache-dir --no-deps -e backend \
+    && install -d -o 10001 -g 10001 -m 0700 /var/lib/document-platform /opt/app/.local
+COPY --from=web /build/dist/ frontend/dist/
+COPY deploy/pilot/health.py deploy/pilot/tls_init.py deploy/pilot/
+USER 10001:10001
+CMD ["python", "-B", "-m", "document_platform"]
+
+FROM runtime AS checks
+USER root
+COPY backend/requirements-dev.lock backend/requirements-dev.lock
+RUN python -m pip install --no-cache-dir -r backend/requirements-dev.lock
+COPY backend/tests/ backend/tests/
+COPY tests/ tests/
+COPY deploy/pilot/run_checks.py deploy/pilot/test_worker.py deploy/pilot/
+COPY scripts/ scripts/
+COPY .env.example .env.example
+USER 10001:10001

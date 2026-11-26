@@ -9,7 +9,7 @@ Este documento registra requisitos; no acredita funcionalidades implementadas.
 | --- | --- |
 | R01 | Trabajar por features con alcance, documentación, verificación y pendientes propios. |
 | R02 | Mantener estado persistente e historial de documentos y trabajos para identificar avances y fallos. |
-| R03 | Desarrollar inicialmente en Windows. Docker Compose con servicios Linux está aprobado, pero su instalación, definición de contenedores y validación de despliegue se difieren explícitamente a una feature final. El objetivo operativo final es descargar imágenes y arrancar el sistema. |
+| R03 | Desarrollar inicialmente en Windows. Docker Compose con servicios Linux está aprobado; F008 adelanta un piloto aislado, inicialmente un PDF ficticio y máximo USD 5. El responsable instalará Docker Desktop con motor Linux. El despliegue institucional completo permanece en FINAL. |
 | R04 | Mover físicamente los archivos desde ingreso/procesamiento hacia `failed` o `success`; retirarlos del origen solo mediante una operación recuperable que preserve su contenido. |
 | R05 | Ingresar documentos desde una carpeta mediante una interfaz amigable con controles de inicio y parada. Definir pausa y cancelación por separado. |
 | R06 | Omitir una nueva ingestión si su código ya está registrado y dejar constancia del motivo. Ejemplos acordados: CAB01.pdf/CAB02.pdf con códigos completos CAB01/CAB02, conservando ceros. |
@@ -24,15 +24,17 @@ Este documento registra requisitos; no acredita funcionalidades implementadas.
 | R15 | El responsable confirma cifrado en las ubicaciones actuales de datos. La cobertura de futuros volúmenes, respaldos y servidor se verificará antes del despliegue con documentos reales. Esta confirmación no es una auditoría técnica del host. |
 | R16 | Guardar los secretos operativos en el `.env` de la raíz, excluido de Git. `.env.example` solo documenta nombres y valores ficticios/vacíos. Los certificados y claves TLS siguen en archivos protegidos referenciados desde la configuración. |
 | R17 | Usar cuentas locales administradas por el superusuario. F003 implementa y verifica localmente sesiones revocables, permisos, auditoría y esquema PostgreSQL por TLS. |
-| R18 | F005 consolida motor OpenAI con API key en .env, perfiles versionados, resultados completos y gestión auditada de fallidos. Aprobada el 2026-11-26. Pruebas sintéticas, sin inferencia de pago; consumidor Linux en FINAL. |
+| R18 | F005 consolida motor OpenAI con API key en .env, perfiles versionados, resultados completos y gestión auditada de fallidos. Aprobada el 2026-11-26. Pruebas sintéticas, sin inferencia de pago; el consumidor piloto Linux se verifica en F008. |
 | R19 | Prioridad institucional de personas/autores y distinción de roles. El sentido de la prioridad y la lista concreta están por aclarar. |
 | R20 | Clasificar cartas y subtipos (presentación, Navidad), artículos y otras agrupaciones. Definir el caso con/sin columna de Guatemala y conservar las características documentales pertinentes. |
 | R21 | Consultar referencias identificadas por tipo mediante un índice vectorial para ayudar a clasificar y hallar relaciones. El backend y el corpus deben concretarse. |
 | R22 | Configurar metadatos mediante perfiles/prompts según clase documental y exportar a Excel por los grupos acordados. |
 | R23 | Mostrar confianza alto/medio/bajo con causa de coincidencia clara, ambigua o no encontrada, en resultados, Excel y registro maestro. El cálculo detallado es propuesta de F009. |
 | R24 | Mantener un registro maestro de todo lo procesado y su historia, sujeto a permisos, además de los Excel por grupo. |
-| R25 | Comenzar consumo real de OpenAI. Se propone F008 de piloto aislado; adelantar Linux/Docker, presupuesto y conjunto requieren decisión. Las pruebas automáticas siguen sin consumo de pago. |
+| R25 | Comenzar consumo real de OpenAI mediante F008 aprobada: piloto Linux/Docker aislado, primer PDF ficticio y techo USD 5. Confirmar cada prueba económica concreta antes del envío. Las pruebas automáticas siguen sin consumo de pago. |
 | R26 | Usar un perfil archivístico institucional compatible con estándares de descripción, autoridades y relaciones; no basta clasificar visualmente ni añadir un nombre de norma. |
+| R27 | Pasar a los contenedores solo las variables necesarias mediante Compose en ejecución. No copiar .env ni incorporar secretos en imágenes o frontend. |
+| R28 | El responsable aporta la API key con saldo. Nunca añadir fondos, comprar crédito, cambiar facturación ni aceptar suscripciones. Consultar antes de toda acción económica, incluso dentro del techo del piloto. |
 
 El superusuario de la aplicación no implica permisos de administrador del sistema,
 de Docker o de PostgreSQL. El acceso a documentos y reportes deberá considerar el
@@ -57,7 +59,8 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 ## Base técnica aprobada
 
 - FastAPI, PostgreSQL, RabbitMQ y Celery; aplicación modular con API/workers separados.
-- Docker Compose y contenedores Linux, diferidos a una feature final.
+- Docker Compose y contenedores Linux; excepción aprobada F008 para piloto aislado.
+  Despliegue institucional completo en FINAL.
 - F002: backend local, configuración segura, certificados y pruebas TLS. La
   integración con servicios reales y la ejecución Linux no son parte de su cierre.
 
@@ -91,12 +94,12 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F005 — Procesamiento OpenAI aprobado | [Entrega consolidada](features/F005-procesamiento-ia-proposal.md): motor PDF, perfiles, metadatos, recuperación y fallidos implementados con pruebas sintéticas. Cuenta/datos reales y worker Linux conservan verificaciones posteriores. |
 | F006 — Metadatos configurables | Perfiles y esquema versionados incluidos en F005. |
 | F007 — Resultados y operación | Consulta y acciones auditadas sobre fallidos incluidas en F005. Dashboard/reportes avanzados posteriores. |
-| F008 — Piloto real (propuesto) | [Entorno aislado](features/F008-ia-real-piloto-proposal.md) para consumir OpenAI con worker Linux. Requiere decidir el adelanto de Docker/parte de FINAL y presupuesto. |
+| F008 — Piloto real (aprobado) | [Entorno aislado](features/F008-ia-real-piloto-proposal.md) preparado; ejecución Docker/Linux e inferencia pendientes. Un PDF ficticio inicial, techo USD 5, Compose con variables en ejecución y confirmación económica antes del consumo. |
 | F009 — Clasificación archivística (propuesta) | [Flujo conjunto](features/F009-clasificacion-archivistica-proposal.md): autoridades/prioridad, tipos/subtipos/facetas, referencias vectoriales, confianza, Excel y maestro. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 
-La base técnica y F002/F002B/F003/F004A/F004B/F005 están aprobadas; las entregas siguientes
-requieren su propio alcance.
+La base técnica y F002/F002B/F003/F004A/F004B/F005/F008 están aprobadas. F008 está
+pendiente de verificar en Linux; F009 conserva su propia propuesta y decisiones.
 El dashboard y los reportes avanzados
 se planificarán después. Las funciones de seguridad, historial y recuperación
 acompañarán a las features que las necesitan; no serán un endurecimiento posterior.

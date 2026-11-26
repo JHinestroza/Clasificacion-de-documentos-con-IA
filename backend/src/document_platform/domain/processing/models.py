@@ -12,6 +12,7 @@ Record = dict[str, Any]
 CAUSES = frozenset(
     {
         "ai_disabled",
+        "financial_approval_required",
         "profile_missing",
         "access_revoked",
         "provider_input_limit",

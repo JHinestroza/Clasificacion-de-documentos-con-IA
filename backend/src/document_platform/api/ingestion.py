@@ -7,8 +7,8 @@ from fastapi.security import APIKeyCookie
 from pydantic import Field, StrictBool
 
 from document_platform.api.identity import (
-    SESSION_COOKIE,
     InputModel,
+    cookie_names,
     csrf_token,
     invoke,
     no_cache,
@@ -46,7 +46,9 @@ def ingestion_router(
         dependencies=[
             Depends(no_cache),
             Depends(
-                APIKeyCookie(name=SESSION_COOKIE, scheme_name="sessionCookie", auto_error=False)
+                APIKeyCookie(
+                    name=cookie_names(settings)[0], scheme_name="sessionCookie", auto_error=False
+                )
             ),
         ],
     )

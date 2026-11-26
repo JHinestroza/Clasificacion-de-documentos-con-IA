@@ -113,7 +113,8 @@ class ProcessingService:
                 "fonds": repo.list_fonds(actor),
                 "model": self.settings.ai_model,
                 "enabled": self.settings.ai_enabled,
-                "worker_deferred": True,
+                "worker_deferred": self.settings.deployment != "pilot",
+                "payment_approval_required": self.settings.deployment == "pilot",
                 "key_configured": bool(self.settings.ai_api_key) if actor.is_superuser else None,
             }
 

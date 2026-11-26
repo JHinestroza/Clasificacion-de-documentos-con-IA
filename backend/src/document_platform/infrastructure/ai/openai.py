@@ -93,6 +93,7 @@ class OpenAIProvider:
                     model=model,
                     instructions=SYSTEM + "\nPROFILE:\n" + profile.model_dump_json(),
                     input=cast(ResponseInputParam, [{"role": "user", "content": content}]),
+                    service_tier="default",
                     store=False,
                     background=False,
                     max_output_tokens=settings.ai_max_output_tokens,

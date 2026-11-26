@@ -7,9 +7,12 @@ PostgreSQL y RabbitMQ están provisionados con TLS verificado. F004A añade un p
 React de cuentas/auditoría verificado en navegador. Su CA tiene confianza autorizada
 en el almacén Windows de Usuario. F004B incorpora ingreso de PDF por carpeta y publicación de trabajos; la extracción
 y los metadatos se implementan en F005 mediante OpenAI, perfiles y consulta de fallidos.
-El núcleo se verifica con un arnés sintético; Docker y los workers Linux se difieren a
-la feature final por indicación del responsable.
+El núcleo se verifica con un arnés sintético. F008 adelanta un piloto Docker/Linux
+aprobado, inicialmente un PDF ficticio y techo USD 5; está pendiente de ejecutar.
+El despliegue institucional sigue en FINAL y el responsable instalará Docker.
 
+- [Piloto Docker/Linux aislado](pilot-linux.md): arranque sin IA, prueba Linux y
+  confirmación económica separada antes de consumir.
 - [Procesamiento con OpenAI](processing-local.md): clave .env, perfiles, resultados y fallidos.
 - [Ingreso local de PDF — UFM](ingestion-local.md): carpetas, lotes, proceso de ingreso,
   recuperación y permisos.
@@ -93,7 +96,7 @@ PostgreSQL usa `verify-full`, CA, hostname y TLS mínimo 1.2. RabbitMQ exige CA 
 nombre. No existe bandera de aplicación para deshabilitar las comprobaciones.
 El worker comparte ajustes, sin necesitar la clave privada API. Celery acepta JSON;
 resultados, eventos y control remoto permanecen deshabilitados. No iniciar Celery
-worker en Windows: su ejecución soportada se verificará en Linux al final.
+worker en Windows: su ejecución soportada se verificará en Linux mediante F008.
 
 ## Comprobaciones
 
@@ -108,8 +111,8 @@ $env:RUN_PG_INTEGRATION = '1'
 # Con permisos F004B provisionados para la cola sintética:
 $env:RUN_RABBIT_INGESTION = '1'
 .\backend\.venv\Scripts\python.exe -m pytest -c backend/pyproject.toml backend/tests tests -q -W error -p no:cacheprovider --basetemp $testRun
-.\backend\.venv\Scripts\python.exe -m ruff check --config backend/pyproject.toml backend scripts tests
-.\backend\.venv\Scripts\python.exe -m ruff format --check --config backend/pyproject.toml backend scripts tests
+.\backend\.venv\Scripts\python.exe -m ruff check --config backend/pyproject.toml backend scripts tests deploy/pilot
+.\backend\.venv\Scripts\python.exe -m ruff format --check --config backend/pyproject.toml backend scripts tests deploy/pilot
 .\backend\.venv\Scripts\python.exe -m mypy --config-file backend/pyproject.toml backend/src/document_platform scripts
 .\backend\.venv\Scripts\python.exe -m pip check
 git diff --check
@@ -134,8 +137,9 @@ conservadas: no se ejecuta DROP ni se eliminan datos automáticamente.
   Tras cinco fallos por cuenta, esperar a que venza la ventana configurada.
 - Bootstrap repetido: no cambia contraseña ni recrea al superusuario. No es un reset.
 
-No hay imágenes publicadas, Compose ni despliegue final. La publicación requiere
-registro y autorización expresa.
+No hay imágenes publicadas ni despliegue institucional final. F008 prepara
+Dockerfile.pilot y docker-compose.pilot.yml, todavía sin ejecución verificada.
+La publicación requiere registro y autorización expresa.
 
 ## Comprobación adicional F004B
 

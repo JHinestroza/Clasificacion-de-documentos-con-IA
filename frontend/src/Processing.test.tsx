@@ -64,6 +64,7 @@ let profiles: unknown[];
 let fetcher: ReturnType<typeof vi.fn>;
 let deferFirst: ((value: Response) => void) | null;
 let delayed: boolean;
+let pilot: boolean;
 const response = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
         status,
@@ -83,6 +84,7 @@ beforeEach(() => {
     failed = [failure];
     profiles = [];
     delayed = false;
+    pilot = false;
     deferFirst = null;
     fetcher = vi.fn(async (input: string, options: RequestInit = {}) => {
         if (input.endsWith("/auth/me")) return response(current);
@@ -94,7 +96,8 @@ beforeEach(() => {
                 model: "gpt-5.4-mini-2026-03-17",
                 enabled: false,
                 key_configured: false,
-                worker_deferred: true,
+                worker_deferred: !pilot,
+                payment_approval_required: pilot,
             });
         if (input.endsWith("/processing/template")) return response(definition);
         if (input.endsWith("/profiles") && options.method === "POST") {
@@ -160,6 +163,18 @@ beforeEach(() => {
         return response({}, 404);
     });
     vi.stubGlobal("fetch", fetcher);
+});
+
+it("explains that a funded key does not authorize pilot consumption", async () => {
+    pilot = true;
+    mount();
+    expect(await screen.findByText("Piloto aislado")).toBeInTheDocument();
+    expect(
+        screen.getByText(/Añadir una clave con saldo no inicia envíos/),
+    ).toBeInTheDocument();
+    expect(
+        screen.queryByText("Clave configurada en el servidor"),
+    ).not.toBeInTheDocument();
 });
 
 it("rejects the processing URL without consultation permission", async () => {

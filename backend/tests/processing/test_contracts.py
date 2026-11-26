@@ -142,6 +142,7 @@ def test_openai_sends_inline_pdf_without_storage_tools_or_hidden_retries(
         assert str(request.url) == "https://api.openai.com/v1/responses"
         body = json.loads(request.content)
         assert body["store"] is False and body["background"] is False
+        assert body["service_tier"] == "default"
         assert "tools" not in body and "previous_response_id" not in body
         assert body["text"]["format"]["strict"] is True
         assert body["input"][0]["content"][0]["file_data"].startswith(

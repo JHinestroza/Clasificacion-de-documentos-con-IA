@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from document_platform.api.health import health_router
-from document_platform.api.identity import CSRF_COOKIE, SESSION_COOKIE, identity_router
+from document_platform.api.identity import cookie_names, identity_router
 from document_platform.api.ingestion import ingestion_router
 from document_platform.api.processing import processing_router
 from document_platform.api.security import RequireHTTPS
@@ -39,6 +39,8 @@ def create_app(
     )
     identity = identity or build_identity_service(settings)
     app.state.identity_service = identity
+    session_cookie, csrf_cookie = cookie_names(settings)
+    app.state.session_cookie_name = session_cookie
 
     @app.exception_handler(IdentityError)
     async def identity_error(request: Request, error: IdentityError) -> JSONResponse:
@@ -46,7 +48,7 @@ def create_app(
             {"detail": str(error)}, status_code=error.status, headers={"Cache-Control": "no-store"}
         )
         if error.status == 401:
-            for name in (SESSION_COOKIE, CSRF_COOKIE):
+            for name in (session_cookie, csrf_cookie):
                 response.delete_cookie(
                     name, path="/", secure=True, httponly=True, samesite="strict"
                 )

@@ -679,13 +679,28 @@ export function ProcessingPage() {
                             </span>
                             {user?.is_superuser && (
                                 <span className="metadata-key-state">
-                                    {overview.data?.key_configured
-                                        ? "Clave configurada en el servidor"
-                                        : "Clave pendiente de configuración"}
+                                    {overview.data?.payment_approval_required
+                                        ? "Consumo real sujeto a autorización por prueba"
+                                        : overview.data?.key_configured
+                                          ? "Clave configurada en el servidor"
+                                          : "Clave pendiente de configuración"}
                                 </span>
                             )}
                         </div>
                     </section>
+                    {overview.data?.payment_approval_required && (
+                        <div className="metadata-stage-note">
+                            <BookOpen size={21} aria-hidden="true" />
+                            <div>
+                                <strong>Piloto aislado</strong>
+                                <p>
+                                    El consumo de IA requiere confirmar cada
+                                    prueba. Añadir una clave con saldo no inicia
+                                    envíos automáticamente.
+                                </p>
+                            </div>
+                        </div>
+                    )}
                     {overview.data?.worker_deferred && (
                         <div className="metadata-stage-note">
                             <BookOpen size={21} aria-hidden="true" />

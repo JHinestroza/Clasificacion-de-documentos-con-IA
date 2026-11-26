@@ -8,6 +8,8 @@
 *.yml text eol=lf
 *.md text eol=lf
 Dockerfile text eol=lf
+Dockerfile.* text eol=lf
+.dockerignore text eol=lf
 
 # Frontend sources and lockfile use stable line endings across Windows/Linux.
 *.ts text eol=lf

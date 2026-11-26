@@ -16,6 +16,8 @@ export const processingStates: Record<string, string> = {
     blocked: "Requiere revisión",
 };
 export const processingReasons: Record<string, string> = {
+    financial_approval_required:
+        "Este intento requiere una autorización de consumo vigente para el PDF seleccionado.",
     provider_outcome_unknown:
         "No se pudo confirmar la respuesta del proveedor. Revisa el intento antes de reenviarlo.",
     provider_transient:

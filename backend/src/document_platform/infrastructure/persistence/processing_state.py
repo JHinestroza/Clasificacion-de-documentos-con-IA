@@ -149,6 +149,17 @@ class ProcessingStateRepository(IngestionRepository):
             (job_id, ordinal, ordinal),
         ).fetchall()
 
+    def call_context(self, call_id: UUID) -> Record | None:
+        """Bind a payment allowance to the committed call intent and immutable source."""
+        return self.connection.execute(
+            """SELECT c.id,c.job_id,c.state,e.model,e.profile_id,d.sha256,d.pages,
+            (SELECT count(*) FROM processing.provider_calls x WHERE x.job_id=c.job_id) AS calls,
+            (SELECT count(*) FROM processing.provider_calls) AS pilot_calls
+            FROM processing.provider_calls c JOIN processing.executions e ON e.job_id=c.job_id
+            JOIN ingestion.documents d ON d.id=e.document_id WHERE c.id=%s""",
+            (call_id,),
+        ).fetchone()
+
     def begin_call(self, job_id: UUID, token: UUID, ordinal: int, sha256: str) -> UUID:
         self.fenced(job_id, token)
         call_id = uuid4()

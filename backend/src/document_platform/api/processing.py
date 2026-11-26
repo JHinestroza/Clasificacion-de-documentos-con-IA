@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from fastapi.security import APIKeyCookie
 
 from document_platform.api.identity import (
-    SESSION_COOKIE,
+    cookie_names,
     csrf_token,
     invoke,
     no_cache,
@@ -34,7 +34,9 @@ def processing_router(
         dependencies=[
             Depends(no_cache),
             Depends(
-                APIKeyCookie(name=SESSION_COOKIE, scheme_name="sessionCookie", auto_error=False)
+                APIKeyCookie(
+                    name=cookie_names(settings)[0], scheme_name="sessionCookie", auto_error=False
+                )
             ),
         ],
     )

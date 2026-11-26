@@ -1,5 +1,9 @@
 # Preguntas y decisiones pendientes
 
+Actualización 2026-11-26: F008 adelanta el piloto aislado Docker/Linux con un PDF
+ficticio y techo USD 5. Las referencias históricas a FINAL conservan el despliegue
+institucional; la excepción y el bloqueo económico se describen al final.
+
 Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature afectada.
 
 ## Decisiones cerradas
@@ -10,7 +14,8 @@ Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature a
 - Los PDF se mueven físicamente a su carpeta de resultado.
 - Eliminar un fallido: retirarlo del reencolamiento conservando PDF e historial,
   registrando quién, cuándo y por qué. No es una autorización de borrado físico.
-- Docker no está instalado. El responsable difiere esa parte a una feature final.
+- El responsable instalará Docker Desktop con motor Linux para F008 aprobada.
+  El despliegue institucional completo conserva su alcance FINAL.
 - El responsable confirma que las ubicaciones actuales están cifradas; no se ha
   comprobado técnicamente la cobertura del host ni la de un futuro servidor.
 - Los secretos operativos se guardan en `.env`, excluido del repositorio.
@@ -48,8 +53,8 @@ Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature a
 
 ## Antes del primer release
 
-- Instalar Docker y definir el despliegue Linux en la feature final; comprobar
-  recursos, ubicación de volúmenes y cifrado del almacenamiento y respaldos.
+- Instalar Docker para el piloto F008 y comprobar su ejecución Linux. En FINAL,
+  completar el despliegue institucional, ubicación de volúmenes, cifrado y respaldos.
 - Revalidar PostgreSQL, RabbitMQ, permisos, reinicios y workers en el despliegue
   Linux; las pruebas locales Windows no sustituyen esa verificación.
 - Versión, criterios de aceptación, CI y estrategia de integración de `develop`
@@ -104,12 +109,14 @@ El responsable pidió iniciar consumo real y ampliar autores, tipos, búsqueda p
 referencias, confianza y Excel/registro maestro. Requisitos recibidos R19–R26.
 Las propuestas [F008](features/F008-ia-real-piloto-proposal.md),
 [F009](features/F009-clasificacion-archivistica-proposal.md) y
-[ADR 0010](decisions/0010-clasificacion-archivistica-proposal.md) son concretas pero
-no están implementadas ni convierten decisiones nuevas en aprobadas.
+[ADR 0010](decisions/0010-clasificacion-archivistica-proposal.md) distinguen el
+piloto aprobado de la ampliación archivística todavía propuesta.
 
-- Adelantar Docker/Linux para un piloto aislado, o conservar su orden FINAL. Se
-  propone el piloto para habilitar IA real sin consumir el backlog operativo.
-- Presupuesto y documentos del primer lote real; primer envío recomendado ficticio.
+- Resuelto: adelantar F008 aislada, primer PDF ficticio y techo global USD 5.
+  El responsable instalará Docker Desktop; la ejecución Linux sigue pendiente.
+- Resuelto: .env raíz y variables explícitas en Compose, sin secretos en imágenes.
+- El responsable aporta la clave con saldo. Nunca añadir fondos o cambiar
+  facturación; confirmar cada prueba económica concreta antes de consumir.
   No pedir la clave en chat. Las pruebas automatizadas permanecen simuladas.
 - Qué significa prioridad: autor principal, orden de procesamiento o ambos; lista,
   variantes y reglas de empate. Se consultó al responsable.
@@ -123,5 +130,6 @@ no están implementadas ni convierten decisiones nuevas en aprobadas.
   de maestro y futuras unidades múltiples dentro de un PDF.
 
 Solicitud de IA real no significa que el worker ya esté habilitado ni que puedan
-enviarse documentos institucionales no identificados. Esta actualización solo
-registra planificación; no cambia .env, servicios, confianza, base ni secretos.
+enviarse documentos institucionales no identificados. F008 prepara archivos de piloto y secretos aislados en el .env, conservando los
+operativos; no ha ejecutado inferencias ni verificado contenedores. F009 sigue en
+planificación. Consultar [guía del piloto](pilot-linux.md).

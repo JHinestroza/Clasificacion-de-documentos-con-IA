@@ -102,6 +102,10 @@ class Settings(BaseSettings):
     dependency_timeout_seconds: int = Field(default=3, ge=2, le=10)
     log_level: str = Field(default="INFO", pattern=r"^(DEBUG|INFO|WARNING|ERROR|CRITICAL)$")
 
+    deployment: Literal["local", "pilot"] = "local"
+    pilot_allow_paid: bool = False
+    pilot_approval_file: Path | None = None
+
     ai_enabled: bool = False
     ai_provider: Literal["openai"] = "openai"
     ai_model: str = Field(
