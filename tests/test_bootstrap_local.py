@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
@@ -16,6 +17,14 @@ from dotenv import dotenv_values
 
 from document_platform.config import Settings
 from scripts.bootstrap_local import ASSET_PATHS, ENV_SECRETS, BootstrapError, bootstrap
+
+
+@pytest.fixture(autouse=True)
+def isolate_operator_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Bootstrap contracts use only each synthetic dotenv, including inside Compose."""
+    for name in tuple(os.environ):
+        if name.startswith("APP_"):
+            monkeypatch.delenv(name)
 
 
 @pytest.fixture

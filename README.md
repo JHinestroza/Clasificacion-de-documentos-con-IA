@@ -8,8 +8,8 @@ en PostgreSQL con TLS. RabbitMQ está integrado por AMQPS. F004A incorpora un po
 para cuentas y auditoría. F004B añade ingreso por carpetas para UFM, lotes con
 controles, movimientos recuperables, estados e historial y publicación por AMQPS.
 F005 incorpora el motor OpenAI, perfiles versionados, consulta de metadatos y gestión
-de fallidos con pruebas sintéticas. F008 prepara un piloto Docker/Linux aislado,
-aprobado para un PDF ficticio y un techo de USD 5; su ejecución aún requiere Docker.
+de fallidos con pruebas sintéticas. F008 dispone de un piloto Docker/Linux aislado, aprobado para un PDF ficticio y un
+techo de USD 5. F008B incorpora su manual y verificación con respuestas de IA simuladas.
 La cola operativa Windows todavía no se procesa automáticamente. La IA del piloto
 permanece bloqueada hasta confirmar la primera prueba concreta.
 
@@ -26,6 +26,9 @@ ramas existentes. Los releases tendrán versión y tag cuando cumplan criterios
 acordados. Las publicaciones remotas requieren autorización expresa.
 
 ## Documentación
+
+Para comenzar las pruebas: [manual de evaluación de IA](docs/manual-evaluacion-ia.md),
+con ubicación de la API key, edición del prompt y criterios del PDF ficticio.
 
 - [Requisitos y restricciones](docs/requirements.md).
 - [Preguntas y decisiones pendientes](docs/open-questions.md).
@@ -44,6 +47,7 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 - [Configurar y consultar metadatos](docs/processing-local.md).
 - [F008: piloto aprobado, verificación Linux pendiente](docs/features/F008-ia-real-piloto-proposal.md).
 - [Arrancar el piloto sin consumo de IA](docs/pilot-linux.md).
+- [F008B: manual y preparación de la evaluación](docs/features/F008B-manual-evaluacion-ia.md).
 - [ADR: aislamiento y autorización económica](docs/decisions/0011-piloto-linux.md).
 - [F009 propuesta: clasificación archivística, confianza y Excel](docs/features/F009-clasificacion-archivistica-proposal.md).
 - [Contrato OpenAPI del piloto F008](docs/api/F008-openapi.json).

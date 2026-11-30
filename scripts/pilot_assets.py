@@ -166,7 +166,8 @@ def broker_definitions(
     return result
 
 
-def leaf_assets(root: Path, output: Path) -> None:
+def leaf_assets(root: Path, output: Path, *, renew: bool = False) -> None:
+    """Issue strict X.509 leaves; explicit renewal keeps the CA, SANs and private keys."""
     ca_path = root / ".local/certs/ca.crt"
     ca = x509.load_pem_x509_certificate(ca_path.read_bytes())
     ca_key = serialization.load_pem_private_key((root / ".local/certs/ca.key").read_bytes(), None)
@@ -214,8 +215,12 @@ def leaf_assets(root: Path, output: Path) -> None:
                 or public(key) != public(previous)
             ):
                 raise ValueError("Existing service identity differs")
-            continue
-        key = ec.generate_private_key(ec.SECP256R1())
+            if not renew:
+                previous.extensions.get_extension_for_class(x509.AuthorityKeyIdentifier)
+                previous.extensions.get_extension_for_class(x509.SubjectKeyIdentifier)
+                continue
+        else:
+            key = ec.generate_private_key(ec.SECP256R1())
         names = [
             x509.DNSName(hostname),
             x509.DNSName("localhost"),
@@ -230,19 +235,39 @@ def leaf_assets(root: Path, output: Path) -> None:
             .not_valid_before(now - timedelta(minutes=5))
             .not_valid_after(min(now + timedelta(days=90), ca.not_valid_after_utc))
             .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
+            .add_extension(x509.SubjectKeyIdentifier.from_public_key(key.public_key()), False)
+            .add_extension(
+                x509.AuthorityKeyIdentifier.from_issuer_public_key(ca_key.public_key()), False
+            )
+            .add_extension(
+                x509.KeyUsage(True, False, False, False, False, False, False, False, False),
+                critical=True,
+            )
             .add_extension(x509.SubjectAlternativeName(names), critical=False)
             .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), critical=False)
             .sign(ca_key, hashes.SHA256())
         )
-        write_new(
-            key_path,
-            key.private_bytes(
-                serialization.Encoding.PEM,
-                serialization.PrivateFormat.PKCS8,
-                serialization.NoEncryption(),
-            ),
-        )
-        write_new(cert, certificate.public_bytes(serialization.Encoding.PEM))
+        if not key_path.exists():
+            write_new(
+                key_path,
+                key.private_bytes(
+                    serialization.Encoding.PEM,
+                    serialization.PrivateFormat.PKCS8,
+                    serialization.NoEncryption(),
+                ),
+            )
+        content = certificate.public_bytes(serialization.Encoding.PEM)
+        if cert.exists():
+            archived = cert.with_name(
+                "previous-" + hashlib.sha256(cert.read_bytes()).hexdigest() + ".crt"
+            )
+            if not archived.exists():
+                write_new(archived, cert.read_bytes())
+            stage = cert.with_name("renewal-" + secrets.token_hex(8) + ".crt")
+            write_new(stage, content)
+            os.replace(stage, cert)
+        else:
+            write_new(cert, content)
 
 
 def synthetic_pdf(path: Path) -> None:

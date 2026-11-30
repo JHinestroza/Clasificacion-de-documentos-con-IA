@@ -6,8 +6,9 @@ Un paquete Python contiene API, dominio, casos de uso y adaptadores. Windows eje
 FastAPI HTTPS, PostgreSQL nativo TLS y RabbitMQ AMQPS. React/TypeScript se compila y
 sirve desde la API; no existe un servidor Node operativo ni otro backend web.
 F004B añade un proceso independiente de ingreso/validación/publicación. El worker
-Celery Linux del [piloto F008](pilot-linux.md) se prepara en un Compose aislado,
-aprobado pero aún sin ejecución verificada. El despliegue institucional sigue en
+Celery Linux del [piloto F008](pilot-linux.md) se ejecuta en un Compose aislado,
+verificado en F008B con proveedor simulado y TLS. La primera inferencia real está
+pendiente de clave y confirmación económica. El despliegue institucional sigue en
 FINAL. F005 implementa el motor OpenAI, perfiles, resultados y fallidos con un arnés
 sintético; no hay consumidor documental automático en Windows.
 

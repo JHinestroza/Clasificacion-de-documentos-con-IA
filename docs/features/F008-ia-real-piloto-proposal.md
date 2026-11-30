@@ -1,11 +1,27 @@
 # F008 — Piloto operativo de OpenAI
 
-- Estado: **aprobado; implementación preparada, verificación Docker/Linux pendiente**.
+- Estado: **aprobado; piloto Docker/Linux verificado con proveedor simulado;
+  primera inferencia real pendiente**.
 - Aprobación: 2026-11-26, un PDF ficticio inicial y techo global de USD 5.
 - Rama: feature/ia-real-piloto, desde develop 088f6ca.
 - Operación: [guía del piloto](../pilot-linux.md).
 - Decisión: [ADR 0011](../decisions/0011-piloto-linux.md).
 - [F009](F009-clasificacion-archivistica-proposal.md) conserva su estado de propuesta.
+
+## Actualización del 2026-11-30
+
+El responsable instaló Docker Desktop con motor Linux. [F008B](F008B-manual-evaluacion-ia.md)
+entrega el [manual del operador](../manual-evaluacion-ia.md), prompt copiable y
+verificación real de construcción/arranque/TLS. Pasaron 279 pruebas Linux (3 casos
+exclusivos de Windows omitidos) y 53 pruebas nativas dirigidas. La CA y las claves
+permanecieron iguales; se corrigieron certificados hoja, tmpfs y aislamiento de
+pruebas. Se inspeccionaron capas/configuración/historial y código contra secretos
+conocidos, sin coincidencias. El portal está en https://localhost:9443/.
+
+La clave estaba vacía al comprobar la preparación. El primer PDF ficticio todavía
+no se ha enviado al proveedor y su consumo requiere confirmación económica fresca.
+El commit b4676be ya estaba en develop al comenzar F008B; se registra ese estado
+observado, sin atribuirle el cierre de los criterios pendientes.
 
 ## Objetivo y autorizaciones
 
@@ -80,7 +96,7 @@ decisión. Un timeout puede implicar consumo sin resultado, sin reenvío automá
 - Pruebas de sesiones, contratos, guardas, SQL y worker Linux; guías, requisitos,
   ADR y [OpenAPI del piloto](../api/F008-openapi.json).
 
-## Verificación realizada
+## Verificación de la preparación inicial — 2026-11-26
 
 - Regresión completa nativa Windows: **272 pruebas pasaron** con PostgreSQL y
   RabbitMQ reales por TLS; proveedor de IA simulado. Evidencia privada:
@@ -116,26 +132,22 @@ observación y su verificación Linux permanecen pendientes. Evidencia privada:
 regression-final.txt y lease-repro.txt. Los ocho casos de política Celery se
 verificaron aparte después de su corrección final.
 
-## Aceptación pendiente antes de merge
+## Aceptación actualizada
 
-- Docker Desktop instalado, motor Linux operativo y recursos disponibles.
-- Cerrar o explicar con evidencia la incidencia nativa de mtime en recuperación;
-  la repetición aislada no sustituye una regresión completa consistente.
-- Descargar las imágenes fijadas por digest y construir ambas imágenes; comprobar contexto,
-  capas, variables y frontend sin secretos.
-- Arranque Compose, permisos POSIX, health/readiness y portal HTTPS verificado.
-- Pruebas dentro de Linux: suite completa, entrega Celery/late ACK, recuperación
-  después de perder un proceso, grants negativos y separación respecto de Windows.
-- Confirmación económica concreta del responsable, una petición real con el PDF
-  ficticio, metadatos válidos, movimiento a success, uso reportado e historial.
-- Registrar resultados reales y cualquier límite antes de integrar en develop.
+- Comprobados en F008B: Docker Linux, ambas imágenes, Compose, TLS, readiness,
+  acceso del operador, ausencia de secretos conocidos y suite completa Linux.
+- La recuperación de lease y la pérdida/reentrega Celery pasaron en Linux. Se
+  conserva la observación nativa de mtime y sus evidencias, sin relajar la huella.
+- Pendiente: API key, perfil elegido, confirmación económica concreta y primera
+  petición real ficticia con resultado válido, movimiento a success, uso e historial.
+- F008 sigue abierta hasta esa aceptación real. F008B documenta el avance verificado.
 
 ## Riesgos y exclusiones
 
-Docker no se encontró en PATH ni en las rutas habituales durante la preparación.
-El usuario indicó que lo instalará; no se intentó instalarlo o aceptar su licencia.
-Las imágenes están fijadas por versión/digest, pero todavía no fueron descargadas ni
-ejecutadas. No declarar verificados los health checks ni el consumidor Linux.
+Docker faltaba en la preparación del 2026-11-26. El responsable lo instaló y se
+verificó el motor Linux el 2026-11-30; no se instaló ni aceptó licencia en su nombre.
+Las imágenes fijadas por digest se descargaron/construyeron localmente y se ejecutó
+el consumidor Linux con FakeProvider. No se publicaron imágenes.
 
 El cifrado comunicado para Windows no acredita por sí solo volúmenes Docker/WSL
 ni respaldos. Solo se usan documentos ficticios. Datos institucionales, calidad
@@ -143,4 +155,6 @@ archivística, autores prioritarios, corpus/vector, confianza y Excel pertenecen
 decisiones posteriores. No incluye despliegue institucional, acceso remoto,
 publicaciones, migración del backlog ni purgas.
 
-Esta rama permanece sin merge mientras la verificación requerida esté pendiente.
+La preparación inicial se dejó sin merge. Al iniciar F008B se observó b4676be en
+develop; se conserva ese estado recibido. F008 no se declara completa: la primera
+inferencia real y los requisitos institucionales posteriores mantienen sus límites.

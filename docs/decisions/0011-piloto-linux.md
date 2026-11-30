@@ -1,6 +1,7 @@
 # ADR 0011 — Piloto Linux aislado y consumo explícito
 
-- Estado: **aprobado el 2026-11-26; verificación de ejecución pendiente**.
+- Estado: **aprobado el 2026-11-26; ejecución con proveedor simulado verificada
+  el 2026-11-30; primera petición real pendiente**.
 - Feature: [F008](../features/F008-ia-real-piloto-proposal.md).
 - Antecedente: punto 1 de [ADR 0010](0010-clasificacion-archivistica-proposal.md).
 - Operación: [piloto Linux](../pilot-linux.md).
@@ -82,4 +83,5 @@ releases ni cambios remotos sin autorización.
 - [RabbitMQ: definiciones](https://www.rabbitmq.com/docs/definitions) y [TLS](https://www.rabbitmq.com/docs/ssl).
 - [OpenAI: modelo, snapshot y precios](https://developers.openai.com/api/docs/models/gpt-5.4-mini).
 
-Las fuentes no acreditan que Docker o las imágenes estén operativos en este equipo.
+Las fuentes no acreditan la ejecución por sí solas. F008B conserva la evidencia
+local del arranque, TLS, imagen y pruebas Linux del 2026-11-30.

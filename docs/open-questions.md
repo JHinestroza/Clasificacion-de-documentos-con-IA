@@ -51,6 +51,18 @@ Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature a
 - Motor por API OpenAI elegido; concretar tratamiento de datos de la cuenta.
   Las pruebas siguen usando proveedor simulado, sin servicios de pago.
 
+## Avance del 2026-11-30 — evaluación del piloto
+
+Docker Desktop Linux está disponible. [F008B](features/F008B-manual-evaluacion-ia.md)
+entrega el [manual](manual-evaluacion-ia.md), prompt de ejemplo y el piloto HTTPS
+con arranque y 279 pruebas Linux correctas (3 exclusivas de Windows omitidas),
+además de 53 pruebas Windows dirigidas. Certificados hoja reparados conservando
+CA, claves y confianza. Sin inferencias reales ni acciones económicas.
+
+Pendiente para la primera evaluación: el responsable configura APP_AI_API_KEY en
+el .env, elige/guarda su perfil y confirma el envío concreto. La reserva/techo no
+permiten consumir automáticamente. F009 conserva sus preguntas y propuesta.
+
 ## Antes del primer release
 
 - Instalar Docker para el piloto F008 y comprobar su ejecución Linux. En FINAL,

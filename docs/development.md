@@ -8,8 +8,10 @@ React de cuentas/auditoría verificado en navegador. Su CA tiene confianza autor
 en el almacén Windows de Usuario. F004B incorpora ingreso de PDF por carpeta y publicación de trabajos; la extracción
 y los metadatos se implementan en F005 mediante OpenAI, perfiles y consulta de fallidos.
 El núcleo se verifica con un arnés sintético. F008 adelanta un piloto Docker/Linux
-aprobado, inicialmente un PDF ficticio y techo USD 5; está pendiente de ejecutar.
-El despliegue institucional sigue en FINAL y el responsable instalará Docker.
+aprobado, inicialmente un PDF ficticio y techo USD 5. Docker Desktop Linux y el
+piloto se verificaron en F008B con proveedor simulado: 279 pruebas pasaron y tres
+exclusivas de Windows se omitieron. El despliegue institucional sigue en FINAL.
+Consultar el [manual de evaluación](manual-evaluacion-ia.md) para clave y prompt.
 
 - [Piloto Docker/Linux aislado](pilot-linux.md): arranque sin IA, prueba Linux y
   confirmación económica separada antes de consumir.

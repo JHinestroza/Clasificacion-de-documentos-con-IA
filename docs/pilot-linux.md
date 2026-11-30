@@ -1,15 +1,19 @@
 # Piloto Linux aislado — F008
 
-Estado: preparado en feature/ia-real-piloto; **pendiente de ejecutar en Docker**.
+Actualizado: 2026-11-30. Docker Desktop con motor Linux disponible y construcción
+local comprobada. API, ingreso, PostgreSQL y RabbitMQ disponibles por TLS; 279
+pruebas Linux pasaron y tres exclusivas de Windows se omitieron. Consultar
+[resultados F008B](features/F008B-manual-evaluacion-ia.md). Primera inferencia pendiente de
+API key y confirmación económica.
 Usa únicamente PILOT001.pdf ficticio. No sustituye el entorno Windows existente.
 Alcance y aceptación: [F008](features/F008-ia-real-piloto-proposal.md) y
 [ADR 0011](decisions/0011-piloto-linux.md).
 Contrato estático: [OpenAPI del piloto](api/F008-openapi.json).
+Guía para el operador: [manual de evaluación de IA](manual-evaluacion-ia.md).
 
 ## Preparación
 
-El responsable instalará Docker Desktop, seleccionará contenedores Linux y abrirá
-el motor. La instalación, licencia y cualquier coste los decide él. Este proyecto
+El responsable instaló Docker Desktop; mantener el motor Linux abierto. La instalación, licencia y cualquier coste los decide él. Este proyecto
 no instala Docker ni acepta sus términos.
 
 Ejecutar PowerShell en la raíz del repositorio como Usuario. Usar el entorno Python
@@ -33,8 +37,26 @@ worker de pago, no manda PDF a OpenAI y no añade saldo.
 
 Las versiones y digests de imagen están fijados en Dockerfile.pilot y
 docker-compose.pilot.yml. Se consultaron sus etiquetas oficiales el 2026-11-26;
-su descarga, construcción y ejecución todavía deben comprobarse.
+su descarga, construcción local y ejecución se comprobaron el 2026-11-30.
 Si falta Docker o el motor no es Linux, el ayudante se detiene.
+
+## Renovar certificados del mismo piloto
+
+Para los certificados antiguos sin identificador de autoridad, o una renovación
+explícita de los mismos servicios con certificados aún vigentes, construir la
+imagen y ejecutar:
+
+~~~powershell
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot build
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot renew-tls
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot up
+~~~
+
+renew-tls detiene solo el proyecto del piloto, reemite certificados con la misma CA
+y claves, conserva los anteriores como previous-<huella>.crt y actualiza sus
+volúmenes sin cambiar claves ni CA. No instala confianza. Rechaza diferencias en
+claves/CA; esos cambios conservan su decisión de seguridad aparte. No desactivar
+la validación TLS para resolver un certificado inválido.
 
 ## Entrar y poner el PDF en cola
 
@@ -139,9 +161,10 @@ del .env y variables explícitas por servicio, sin pasarlas como argumentos.
 
 ## Límites pendientes
 
-Las comprobaciones de imágenes, arranque, red/TLS interno, UID/permisos, secretos
-en capas y recuperación Celery necesitan Docker Linux real. La primera inferencia
-necesita confirmación económica y evidencia aparte. No se ha integrado la rama.
+F008B comprobó construcción/arranque, red TLS, UID, ausencia de secretos conocidos
+en capas y recuperación real Celery con FakeProvider. La primera inferencia requiere
+API key, perfil elegido, confirmación económica y evidencia aparte. El commit base
+b4676be ya estaba en develop al iniciar F008B; ese estado no acredita cierre de F008.
 
 El cifrado de Windows comunicado por el responsable no acredita por sí solo
 volúmenes Docker/WSL y respaldos. Solo datos ficticios hasta comprobarlo. La

@@ -1,7 +1,7 @@
 """A funded key never bypasses a current document-bound operator approval."""
 
 import json
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -146,6 +146,25 @@ def test_funded_key_and_approval_still_need_explicit_live_mode(allowance, profil
     worker.assert_not_called()
 
 
+def test_cli_reports_unicode_docker_output_even_with_a_legacy_console():
+    import os
+    import subprocess
+    import sys
+
+    env = {key: value for key, value in os.environ.items() if not key.startswith("APP_")}
+    env["PYTHONIOENCODING"] = "cp1252"
+    code = (
+        "import sys; from pathlib import Path; import scripts.pilot as p; "
+        "sys.argv=['pilot','status']; p.operator=lambda:'synthetic'; "
+        "p.environment=lambda root:{}; "
+        "p.compose=lambda *a,**k:print('Build \\u2713'); "
+        "raise SystemExit(p.main())"
+    )
+    result = subprocess.run([sys.executable, "-B", "-c", code], env=env, capture_output=True)
+    assert result.returncode == 0
+    assert result.stdout.decode("utf-8").splitlines() == ["Build \u2713"]
+
+
 def test_launcher_excludes_operational_credentials_and_key_until_paid_mode(monkeypatch):
     values = {name: "synthetic-" + name + "x" * 40 for name in PILOT_NAMES}
     values |= {"APP_AI_API_KEY": "sk-synthetic-prepaid", "APP_DB_ADMIN_PASSWORD": "private-main"}
@@ -177,6 +196,87 @@ def test_assets_are_idempotent_and_keep_literal_operational_values(tmp_path):
     assert len(reader.pages) == 1 and "DOCUMENTO FICTICIO" in reader.pages[0].extract_text()
     assert prepare(tmp_path) == values
     assert all((tmp_path / path).read_bytes() == data for path, data in assets.items())
+
+
+def test_explicit_leaf_renewal_preserves_keys_and_passes_strict_tls(tmp_path):
+    import hashlib
+    import ssl
+
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+
+    from scripts.pilot_assets import leaf_assets
+
+    bootstrap(tmp_path / ".local")
+    prepare(tmp_path)
+    folder = tmp_path / ".local/pilot/tls"
+    ca_key = serialization.load_pem_private_key(
+        (tmp_path / ".local/certs/ca.key").read_bytes(), None
+    )
+    api_cert = folder / "api/server.crt"
+    original = x509.load_pem_x509_certificate(api_cert.read_bytes())
+    legacy = (
+        x509.CertificateBuilder()
+        .subject_name(original.subject)
+        .issuer_name(original.issuer)
+        .public_key(original.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(original.not_valid_before_utc)
+        .not_valid_after(original.not_valid_after_utc)
+    )
+    for extension in original.extensions:
+        if not isinstance(extension.value, x509.AuthorityKeyIdentifier | x509.SubjectKeyIdentifier):
+            legacy = legacy.add_extension(extension.value, extension.critical)
+    api_cert.write_bytes(
+        legacy.sign(ca_key, hashes.SHA256()).public_bytes(serialization.Encoding.PEM)
+    )
+    preserved = {
+        path: path.read_bytes()
+        for path in [
+            tmp_path / ".local/certs/ca.key",
+            tmp_path / ".local/certs/ca.crt",
+            folder / "ca.crt",
+            *(folder / name / "server.key" for name in ("api", "postgres", "rabbitmq")),
+        ]
+    }
+    previous = {
+        name: (folder / name / "server.crt").read_bytes()
+        for name in ("api", "postgres", "rabbitmq")
+    }
+    with pytest.raises(x509.ExtensionNotFound):
+        leaf_assets(tmp_path, folder)
+    leaf_assets(tmp_path, folder, renew=True)
+    assert all(path.read_bytes() == content for path, content in preserved.items())
+    for name, hostname in (
+        ("api", "localhost"),
+        ("postgres", "postgres-pilot"),
+        ("rabbitmq", "rabbitmq-pilot"),
+    ):
+        backup = folder / name / ("previous-" + hashlib.sha256(previous[name]).hexdigest() + ".crt")
+        assert backup.read_bytes() == previous[name]
+        client_ctx = ssl.create_default_context(cafile=str(folder / "ca.crt"))
+        assert client_ctx.verify_flags & ssl.VERIFY_X509_STRICT
+        server_ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        server_ctx.load_cert_chain(
+            str(folder / name / "server.crt"), str(folder / name / "server.key")
+        )
+        client_in, client_out, server_in, server_out = (ssl.MemoryBIO() for _ in range(4))
+        client = client_ctx.wrap_bio(
+            client_in, client_out, server_side=False, server_hostname=hostname
+        )
+        server = server_ctx.wrap_bio(server_in, server_out, server_side=True)
+        for _ in range(10):
+            for connection in (client, server):
+                with suppress(ssl.SSLWantReadError):
+                    connection.do_handshake()
+            if data := client_out.read():
+                server_in.write(data)
+            if data := server_out.read():
+                client_in.write(data)
+            if client.version() and server.version():
+                break
+        assert client.version() in {"TLSv1.2", "TLSv1.3"}
+        assert server.version() == client.version()
 
 
 def test_producer_and_worker_are_separate_without_admin_tags():

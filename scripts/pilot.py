@@ -2,10 +2,12 @@
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import shutil
 import subprocess
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -14,7 +16,7 @@ from uuid import uuid4
 
 from document_platform.infrastructure.ai.pilot import PaymentApproval, read_approval
 from document_platform.infrastructure.operator import operator
-from scripts.pilot_assets import MODEL, PILOT_NAMES, environment, prepare, write_new
+from scripts.pilot_assets import MODEL, PILOT_NAMES, environment, leaf_assets, prepare, write_new
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -161,12 +163,15 @@ def approve(values: dict[str, str], budget: str, reason: str, confirmed: bool) -
 
 
 def main() -> int:
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
         choices=(
             "prepare",
             "build",
+            "renew-tls",
             "up",
             "status",
             "describe",
@@ -190,6 +195,23 @@ def main() -> int:
         values = environment(ROOT)
         if args.command == "build":
             compose(["build", "api"], values)
+        elif args.command == "renew-tls":
+            compose(["--profile", "paid", "stop"], values)
+            leaf_assets(ROOT, ROOT / ".local/pilot/tls", renew=True)
+            compose(
+                [
+                    "run",
+                    "--rm",
+                    "--no-deps",
+                    "tls-init",
+                    "python",
+                    "-B",
+                    "deploy/pilot/tls_init.py",
+                    "--renew-certificates",
+                ],
+                values,
+            )
+            print("Leaf certificates renewed; CA and private keys unchanged. Run up to restart.")
         elif args.command == "up":
             compose(["run", "--rm", "--no-deps", "tls-init"], values)
             compose(["up", "-d", "--wait", "postgres-pilot", "rabbitmq-pilot"], values)
