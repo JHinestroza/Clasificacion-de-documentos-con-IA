@@ -238,6 +238,22 @@ Para parar el consumo y luego el entorno sin borrar datos:
 Parar no retira una petición ya enviada. Mantén volúmenes y colas; no uses purgas
 ni down -v para repetir una prueba.
 
+## Comparación preparada del prompt
+
+F008D guarda [el prompt de cartas](examples/prompt-carta-presentacion.txt) como
+perfil UFM v4, con los ocho campos originales. PILOT002 contiene la misma carta
+ficticia para contrastar la finalidad de presentación con la respuesta v3.
+El cambio configura criterios, sin insertar el resultado esperado como hecho.
+
+El informe puntual de PILOT001 tiene dos hojas: valores/páginas con revisión
+editable y contexto de ejecución. El JSON conserva el resultado completo.
+Carpetas e instrucciones en el [manual de usuario](manual-usuario.md).
+No existe todavía exportación masiva mediante un botón del portal.
+
+Consultar la selección con scripts.pilot describe --code PILOT002 no consume IA.
+Ejecutar otro análisis necesita la nueva confirmación descrita en
+[F008D](features/F008D-evaluacion-induccion.md); no reutilizar la autorización cerrada.
+
 ## Referencias técnicas
 
 - [Operación del piloto](pilot-linux.md): TLS, volúmenes y comandos.

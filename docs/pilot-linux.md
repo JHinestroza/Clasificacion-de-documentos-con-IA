@@ -7,7 +7,8 @@ pruebas Linux pasaron y tres exclusivas de Windows se omitieron. Consultar
 [F008C](features/F008C-evaluacion-ahorro-tokens.md) completó una petición ficticia
 real con perfil general v3: succeeded, 845 tokens de entrada y 183 de salida.
 Worker detenido y autorización desactivada. Consultar el resultado no consume IA.
-Usa únicamente PILOT001.pdf ficticio. No sustituye el entorno Windows existente.
+Usa PILOT001.pdf ficticio y, para la comparación solicitada F008D, PILOT002 con el
+mismo contenido y perfil nuevo. No sustituye el entorno Windows existente.
 Alcance y aceptación: [F008](features/F008-ia-real-piloto-proposal.md) y
 [ADR 0011](decisions/0011-piloto-linux.md).
 Contrato estático: [OpenAPI del piloto](api/F008-openapi.json).
@@ -149,6 +150,34 @@ Comprobar resultado completo, evidencia, modelo/perfil/uso e historial, y el
 movimiento confirmado a success. Un fallo o timeout preserva el PDF y la causa;
 un resultado desconocido no se reenvía automáticamente. Reprocesar exige acción
 auditada y otra confirmación. No modificar una autorización para saltar un bloqueo.
+
+## Comparar el prompt con PILOT002
+
+F008D prepara una copia del mismo fixture bajo el código de prueba PILOT002 y
+perfil UFM v4. El resultado v3 de PILOT001 queda intacto. La admisión registra
+el mismo hash como coincidencia de contenido; el código diferente es deliberado
+para esta comparación sintética, no una política para duplicar documentos reales.
+
+Consultar sin consumir:
+
+~~~powershell
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot describe --code PILOT002
+~~~
+
+Debe mostrar una página, queued, perfil v4 y cero llamadas. La autorización del
+primer envío está cerrada. Después de una confirmación económica NUEVA que cubra
+esta selección concreta, los comandos de consumo serían:
+
+~~~powershell
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot approve --code PILOT002 --budget-usd 2 --reason "Comparación concreta autorizada por el responsable" --confirm-paid-consumption
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot start-paid --code PILOT002
+~~~
+
+El importe 2 es el presupuesto acumulado de reservas del ledger: una del primer
+intento y otra para esta petición. El techo global continúa en USD 5. No representa
+un cargo real de USD 2 ni autoriza otras peticiones. Mantener el worker detenido y
+approval false mientras no exista la nueva confirmación. La estimación y el alcance
+están en [F008D](features/F008D-evaluacion-induccion.md).
 
 ## Parar y conservar el trabajo
 

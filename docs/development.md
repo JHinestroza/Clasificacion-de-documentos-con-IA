@@ -30,7 +30,8 @@ Ejecutar PowerShell desde la raíz del repositorio con la cuenta propia `Usuario
 Se requiere Python 3.13 o 3.14. No crear archivos con cuentas sandbox Codex.
 Las dependencias directas y herramientas están fijadas en `backend/pyproject.toml`;
 los snapshots fijan también las transitivas resueltas en Windows/CPython 3.14.6.
-Revalidarlos al cambiar de plataforma/Python; Linux no está certificado aún.
+Revalidarlos al cambiar de plataforma/Python. El piloto Linux se verificó en
+F008B/F008C; esto no certifica el despliegue institucional.
 
 ```powershell
 python -m venv backend/.venv

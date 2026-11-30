@@ -7,8 +7,8 @@ FastAPI HTTPS, PostgreSQL nativo TLS y RabbitMQ AMQPS. React/TypeScript se compi
 sirve desde la API; no existe un servidor Node operativo ni otro backend web.
 F004B añade un proceso independiente de ingreso/validación/publicación. El worker
 Celery Linux del [piloto F008](pilot-linux.md) se ejecuta en un Compose aislado,
-verificado en F008B con proveedor simulado y TLS. La primera inferencia real está
-pendiente de clave y confirmación económica. El despliegue institucional sigue en
+verificado en F008B con proveedor simulado y TLS. F008C completó una inferencia
+real ficticia autorizada; F008D prepara su comparación sin consumir todavía. El despliegue institucional sigue en
 FINAL. F005 implementa el motor OpenAI, perfiles, resultados y fallidos con un arnés
 sintético; no hay consumidor documental automático en Windows.
 
@@ -125,7 +125,7 @@ El ingreso publica también notificaciones y reintentos persistidos, sin analiza
 ni consumir documentos. El productor incorpora configure/write de failed y conserva
 sus permisos de lectura anteriores. Las pruebas AMQPS usan ingestion_test, sin
 purga ni consumo operativo. El registro de tarea rechaza Windows; ciclo de vida,
-ACK/redelivery y consumidor Linux se verificarán primero en F008; la integración
+ACK/redelivery y consumidor Linux se verificaron con FakeProvider en F008B; la integración
 institucional completa continúa en FINAL.
 
 [ADR 0009](decisions/0009-procesamiento-ia-api-proposal.md) y

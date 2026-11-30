@@ -11,13 +11,16 @@ from document_platform.domain.identity.models import ConflictError
 from document_platform.domain.processing.defaults import initial_profile
 from document_platform.identity_admin import initialize_database
 from document_platform.identity_runtime import build_identity_service
+from document_platform.infrastructure.ai.pilot import PILOT_CODES
 from document_platform.infrastructure.persistence.database import connect_database
 from document_platform.infrastructure.storage.intake import IntakeStorage
 from document_platform.ingestion_runtime import build_ingestion_service
 from document_platform.processing_runtime import build_processing_service
 
 
-def describe(settings: Settings) -> dict[str, Any]:
+def describe(settings: Settings, code: str = "PILOT001") -> dict[str, Any]:
+    if code not in PILOT_CODES:
+        raise ValueError("Unsupported synthetic pilot code")
     with connect_database(settings) as connection:
         rows = connection.execute(
             """SELECT j.id AS job_id,d.id AS document_id,d.sha256,d.code,d.pages,
@@ -29,8 +32,8 @@ def describe(settings: Settings) -> dict[str, Any]:
             LEFT JOIN processing.executions e ON e.job_id=j.id
             JOIN processing.assignments a ON a.fonds_id=d.fonds_id
             JOIN processing.profiles p ON p.id=COALESCE(e.profile_id,a.profile_id)
-            WHERE d.code='PILOT001' ORDER BY j.attempt DESC LIMIT 1""",
-            (settings.ai_model,),
+            WHERE d.code=%s ORDER BY j.attempt DESC LIMIT 1""",
+            (settings.ai_model, code),
         ).fetchone()
     if rows is None:
         raise ValueError("Pilot document is not admitted yet")
@@ -95,6 +98,7 @@ def bootstrap() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("bootstrap", "describe"))
+    parser.add_argument("--code", choices=PILOT_CODES, default="PILOT001")
     args = parser.parse_args()
     try:
         settings = Settings()
@@ -103,7 +107,7 @@ def main() -> int:
         if args.command == "bootstrap":
             bootstrap()
         else:
-            print(json.dumps(describe(settings), default=str))
+            print(json.dumps(describe(settings, args.code), default=str))
     except Exception:
         print("pilot_command_unavailable; no private diagnostics printed.")
         return 1
