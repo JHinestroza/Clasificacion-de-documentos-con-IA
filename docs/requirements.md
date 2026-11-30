@@ -1,6 +1,6 @@
 # Requisitos y restricciones
 
-Actualizado: 2026-11-26. Fuente: instrucciones del responsable del proyecto.
+Actualizado: 2026-11-30. Fuente: instrucciones del responsable del proyecto.
 Este documento registra requisitos; no acredita funcionalidades implementadas.
 
 ## Acordado
@@ -9,7 +9,7 @@ Este documento registra requisitos; no acredita funcionalidades implementadas.
 | --- | --- |
 | R01 | Trabajar por features con alcance, documentación, verificación y pendientes propios. |
 | R02 | Mantener estado persistente e historial de documentos y trabajos para identificar avances y fallos. |
-| R03 | Desarrollar inicialmente en Windows. Docker Compose con servicios Linux está aprobado; F008 adelanta un piloto aislado, inicialmente un PDF ficticio y máximo USD 5. El responsable instaló Docker Desktop con motor Linux; F008B verifica el piloto con proveedor simulado. El despliegue institucional completo permanece en FINAL. |
+| R03 | Desarrollar inicialmente en Windows. Docker Compose con servicios Linux está aprobado; F008 adelanta un piloto aislado, inicialmente un PDF ficticio y máximo USD 5. El responsable instaló Docker Desktop con motor Linux; F008B verifica el piloto con proveedor simulado; F008C completa una petición real ficticia autorizada. El despliegue institucional completo permanece en FINAL. |
 | R04 | Mover físicamente los archivos desde ingreso/procesamiento hacia `failed` o `success`; retirarlos del origen solo mediante una operación recuperable que preserve su contenido. |
 | R05 | Ingresar documentos desde una carpeta mediante una interfaz amigable con controles de inicio y parada. Definir pausa y cancelación por separado. |
 | R06 | Omitir una nueva ingestión si su código ya está registrado y dejar constancia del motivo. Ejemplos acordados: CAB01.pdf/CAB02.pdf con códigos completos CAB01/CAB02, conservando ceros. |
@@ -94,12 +94,13 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F005 — Procesamiento OpenAI aprobado | [Entrega consolidada](features/F005-procesamiento-ia-proposal.md): motor PDF, perfiles, metadatos, recuperación y fallidos implementados con pruebas sintéticas. Cuenta/datos reales y worker Linux conservan verificaciones posteriores. |
 | F006 — Metadatos configurables | Perfiles y esquema versionados incluidos en F005. |
 | F007 — Resultados y operación | Consulta y acciones auditadas sobre fallidos incluidas en F005. Dashboard/reportes avanzados posteriores. |
-| F008 — Piloto real (aprobado) | [Entorno aislado](features/F008-ia-real-piloto-proposal.md) verificado en Docker/Linux con simulador; primera inferencia real pendiente. Un PDF ficticio inicial, techo USD 5, Compose con variables en ejecución y confirmación económica antes del consumo. |
+| F008 — Piloto real (aprobado) | [Entorno aislado](features/F008-ia-real-piloto-proposal.md) verificado en Docker/Linux con simulador y una inferencia real ficticia autorizada, documentada en [F008C](features/F008C-evaluacion-ahorro-tokens.md). Un PDF ficticio inicial, techo USD 5, Compose con variables en ejecución y confirmación económica antes del consumo. |
 | F009 — Clasificación archivística (propuesta) | [Flujo conjunto](features/F009-clasificacion-archivistica-proposal.md): autoridades/prioridad, tipos/subtipos/facetas, referencias vectoriales, confianza, Excel y maestro. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 
-La base técnica y F002/F002B/F003/F004A/F004B/F005/F008 están aprobadas. F008 está
-pendiente de verificar en Linux; F009 conserva su propia propuesta y decisiones.
+La base técnica y F002/F002B/F003/F004A/F004B/F005/F008 están aprobadas. F008 completa
+la aceptación del piloto Linux con un PDF ficticio; otra petición necesita
+confirmación económica nueva. F009 conserva su propia propuesta y decisiones.
 El dashboard y los reportes avanzados
 se planificarán después. Las funciones de seguridad, historial y recuperación
 acompañarán a las features que las necesitan; no serán un endurecimiento posterior.

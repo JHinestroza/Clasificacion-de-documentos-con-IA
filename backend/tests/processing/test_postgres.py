@@ -95,8 +95,8 @@ def env(tmp_path, profile):
     )
 
 
-def admit(env, pages=1, invalid=False):
-    path = env.storage.path("UFM/incoming/CAB01.pdf")
+def admit(env, pages=1, invalid=False, *, code="CAB01"):
+    path = env.storage.path(f"UFM/incoming/{code}.pdf")
     if invalid:
         path.write_bytes(b"synthetic invalid PDF")
     else:

@@ -1,7 +1,7 @@
 # ADR 0011 — Piloto Linux aislado y consumo explícito
 
-- Estado: **aprobado el 2026-11-26; ejecución con proveedor simulado verificada
-  el 2026-11-30; primera petición real pendiente**.
+- Estado: **aprobado el 2026-11-26; ejecución Linux con proveedor simulado y una
+  petición real ficticia autorizada verificadas el 2026-11-30**.
 - Feature: [F008](../features/F008-ia-real-piloto-proposal.md).
 - Antecedente: punto 1 de [ADR 0010](0010-clasificacion-archivistica-proposal.md).
 - Operación: [piloto Linux](../pilot-linux.md).
@@ -85,3 +85,7 @@ releases ni cambios remotos sin autorización.
 
 Las fuentes no acreditan la ejecución por sí solas. F008B conserva la evidencia
 local del arranque, TLS, imagen y pruebas Linux del 2026-11-30.
+[F008C](../features/F008C-evaluacion-ahorro-tokens.md) conserva la aceptación de la
+única petición real ficticia autorizada, uso e historial; worker detenido y
+autorización cerrada después de completarla. No amplía la decisión de arquitectura
+ni permite otro consumo con la misma autorización.

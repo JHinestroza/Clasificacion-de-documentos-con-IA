@@ -4,7 +4,7 @@ Actualización 2026-11-26: F008 adelanta el piloto aislado Docker/Linux con un P
 ficticio y techo USD 5. Las referencias históricas a FINAL conservan el despliegue
 institucional; la excepción y el bloqueo económico se describen al final.
 
-Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature afectada.
+Actualizado: 2026-11-30. Cerrar cada decisión antes de implementar la feature afectada.
 
 ## Decisiones cerradas
 
@@ -14,7 +14,7 @@ Actualizado: 2026-11-26. Cerrar cada decisión antes de implementar la feature a
 - Los PDF se mueven físicamente a su carpeta de resultado.
 - Eliminar un fallido: retirarlo del reencolamiento conservando PDF e historial,
   registrando quién, cuándo y por qué. No es una autorización de borrado físico.
-- El responsable instalará Docker Desktop con motor Linux para F008 aprobada.
+- Docker Desktop Linux instalado por el responsable y verificado para F008.
   El despliegue institucional completo conserva su alcance FINAL.
 - El responsable confirma que las ubicaciones actuales están cifradas; no se ha
   comprobado técnicamente la cobertura del host ni la de un futuro servidor.
@@ -57,16 +57,20 @@ Docker Desktop Linux está disponible. [F008B](features/F008B-manual-evaluacion-
 entrega el [manual](manual-evaluacion-ia.md), prompt de ejemplo y el piloto HTTPS
 con arranque y 279 pruebas Linux correctas (3 exclusivas de Windows omitidas),
 además de 53 pruebas Windows dirigidas. Certificados hoja reparados conservando
-CA, claves y confianza. Sin inferencias reales ni acciones económicas.
+CA, claves y confianza. Esa entrega no hizo inferencias reales.
 
-Pendiente para la primera evaluación: el responsable configura APP_AI_API_KEY en
-el .env, elige/guarda su perfil y confirma el envío concreto. La reserva/techo no
-permiten consumir automáticamente. F009 conserva sus preguntas y propuesta.
+Posteriormente, [F008C](features/F008C-evaluacion-ahorro-tokens.md) completó la primera
+petición autorizada: carta PILOT001 con perfil general UFM v3, una llamada y reserva
+USD 1 dentro de USD 5. Resultado válido y PDF en success con hash intacto; 845 tokens
+de entrada y 183 de salida. Worker detenido y autorización cerrada. El subtipo
+presentación no se precisó. El borrador del usuario para actas/v2 se conserva.
+Cualquier otro consumo necesita confirmación concreta nueva. F009 conserva sus
+preguntas y propuesta; la [investigación de ahorro](ahorro-tokens.md) no elige backend.
 
 ## Antes del primer release
 
-- Instalar Docker para el piloto F008 y comprobar su ejecución Linux. En FINAL,
-  completar el despliegue institucional, ubicación de volúmenes, cifrado y respaldos.
+- Piloto F008 Linux comprobado con un PDF ficticio. En FINAL, completar el
+  despliegue institucional, ubicación de volúmenes, cifrado y respaldos.
 - Revalidar PostgreSQL, RabbitMQ, permisos, reinicios y workers en el despliegue
   Linux; las pruebas locales Windows no sustituyen esa verificación.
 - Versión, criterios de aceptación, CI y estrategia de integración de `develop`
@@ -141,7 +145,8 @@ piloto aprobado de la ampliación archivística todavía propuesta.
 - Excel por vistas que pueden superponerse o grupo principal exclusivo; alcance
   de maestro y futuras unidades múltiples dentro de un PDF.
 
-Solicitud de IA real no significa que el worker ya esté habilitado ni que puedan
-enviarse documentos institucionales no identificados. F008 prepara archivos de piloto y secretos aislados en el .env, conservando los
-operativos; no ha ejecutado inferencias ni verificado contenedores. F009 sigue en
-planificación. Consultar [guía del piloto](pilot-linux.md).
+El estado anterior corresponde a la preparación del 2026-11-26. La actualización
+del 2026-11-30 registra contenedores verificados y una inferencia ficticia real.
+El worker de pago sigue detenido tras esa prueba; no se autoriza enviar documentos
+institucionales ni hacer nuevos consumos. F009 sigue en planificación.
+Consultar [guía del piloto](pilot-linux.md).

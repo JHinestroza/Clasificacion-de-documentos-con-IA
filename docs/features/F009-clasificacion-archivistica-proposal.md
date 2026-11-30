@@ -66,6 +66,15 @@ Las referencias visuales o textuales pueden sugerir una atribución, pero la
 similitud sola no prueba identidad ni autoría. Diferenciar dato transcrito,
 normalización mediante autoridad y atribución inferida.
 
+## Actualización del 2026-11-30
+
+El responsable confirmó que quiere un corpus de ejemplos identificados, recuperar
+referencias parecidas y contrastarlas para catalogar. Solicitó comparar alternativas
+y consumo. La [investigación](../ahorro-tokens.md) propone medir primero catálogo
+breve/reglas, prototipos e híbrida con fichas compactas. No se decidió backend ni
+se instaló/creó un índice, generaron embeddings o subieron documentos. Las nuevas
+operaciones económicas y el corpus conservan su autorización propia.
+
 ## 3. Referencias y búsqueda vectorial
 
 Mantener un corpus curado de ejemplos por tipo/subtipo, con documento/páginas,

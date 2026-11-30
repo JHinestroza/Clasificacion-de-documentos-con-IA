@@ -9,9 +9,10 @@ para cuentas y auditoría. F004B añade ingreso por carpetas para UFM, lotes con
 controles, movimientos recuperables, estados e historial y publicación por AMQPS.
 F005 incorpora el motor OpenAI, perfiles versionados, consulta de metadatos y gestión
 de fallidos con pruebas sintéticas. F008 dispone de un piloto Docker/Linux aislado, aprobado para un PDF ficticio y un
-techo de USD 5. F008B incorpora su manual y verificación con respuestas de IA simuladas.
-La cola operativa Windows todavía no se procesa automáticamente. La IA del piloto
-permanece bloqueada hasta confirmar la primera prueba concreta.
+techo de USD 5. F008B verifica Linux y F008C completa una primera petición real con
+el PDF ficticio, resultado válido y movimiento a success. El worker de pago quedó
+detenido y su autorización cerrada; otra petición requiere confirmación nueva.
+La cola operativa Windows todavía no se procesa automáticamente.
 
 ## Desarrollo por features
 
@@ -29,6 +30,8 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 
 Para comenzar las pruebas: [manual de evaluación de IA](docs/manual-evaluacion-ia.md),
 con ubicación de la API key, edición del prompt y criterios del PDF ficticio.
+Para decidir la recuperación de referencias: [ahorro de tokens](docs/ahorro-tokens.md)
+y [consulta breve para Chat](docs/examples/consulta-generativa-ahorro-tokens.txt).
 
 - [Requisitos y restricciones](docs/requirements.md).
 - [Preguntas y decisiones pendientes](docs/open-questions.md).
