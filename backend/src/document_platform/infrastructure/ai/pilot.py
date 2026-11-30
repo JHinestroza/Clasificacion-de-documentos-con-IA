@@ -12,6 +12,8 @@ from document_platform.config import Settings
 from document_platform.domain.processing.models import ProcessingFault, Profile, Record
 
 PILOT_MODEL = "gpt-5.4-mini-2026-03-17"
+# Only the original synthetic letter and its explicit comparison copy are selectable.
+PILOT_CODES = ("PILOT001", "PILOT002")
 
 
 class PaymentApproval(BaseModel):

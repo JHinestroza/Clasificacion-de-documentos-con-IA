@@ -28,6 +28,9 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 
 ## Documentación
 
+Para conocer y enseñar el programa: [manual de usuario](docs/manual-usuario.md),
+[manual técnico](docs/manual-tecnico.md) y [ruta de inducción](docs/induccion.md).
+
 Para comenzar las pruebas: [manual de evaluación de IA](docs/manual-evaluacion-ia.md),
 con ubicación de la API key, edición del prompt y criterios del PDF ficticio.
 Para decidir la recuperación de referencias: [ahorro de tokens](docs/ahorro-tokens.md)

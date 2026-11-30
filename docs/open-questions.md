@@ -67,6 +67,19 @@ presentación no se precisó. El borrador del usuario para actas/v2 se conserva.
 Cualquier otro consumo necesita confirmación concreta nueva. F009 conserva sus
 preguntas y propuesta; la [investigación de ahorro](ahorro-tokens.md) no elige backend.
 
+## Preparación F008D del 2026-11-30
+
+El responsable pidió precisar presentación, preparar otra prueba con coste previo,
+reportes completos y manuales para inducción. El perfil v4 conserva ocho campos;
+PILOT002 compara el mismo contenido ficticio sin sobrescribir PILOT001.
+[Alcance y coste supuesto](features/F008D-evaluacion-induccion.md).
+
+Los fondos ya se separan por carpetas, perfiles y permisos. Índices por fondo o
+filtros de namespace, reporte masivo, Excel por tipo y maestro siguen en F009.
+La consulta sobre OpenRouter registra una posible ampliación futura: falta elegir
+adaptador/modelos, política de proveedor/retención y validación de capacidades.
+No se interpreta como autorización para migrar, consumir ni cambiar seguridad.
+
 ## Antes del primer release
 
 - Piloto F008 Linux comprobado con un PDF ficticio. En FINAL, completar el

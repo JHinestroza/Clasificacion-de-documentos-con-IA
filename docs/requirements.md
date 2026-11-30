@@ -95,6 +95,7 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F006 — Metadatos configurables | Perfiles y esquema versionados incluidos en F005. |
 | F007 — Resultados y operación | Consulta y acciones auditadas sobre fallidos incluidas en F005. Dashboard/reportes avanzados posteriores. |
 | F008 — Piloto real (aprobado) | [Entorno aislado](features/F008-ia-real-piloto-proposal.md) verificado en Docker/Linux con simulador y una inferencia real ficticia autorizada, documentada en [F008C](features/F008C-evaluacion-ahorro-tokens.md). Un PDF ficticio inicial, techo USD 5, Compose con variables en ejecución y confirmación económica antes del consumo. |
+| F008D — Comparación e inducción | [Preparación sin consumo](features/F008D-evaluacion-induccion.md): prompt de cartas, perfil v4, selección acotada de PILOT002, reporte puntual privado y manuales de usuario/técnico/inducción. Otra inferencia exige confirmación concreta. |
 | F009 — Clasificación archivística (propuesta) | [Flujo conjunto](features/F009-clasificacion-archivistica-proposal.md): autoridades/prioridad, tipos/subtipos/facetas, referencias vectoriales, confianza, Excel y maestro. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 

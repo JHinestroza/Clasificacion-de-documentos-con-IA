@@ -132,6 +132,20 @@ def test_ledger_prevents_replay_budget_exhaustion_and_changed_input(allowance, p
     a.delegate.analyze.assert_not_called()
 
 
+@pytest.mark.parametrize("budget,permitted", [("1", False), ("2", True)])
+def test_comparison_keeps_the_first_reservation_in_the_total(allowance, profile, budget, permitted):
+    a = allowance
+    a.context["pilot_calls"] = 2
+    a.path.write_text(json.dumps(a.record | {"budget_usd": budget}), encoding="utf-8")
+    if permitted:
+        invoke(a, profile)
+        a.delegate.analyze.assert_called_once()
+    else:
+        with pytest.raises(ProcessingFault, match="financial_approval_required"):
+            invoke(a, profile)
+        a.delegate.analyze.assert_not_called()
+
+
 def test_funded_key_and_approval_still_need_explicit_live_mode(allowance, profile, monkeypatch):
     a = allowance
     a.settings = a.settings.model_copy(update={"pilot_allow_paid": False})

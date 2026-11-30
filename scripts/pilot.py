@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import quote
 from uuid import uuid4
 
-from document_platform.infrastructure.ai.pilot import PaymentApproval, read_approval
+from document_platform.infrastructure.ai.pilot import PILOT_CODES, PaymentApproval, read_approval
 from document_platform.infrastructure.operator import operator
 from scripts.pilot_assets import MODEL, PILOT_NAMES, environment, leaf_assets, prepare, write_new
 
@@ -106,7 +106,9 @@ def compose(
     return output
 
 
-def job_description(values: dict[str, str]) -> dict[str, Any]:
+def job_description(values: dict[str, str], code: str = "PILOT001") -> dict[str, Any]:
+    if code not in PILOT_CODES:
+        raise ValueError("Unsupported synthetic pilot code")
     result = compose(
         [
             "exec",
@@ -117,6 +119,8 @@ def job_description(values: dict[str, str]) -> dict[str, Any]:
             "-m",
             "document_platform.pilot_cli",
             "describe",
+            "--code",
+            code,
         ],
         values,
         capture=True,
@@ -127,15 +131,17 @@ def job_description(values: dict[str, str]) -> dict[str, Any]:
     return value
 
 
-def approve(values: dict[str, str], budget: str, reason: str, confirmed: bool) -> None:
+def approve(
+    values: dict[str, str], budget: str, reason: str, confirmed: bool, code: str = "PILOT001"
+) -> None:
     if not confirmed:
         raise ValueError("Explicit --confirm-paid-consumption is required")
-    row = job_description(values)
+    row = job_description(values, code)
     expected_sha = hashlib.sha256(
         (ROOT / ".local/pilot/fixtures/PILOT001.pdf").read_bytes()
     ).hexdigest()
     if (
-        row["code"] != "PILOT001"
+        row["code"] != code
         or row["pages"] != 1
         or row["state"] != "queued"
         or row["sha256"] != expected_sha
@@ -182,6 +188,7 @@ def main() -> int:
             "verify",
         ),
     )
+    parser.add_argument("--code", choices=PILOT_CODES, default="PILOT001")
     parser.add_argument("--budget-usd", default="5")
     parser.add_argument("--reason", default="")
     parser.add_argument("--confirm-paid-consumption", action="store_true")
@@ -221,12 +228,12 @@ def main() -> int:
         elif args.command == "status":
             compose(["ps", "--all"], values)
         elif args.command == "describe":
-            print(json.dumps(job_description(values), indent=2))
+            print(json.dumps(job_description(values, args.code), indent=2))
         elif args.command == "approve":
-            approve(values, args.budget_usd, args.reason, args.confirm_paid_consumption)
+            approve(values, args.budget_usd, args.reason, args.confirm_paid_consumption, args.code)
         elif args.command == "start-paid":
             approval = read_approval(ROOT / ".local/pilot/approval.json")
-            row = job_description(values)
+            row = job_description(values, args.code)
             if approval.job_id != row["job_id"] or approval.document_sha256 != row["sha256"]:
                 raise ValueError("Pilot selection changed; fresh approval required")
             compose(

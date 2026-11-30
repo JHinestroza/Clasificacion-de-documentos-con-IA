@@ -26,6 +26,23 @@ def test_descriptor_reports_completed_execution_and_frozen_model(env):
     assert len(env.provider.calls) == 1
 
 
+def test_comparison_selection_preserves_the_original_result(env):
+    first, _, _ = admit(env, code="PILOT001")
+    worker = build_processing_engine(env.settings, env.provider)
+    assert worker.process(first) == "succeeded"
+    original = describe(env.settings)
+    second, _, _ = admit(env, code="PILOT002")
+    comparison = describe(env.settings, "PILOT002")
+    assert comparison["job_id"] != original["job_id"]
+    assert comparison["document_id"] != original["document_id"]
+    assert comparison["state"] == "queued" and comparison["calls"] == 0
+    assert describe(env.settings) == original
+    assert worker.process(second) == "succeeded"
+    assert describe(env.settings, "PILOT002")["calls"] == 1
+    assert describe(env.settings) == original
+    assert len(env.provider.calls) == 2
+
+
 def test_real_call_ledger_binds_approval_and_prevents_duplicate_provider_send(env, tmp_path):
     payload, _, _ = admit(env)
     job = UUID(payload["job_id"])
