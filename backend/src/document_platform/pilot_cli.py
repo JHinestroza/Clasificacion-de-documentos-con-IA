@@ -20,7 +20,8 @@ from document_platform.processing_runtime import build_processing_service
 def describe(settings: Settings) -> dict[str, Any]:
     with connect_database(settings) as connection:
         rows = connection.execute(
-            """SELECT j.id AS job_id,d.id AS document_id,d.sha256,d.code,d.pages,j.state,
+            """SELECT j.id AS job_id,d.id AS document_id,d.sha256,d.code,d.pages,
+            COALESCE(e.state,j.state) AS state,COALESCE(e.model,%s) AS model,
             COALESCE(e.profile_id,a.profile_id) AS profile_id,p.version AS profile_version,
             (SELECT count(*) FROM processing.provider_calls c WHERE c.job_id=j.id) AS calls
             FROM ingestion.jobs j
@@ -28,11 +29,12 @@ def describe(settings: Settings) -> dict[str, Any]:
             LEFT JOIN processing.executions e ON e.job_id=j.id
             JOIN processing.assignments a ON a.fonds_id=d.fonds_id
             JOIN processing.profiles p ON p.id=COALESCE(e.profile_id,a.profile_id)
-            WHERE d.code='PILOT001' ORDER BY j.attempt DESC LIMIT 1"""
+            WHERE d.code='PILOT001' ORDER BY j.attempt DESC LIMIT 1""",
+            (settings.ai_model,),
         ).fetchone()
     if rows is None:
         raise ValueError("Pilot document is not admitted yet")
-    return dict(rows, model=settings.ai_model)
+    return dict(rows)
 
 
 def bootstrap() -> None:

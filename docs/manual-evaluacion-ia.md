@@ -4,6 +4,18 @@ Actualizado: 2026-11-30. Primer alcance: **un PDF ficticio, PILOT001.pdf**.
 El piloto utiliza OpenAI con el perfil de descripción que configure el superusuario.
 Esta guía sirve para preparar la prueba y revisar su resultado.
 
+**Primera prueba completada el 2026-11-30:** PILOT001 está en success, con una
+petición real y perfil general UFM v3. Reportó 845 tokens de entrada y 183 de salida;
+estimación estándar USD 0.00146, sin equivaler a factura. El worker quedó detenido
+y la autorización desactivada. Puedes consultar el resultado sin volver a consumir.
+El tipo quedó como carta, sin precisar presentación. El prompt para actas editado
+por el operador y su versión v2 se conservan; no se usaron para esta carta.
+[Detalles y evidencia](features/F008C-evaluacion-ahorro-tokens.md).
+
+El procedimiento de envío siguiente describe la preparación inicial. No repetir
+approve/start-paid con la autorización ya utilizada; otra evaluación requiere
+selección compatible y confirmación económica nueva.
+
 ## Dónde se configura cada cosa
 
 | Qué necesitas | Dónde se cambia |
@@ -89,7 +101,7 @@ Para la primera prueba, guarda la versión antes de iniciar el lote y de autoriz
 el envío. En cuanto el worker toma un intento, captura el perfil de esa ejecución;
 cambiar el prompt después conserva el resultado anterior.
 
-Prompt inicial listo para copiar:
+Borrador de evaluación editable:
 [prompt-evaluacion-ufm.txt](examples/prompt-evaluacion-ufm.txt).
 
 El archivo de ejemplo está versionado y solo contiene instrucciones genéricas.
@@ -123,7 +135,9 @@ significa y cuándo dejarlo vacío. Escribirlo solo en el prompt no crea una col
 de salida. La interfaz permite hasta 32 campos y categorías permitidas en campos
 de texto. Los cambios se guardan como otra versión.
 
-El prompt de ejemplo ayuda a evaluar tipos de cartas con los campos actuales.
+El borrador puede adaptarse a otros tipos. Antes del envío, alinea sus
+instrucciones con el PDF y con la lista/tipos de campos; guardar un prompt para
+actas no convierte una carta en acta ni cambia el esquema de fechas.
 Autores normalizados/prioridad, relaciones vectoriales, confianza institucional
 alto/medio/bajo y Excel automáticos pertenecen a F009, todavía propuesta. Un campo
 de texto o una instrucción por sí solos no implementan esas funciones.
@@ -159,7 +173,7 @@ consumir. La autorización dura una hora y se comprueba contra el intento/hash/p
 la confirmación económica del responsable.**
 
 ~~~powershell
-.\backend\.venv\Scripts\python.exe -B -m scripts.pilot approve --budget-usd 5 --reason "Evaluación concreta autorizada por el responsable" --confirm-paid-consumption
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot approve --budget-usd 1 --reason "Evaluación concreta autorizada por el responsable" --confirm-paid-consumption
 .\backend\.venv\Scripts\python.exe -B -m scripts.pilot start-paid
 ~~~
 

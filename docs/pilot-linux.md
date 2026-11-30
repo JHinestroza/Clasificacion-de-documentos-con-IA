@@ -3,8 +3,10 @@
 Actualizado: 2026-11-30. Docker Desktop con motor Linux disponible y construcción
 local comprobada. API, ingreso, PostgreSQL y RabbitMQ disponibles por TLS; 279
 pruebas Linux pasaron y tres exclusivas de Windows se omitieron. Consultar
-[resultados F008B](features/F008B-manual-evaluacion-ia.md). Primera inferencia pendiente de
-API key y confirmación económica.
+[resultados F008B](features/F008B-manual-evaluacion-ia.md).
+[F008C](features/F008C-evaluacion-ahorro-tokens.md) completó una petición ficticia
+real con perfil general v3: succeeded, 845 tokens de entrada y 183 de salida.
+Worker detenido y autorización desactivada. Consultar el resultado no consume IA.
 Usa únicamente PILOT001.pdf ficticio. No sustituye el entorno Windows existente.
 Alcance y aceptación: [F008](features/F008-ia-real-piloto-proposal.md) y
 [ADR 0011](decisions/0011-piloto-linux.md).
@@ -81,8 +83,10 @@ está detenido. En **Documentos y metadatos** se consultan su estado e historial
 ~~~
 
 describe muestra IDs, hash, modelo, perfil y número de llamadas, sin contenido del
-documento ni secretos. Antes de autorizar consumo deben aparecer PILOT001, una
-página, estado queued y cero llamadas.
+documento ni secretos. Antes del primer envío deben aparecer PILOT001, una
+página, estado queued y cero llamadas. Después de la prueba completada muestra
+succeeded, una llamada y el perfil/modelo utilizados, aunque cambie la configuración
+actual. No repetir la carga ni el envío para consultar ese resultado.
 
 Los PDF viven en el volumen documents del proyecto Compose. El original ficticio
 de preparación está en .local/pilot/fixtures/PILOT001.pdf; esa carpeta no es una
@@ -109,7 +113,9 @@ conservados en el entorno aislado. Registrar resultados antes del merge.
 
 ## Primera petición real: requiere confirmación económica
 
-El techo autorizado es USD 5. **No se ha efectuado consumo real.** El responsable
+El techo autorizado es USD 5. La primera petición ya se realizó tras confirmación
+concreta, con reserva USD 1. El procedimiento siguiente describe esa primera fase;
+la autorización usada quedó cerrada y no habilita otra petición. El responsable
 aporta APP_AI_API_KEY con saldo en el .env; la clave nunca se pide por chat.
 El proyecto no compra crédito ni cambia facturación.
 
@@ -121,7 +127,7 @@ cota conservadora de operación, no una factura.
 Después de esa confirmación, el operador puede registrar la autorización concreta:
 
 ~~~powershell
-.\backend\.venv\Scripts\python.exe -B -m scripts.pilot approve --budget-usd 5 --reason "Prueba concreta autorizada por el responsable" --confirm-paid-consumption
+.\backend\.venv\Scripts\python.exe -B -m scripts.pilot approve --budget-usd 1 --reason "Prueba concreta autorizada por el responsable" --confirm-paid-consumption
 ~~~
 
 approve no hace inferencia: valida el PDF ficticio en cola y escribe una
@@ -162,9 +168,11 @@ del .env y variables explícitas por servicio, sin pasarlas como argumentos.
 ## Límites pendientes
 
 F008B comprobó construcción/arranque, red TLS, UID, ausencia de secretos conocidos
-en capas y recuperación real Celery con FakeProvider. La primera inferencia requiere
-API key, perfil elegido, confirmación económica y evidencia aparte. El commit base
-b4676be ya estaba en develop al iniciar F008B; ese estado no acredita cierre de F008.
+en capas y recuperación real Celery con FakeProvider. F008C añade la aceptación de
+una inferencia real ficticia, con selección compatible, confirmación económica y
+evidencia propia. La aceptación se limita al PDF ficticio. La calidad sobre otros
+tipos requiere evaluación adicional; los nuevos consumos y el despliegue
+institucional conservan sus decisiones y verificaciones propias.
 
 El cifrado de Windows comunicado por el responsable no acredita por sí solo
 volúmenes Docker/WSL y respaldos. Solo datos ficticios hasta comprobarlo. La

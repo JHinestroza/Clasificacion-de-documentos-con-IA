@@ -1,0 +1,11 @@
+Actúa como arquitecto de clasificación archivística eficiente. Solo necesito ideas: no implementes código, no crees archivos y no uses herramientas. Responde en español, máximo 450 palabras.
+
+Contexto: proceso PDF con texto y escaneados de cartas (presentación/Navidad), artículos, recortes y manuscritos. Uso FastAPI, PostgreSQL, RabbitMQ/Celery y Docker Linux. Los metadatos dependen del tipo; necesito evidencia por página, niveles de confianza evaluables y trazabilidad. Carta/manuscrito/recorte pueden ser facetas que coexisten. Los datos son sensibles; usa ejemplos ficticios.
+
+Idea: guardar referencias identificadas por tipo en un índice vectorial, recuperar las más parecidas y contrastarlas con el PDF actual para clasificar y extraer metadatos. Quiero reducir coste total y tokens sin degradar calidad ni forzar siempre una coincidencia.
+
+Compara en una tabla: catálogo breve con reglas; prototipos de clase con embeddings; búsqueda híbrida con pocas fichas de referencia; vector store administrado. Considera texto/OCR local, visión solo cuando aporte evidencia necesaria, reutilización de embeddings, caché, número de llamadas y tamaño de salida.
+
+Dame una recomendación inicial y cuándo cambiarla, un flujo mínimo y cinco métricas para comparar alternativas con documentos reservados que no estén en las referencias. Explica riesgos de confundir semejanza de tema con tipo documental, copiar datos de ejemplos y tratar similitud como probabilidad de acierto. Respeta permisos por fondo y conserva el original.
+
+No inventes precios ni porcentajes de ahorro. Si falta un dato decisivo, haz como máximo tres preguntas. Distingue lo que ahorra tokens del generador de lo que reduce costes de embeddings, almacenamiento o uso de Chat/Work.

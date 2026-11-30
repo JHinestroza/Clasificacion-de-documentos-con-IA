@@ -1,7 +1,7 @@
 # F008 — Piloto operativo de OpenAI
 
-- Estado: **aprobado; piloto Docker/Linux verificado con proveedor simulado;
-  primera inferencia real pendiente**.
+- Estado: **piloto ficticio verificado en Docker/Linux; una inferencia real
+  autorizada completada el 2026-11-30**.
 - Aprobación: 2026-11-26, un PDF ficticio inicial y techo global de USD 5.
 - Rama: feature/ia-real-piloto, desde develop 088f6ca.
 - Operación: [guía del piloto](../pilot-linux.md).
@@ -18,10 +18,14 @@ permanecieron iguales; se corrigieron certificados hoja, tmpfs y aislamiento de
 pruebas. Se inspeccionaron capas/configuración/historial y código contra secretos
 conocidos, sin coincidencias. El portal está en https://localhost:9443/.
 
-La clave estaba vacía al comprobar la preparación. El primer PDF ficticio todavía
-no se ha enviado al proveedor y su consumo requiere confirmación económica fresca.
-El commit b4676be ya estaba en develop al comenzar F008B; se registra ese estado
-observado, sin atribuirle el cierre de los criterios pendientes.
+Al verificar F008B, la clave estaba vacía y no se había enviado el PDF. El commit
+b4676be ya estaba en develop al comenzar esa entrega; se conserva ese estado
+observado. Posteriormente, [F008C](F008C-evaluacion-ahorro-tokens.md) completó la
+aceptación real: PILOT001, perfil general v3 elegido por el responsable, una llamada
+al modelo fijado, 845 tokens de entrada y 183 de salida. Resultado válido, PDF en
+success con el hash intacto e historial guardado. El subtipo presentación no se
+precisó; la calidad archivística necesita una evaluación más amplia. El worker
+quedó detenido y la autorización cerrada.
 
 ## Objetivo y autorizaciones
 
@@ -138,9 +142,13 @@ verificaron aparte después de su corrección final.
   acceso del operador, ausencia de secretos conocidos y suite completa Linux.
 - La recuperación de lease y la pérdida/reentrega Celery pasaron en Linux. Se
   conserva la observación nativa de mtime y sus evidencias, sin relajar la huella.
-- Pendiente: API key, perfil elegido, confirmación económica concreta y primera
-  petición real ficticia con resultado válido, movimiento a success, uso e historial.
-- F008 sigue abierta hasta esa aceptación real. F008B documenta el avance verificado.
+- Comprobados en F008C: clave configurada sin exposición, perfil general v3 y
+  autorización económica concreta; una petición ficticia real, resultado completo,
+  movimiento a success, conservación del hash, uso e historial persistidos.
+- Worker detenido y autorización desactivada después de la prueba. Cualquier nuevo
+  consumo requiere otra confirmación concreta; no se amplía el piloto.
+- F008 completa su aceptación limitada al PDF ficticio. F009 y el despliegue
+  institucional conservan sus decisiones y comprobaciones pendientes.
 
 ## Riesgos y exclusiones
 
@@ -156,5 +164,6 @@ decisiones posteriores. No incluye despliegue institucional, acceso remoto,
 publicaciones, migración del backlog ni purgas.
 
 La preparación inicial se dejó sin merge. Al iniciar F008B se observó b4676be en
-develop; se conserva ese estado recibido. F008 no se declara completa: la primera
-inferencia real y los requisitos institucionales posteriores mantienen sus límites.
+develop; se conserva ese estado recibido. Ese commit no acreditaba por sí solo la
+aceptación real, completada posteriormente en F008C. Los requisitos institucionales
+posteriores mantienen sus límites; esta aceptación no autoriza datos sensibles.

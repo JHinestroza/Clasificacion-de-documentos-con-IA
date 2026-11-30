@@ -5,10 +5,25 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
 from document_platform.infrastructure.ai.pilot import ApprovedPilotProvider
+from document_platform.pilot_cli import describe
 from document_platform.processing_runtime import build_processing_engine
 
 from .test_postgres import admit
 from .test_postgres import env as env  # noqa: F401
+
+
+def test_descriptor_reports_completed_execution_and_frozen_model(env):
+    payload, _, _ = admit(env, code="PILOT001")
+    queued = describe(env.settings)
+    assert queued["state"] == "queued" and queued["calls"] == 0
+    worker = build_processing_engine(env.settings, env.provider)
+    assert worker.process(payload) == "succeeded"
+    current_settings = env.settings.model_copy(update={"ai_model": "different-future-model"})
+    completed = describe(current_settings)
+    assert completed["state"] == "succeeded" and completed["calls"] == 1
+    assert completed["model"] == env.settings.ai_model
+    assert completed["profile_id"] == queued["profile_id"]
+    assert len(env.provider.calls) == 1
 
 
 def test_real_call_ledger_binds_approval_and_prevents_duplicate_provider_send(env, tmp_path):
