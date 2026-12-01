@@ -14,7 +14,8 @@ Pruebas, seguridad y documentación acompañan cada entrega.
 La dirección actual prioriza un perfil general configurable y conserva las
 diferencias por fondo cuando estén justificadas. Las propuestas anteriores de
 perfiles por tipo/subtipo y recuperación vectorial de F009 no guían el alcance
-inicial. No se ha aprobado un backend vectorial ni un nuevo esquema o permisos.
+inicial. No se ha aprobado un backend vectorial. El esquema y las acciones F010A
+están aprobados con las restricciones registradas; los de F010B/D06 siguen propuestos.
 La unicidad global y normalización de códigos F004B permanecen operativas mientras
 se concreta su revisión; no se reinterpretan documentos históricos.
 
@@ -125,7 +126,8 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F009 — Antecedente archivístico (propuesta) | [Propuesta histórica](features/F009-clasificacion-archivistica-proposal.md) reordenada por el prompt maestro. Vectores y perfiles por tipo quedan fuera del alcance inicial; conservar decisiones y preguntas todavía pertinentes. |
 | F010 — Diagnóstico y plan incremental | [Primera entrega documental](features/F010-evolucion-incremental.md): arquitectura y flujos contrastados, brechas, línea base, riesgos y secuencia verificable; sin modificar aplicación ni aplicar migraciones. |
 | F010A — Series/contexto aprobados | [Implementación](features/F010A-series-contexto-administrativo.md) de D04/D05: tres tablas con historia inmutable, API/React, edición solo del superusuario y migración verificada únicamente en bases sintéticas. La identidad vigente se conserva; la aplicación real y procedencia B/C siguen pendientes. |
-| F010B–F010G — Entregas previstas | Exploración → importación recuperable → progresividad y autorización IA → perfil/revisión → inventario/Excel → cierre de integración. Las propuestas de esquema, permisos e infraestructura se concretan antes de su implementación. |
+| F010B — Contrato preparado, implementación pendiente | [Orígenes, navegación y preexploración segura](features/F010B-origenes-preexploracion-proposal.md): D06.1–D06.6 pendientes, raíces virtuales por fondo/subárbol, metadatos observados y cobertura explícita; ninguna migración o cambio de aplicación en esta entrega documental. |
+| F010C–F010G — Entregas previstas | Importación recuperable → progresividad y autorización IA → perfil/revisión → inventario/Excel → cierre de integración. Las propuestas de esquema, permisos e infraestructura se concretan antes de su implementación. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 
 La base técnica y F002/F002B/F003/F004A/F004B/F005/F008 están aprobadas. F008 completa
