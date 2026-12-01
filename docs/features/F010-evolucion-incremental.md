@@ -308,3 +308,7 @@ con revisiones y migración aplicada únicamente en bases sintéticas para verif
 La aplicación real sigue pendiente; procedencia por entrega y orígenes se materializan
 en B/C con sus decisiones. El resto puede avanzar en diseño y fixtures reversibles sin
 esperar criterios descriptivos definitivos.
+
+F010B cuenta con [contrato de orígenes y preexploración](F010B-origenes-preexploracion-proposal.md):
+D06.1–D06.6 preparados para decisión, todavía sin implementación. Esa entrega documental
+no consulta ni modifica bases de datos ni discos documentales.

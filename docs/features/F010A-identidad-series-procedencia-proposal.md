@@ -255,7 +255,7 @@ rutas privadas ni datos de procedencia.
 | D03 | ¿La convención nombre sin extensión de F004B y del ejemplo ACTA se extiende a cada nuevo origen y al inventario general? | Para ACTA, No. Documento ya es código, no número interno ni ordinal nuevo. Confirmar mapeo del inventario general antes de usar `document_number`; puede seguir nulo, sin bloquear catálogo/contexto. |
 | D04 | **Aprobada el 2026-12-01.** Tres tablas, serie opcional del mismo fondo y números textuales, sin backfill. | Implementar y probar únicamente en bases sintéticas. Código/fondo/PDF quedan fuera de correcciones ordinarias; aplicación real pendiente. |
 | D05 | **Aprobada el 2026-12-01: solo superusuario.** Las acciones no se delegan. | Mutación con admin=True, CSRF, versión y auditoría; lectura documents.read + fondo. Runtime solo SELECT/INSERT en tablas nuevas. |
-| D06 | ¿Quién registra/revincula origen y qué evidencia identifica copia/soporte y subárbol autorizado? | Superusuario para binding privado, ámbito antes de listar y evidencia por entrega. **Bloquea F010B/C**, no las tablas de series/contexto. |
+| D06 | ¿Quién registra/revincula origen y qué evidencia identifica copia/soporte y subárbol autorizado? | Desglose [D06.1–D06.6 en contrato F010B](F010B-origenes-preexploracion-proposal.md), con responsables, ámbitos, seguridad, caducidad y presupuestos todavía pendientes. **Bloquea F010B/C**, no las tablas aprobadas de series/contexto. |
 
 D04/D05 quedan cerradas con esa restricción y autorización sintética. D01/D02 conservan
 la identidad vigente por indicación del responsable; D03/D06 siguen condicionando las

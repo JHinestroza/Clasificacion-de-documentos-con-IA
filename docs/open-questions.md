@@ -20,11 +20,26 @@ D01/D02 siguen compatibles con las reglas actuales para esta entrega. Su eventua
 revisión, D03 del inventario general y D06 de orígenes se concretan antes de las
 funciones que dependan de ellas; no bloquean F010A ni requieren repetir su aprobación.
 
+El [contrato F010B](features/F010B-origenes-preexploracion-proposal.md) desglosa D06
+en seis decisiones todavía pendientes:
+
+| Decisión | Propuesta para revisar antes de implementar |
+| --- | --- |
+| D06.1: responsables y acciones | Inicialmente solo superusuario para administrar y explorar/preexplorar; dos acciones separadas sources.manage/sources.explore, no heredadas de documents.read ni processing.start. La restricción previa de series/contexto no aprueba automáticamente orígenes. |
+| D06.2: copia y ámbitos | Identificar copia de trabajo y subárboles por fondo; cada scope tiene raíz virtual y no expone padres/hermanos. Definir etiquetas y ubicaciones autorizadas reales mediante configuración privada, no rutas del navegador. |
+| D06.3: binding y solo lectura | Operador provisiona raíz permitida; superusuario autoriza/revincula con evidencia y motivo. Propuestos volúmenes locales de solo lectura, sin confiar solo en letra/montaje ni habilitar recursos de red por inercia. |
+| D06.4: entradas inseguras | Rechazar enlaces/reparse/especiales y submontajes no autorizados; propuesta inicial conservadora para hardlinks. Registrar exclusiones y límites sin presentarlos como PDF validado ni cobertura completa. |
+| D06.5: vida de la preexploración | Temporal: repetir recorrido tras reinicio/cursor de ejecución vencido; lectura privada aún vigente puede emitir cursor nuevo. Decidir 15 min frente a 24 h, soporte/retención de metadatos y no confundir caducidad con purga. |
+| D06.6: presupuestos | Límites también para listar un nivel: página/paso, memoria, profundidad y concurrencia, más cuotas de metadatos por preview/global incluso expirados retenidos. Medir; al agotarse, parcialidad/rechazo explícito sin máximo artificial por fondo. |
+
+Esta entrega de F010B es documental: no ejecuta conexiones, migraciones, recorridos
+de discos operativos ni inferencias. Mantener la base real sin cambios sigue vigente.
+
 | Entrega afectada | Decisión y criterio para avanzar |
 | --- | --- |
 | F010A: identidad, D01–D03 | Resolver alcance global/fondo, comparación/grafía y alcance de la convención nombre→código, ya expresada para CAB01/CAB02 y el ejemplo ACTA; concretar No. Documento en el inventario general. Recomendación provisional: clave vigente y literal separado; no inferir grafía histórica ni sanitizar códigos incompatibles. CAB001 y prefijos variables ya son compatibles. |
 | F010A: D04–D05 cerradas | Tres tablas de identidad/revisiones y FK del mismo fondo; edición exclusivamente del superusuario, no delegable. Lectura documents.read + fondo y SELECT/INSERT SQL nuevos; no UPDATE documentos ni backfill. Aplicación real de la migración pendiente de autorización posterior. |
-| F010B–C: orígenes, D06 | Decidir responsables de registrar/revincular origen y alcance de subárboles por fondo antes de listar. Propuestos binding privado y evidencia por entrega, también repetida/conflictiva; fuente histórica desconocida y huellas externa/administrada separadas. La raíz es accesible al backend. |
+| F010B–C: orígenes, D06.1–D06.6 | Resolver las seis decisiones del contrato F010B antes de implementar el nuevo catálogo/explorador. F010C conservará procedencia por entrega y su confirmación de importación independiente; preexplorar no crea documentos ni autoriza IA. |
 | F010C–D: importación e IA | Concretar diario de copia/reanudación y confirmación independiente de IA para documentos admitidos. La admisión actual crea trabajo automáticamente; la nueva separación necesita estado y control backend. Medir espacio/backlog antes de fijar límites. |
 | F010E: descripción | Criterios de campos, Fuente, Personaje, roles/prioridad de autoría, fechas históricas, vocabulario y aplicabilidad; no convertir ejemplos simulados en reglas definitivas. |
 | F010E: revisión | Definir permisos de visor/corrección/aprobación, prioridad de revisión e historia de la descripción vigente. success técnico no depende de aprobar cada propuesta; reprocesar no debe sobrescribir aprobaciones. |

@@ -42,6 +42,11 @@ La [implementación F010A](docs/features/F010A-series-contexto-administrativo.md
 catálogo/contexto con revisiones; [uso y verificación](docs/series-contexto.md).
 La migración se prueba en bases sintéticas; su aplicación real queda pendiente.
 
+El [contrato F010B](docs/features/F010B-origenes-preexploracion-proposal.md) prepara
+orígenes autorizados, navegación y preexploración segura. Desglosa D06.1–D06.6 con
+alternativas y recomendaciones; esas decisiones y la implementación siguen pendientes.
+La preparación del contrato no conecta a la base de datos ni cambia la aplicación.
+
 Para conocer y enseñar el programa: [manual de usuario](docs/manual-usuario.md),
 [manual técnico](docs/manual-tecnico.md) y [ruta de inducción](docs/induccion.md).
 
