@@ -25,6 +25,27 @@ flowchart LR
     Outbox -. recuperación .-> Runner
 ```
 
+## Evolución incremental prevista — 2026-12-01
+
+El [diagnóstico F010](features/F010-evolucion-incremental.md) contrasta estos flujos
+con el código y contiene el mapa de archivos, brechas y entregas. No añade
+componentes en ejecución: API, proceso de ingreso y worker siguen perteneciendo
+a la misma aplicación modular.
+
+Actualmente los lotes parten de incoming administrado por fondo y su descubrimiento
+es plano. La admisión crea documento, trabajo y outbox; todavía no existe un origen
+externo autorizado con exploración/importación persistente, ni un consentimiento
+backend independiente de IA para esa futura importación. El worker usa la copia
+administrada; desconectar un origen externo después de una copia correcta no debería
+ser una dependencia del procesamiento, pero esa importación aún debe implementarse.
+
+No hay series relacionales, visor PDF ni corrección/aprobación archivística o
+exportador Excel operativos. El perfil general por fondo, su definición JSONB y
+la validación de resultados ya existen y se reutilizan. Las propuestas de F009 de
+perfiles por tipo e índices vectoriales quedan diferidas. Nuevos contratos,
+migraciones y permisos se concretarán por entrega; no se alteran los históricos
+ni el significado de success.
+
 ## Responsabilidades
 
 | Módulo | Responsabilidad |

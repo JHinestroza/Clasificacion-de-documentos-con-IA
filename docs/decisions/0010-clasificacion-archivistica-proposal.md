@@ -6,7 +6,20 @@
 - Fecha: 2026-11-26.
 - Features: [F008](../features/F008-ia-real-piloto-proposal.md) y [F009](../features/F009-clasificacion-archivistica-proposal.md).
 
-## Contexto
+## Actualización de alcance — 2026-12-01
+
+La especificación general actual y su [plan incremental F010](../features/F010-evolucion-incremental.md)
+reordenan la propuesta archivística, que no pasa a aceptada. Se conserva el perfil
+general configurable por fondo; no se implementan perfiles por tipo/subtipo ni
+recuperación vectorial/RAG en el alcance inicial. EDTF y los niveles de confianza
+siguen alternativas pendientes de criterios archivísticos. El texto inferior
+conserva el razonamiento histórico y no debe usarse para ampliar esa primera etapa.
+
+El piloto aprobado y el ADR 0011 mantienen sus controles. success técnico se
+conserva separado de la futura corrección/aprobación archivística. Esta actualización
+no autoriza DDL, grants nuevos, proveedores, instalaciones ni consumo económico.
+
+## Contexto (antecedente)
 
 El responsable quiere comenzar uso real de OpenAI y añadir autores prioritarios,
 tipos/subtipos documentales, referencias vectoriales, confianza y Excel por grupos

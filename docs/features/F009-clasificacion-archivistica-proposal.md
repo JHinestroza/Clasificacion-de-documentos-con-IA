@@ -7,7 +7,22 @@
 - Dependencias: núcleo F005 y [piloto real F008](F008-ia-real-piloto-proposal.md).
 - Decisión conjunta: [ADR 0010](../decisions/0010-clasificacion-archivistica-proposal.md).
 
-## Objetivo y requisitos recibidos
+## Actualización de alcance — 2026-12-01
+
+El prompt maestro y la indicación de implementar incrementalmente reordenan esta
+propuesta. [F010](F010-evolucion-incremental.md) registra el diagnóstico y el plan
+actual. Las secciones siguientes conservan la propuesta histórica de F009 y no
+constituyen una implementación ni una autorización de sus diseños.
+
+El alcance inicial usa un perfil general configurable, con diferencias por fondo
+solo cuando estén justificadas. No se crearán perfiles por tipo/subtipo ni se
+implementarán RAG, pgvector, Vector Stores, embeddings u OpenRouter en esa etapa.
+Series y procedencia explícitas, importación desde copia de trabajo de solo lectura,
+revisión separada de success e inventario avanzarán en entregas verificables.
+Las decisiones concretas de esquema, seguridad y permisos conservan su consulta.
+La escala de confianza y EDTF siguen alternativas por evaluar.
+
+## Objetivo y requisitos recibidos (antecedente)
 
 Clasificar PDF usando ejemplos identificados, aplicar perfiles de metadatos por
 familia/tipo/subtipo, reconocer autores según autoridades y política institucional,
