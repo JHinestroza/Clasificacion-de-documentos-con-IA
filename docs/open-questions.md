@@ -13,11 +13,17 @@ como especificación general. Perfil general configurable, orígenes de solo lec
 y exclusión inicial de RAG/vectores/OpenRouter son la dirección recibida. F009 y
 ADR 0010 conservan valor como antecedentes propuestos, con ese alcance actualizado.
 
+El [contrato F010A](features/F010A-identidad-series-procedencia-proposal.md) prepara las
+respuestas técnicas y mantiene D01–D06 pendientes. D04 (modelo de series/contexto)
+y D05 (acciones/ámbitos/grants) son necesarias antes de la primera migración propuesta,
+si se conserva la identidad vigente. D01–D03 se cierran antes de cambiar admisión
+o los datos que dependan de ellas; D06, antes del catálogo/explorador de orígenes B/C.
+
 | Entrega afectada | Decisión y criterio para avanzar |
 | --- | --- |
-| F010A: identidad | Confirmar alcance institucional/fondo/serie del código, formatos reales, grafía y convención nombre→código. Hasta entonces conservar UNIQUE global, normalización vigente e históricos; diseñar datos originales separados. CAB001 y los prefijos variables ya son compatibles. |
-| F010A: series/procedencia | Presentar contrato de tablas/relaciones, FK del mismo fondo y grants mínimos antes de DDL. No asignar series históricas por nombre de directorio ni ampliar UPDATE general de documentos. |
-| F010B–C: orígenes | Definir responsables de autorizar raíces, permisos por acción/fondo, acceso de solo lectura del proceso y montaje Linux. La raíz visible al backend puede estar en otro equipo que el navegador. |
+| F010A: identidad, D01–D03 | Resolver alcance global/fondo, comparación/grafía y alcance de la convención nombre→código, ya expresada para CAB01/CAB02 y el ejemplo ACTA; concretar No. Documento en el inventario general. Recomendación provisional: clave vigente y literal separado; no inferir grafía histórica ni sanitizar códigos incompatibles. CAB001 y prefijos variables ya son compatibles. |
+| F010A: modelo y permisos, D04–D05 | Decidir tres tablas append-only: identidad de serie, revisiones de serie y contexto administrativo por documento, con FK del mismo fondo y serie opcional. Propuestos series.manage y documents.context.update por fondo; lectura con documents.read. Nuevas tablas solo SELECT/INSERT; sin UPDATE documentos ni asignaciones históricas inferidas. |
+| F010B–C: orígenes, D06 | Decidir responsables de registrar/revincular origen y alcance de subárboles por fondo antes de listar. Propuestos binding privado y evidencia por entrega, también repetida/conflictiva; fuente histórica desconocida y huellas externa/administrada separadas. La raíz es accesible al backend. |
 | F010C–D: importación e IA | Concretar diario de copia/reanudación y confirmación independiente de IA para documentos admitidos. La admisión actual crea trabajo automáticamente; la nueva separación necesita estado y control backend. Medir espacio/backlog antes de fijar límites. |
 | F010E: descripción | Criterios de campos, Fuente, Personaje, roles/prioridad de autoría, fechas históricas, vocabulario y aplicabilidad; no convertir ejemplos simulados en reglas definitivas. |
 | F010E: revisión | Definir permisos de visor/corrección/aprobación, prioridad de revisión e historia de la descripción vigente. success técnico no depende de aprobar cada propuesta; reprocesar no debe sobrescribir aprobaciones. |

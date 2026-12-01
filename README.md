@@ -35,6 +35,10 @@ procedencia, exploración, importación, revisión e inventario por separado.
 El perfil inicial será general configurable. RAG, vectores y OpenRouter quedan
 fuera del alcance inicial; F009 se conserva como antecedente propuesto.
 
+El [contrato F010A](docs/features/F010A-identidad-series-procedencia-proposal.md)
+concreta identidad, series e historia administrativa y procedencia por entrega.
+Incluye decisiones D01–D06 antes de migrar; su diseño y permisos siguen propuestos.
+
 Para conocer y enseñar el programa: [manual de usuario](docs/manual-usuario.md),
 [manual técnico](docs/manual-tecnico.md) y [ruta de inducción](docs/induccion.md).
 
