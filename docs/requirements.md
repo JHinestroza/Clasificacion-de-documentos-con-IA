@@ -1,7 +1,22 @@
 # Requisitos y restricciones
 
-Actualizado: 2026-11-30. Fuente: instrucciones del responsable del proyecto.
+Actualizado: 2026-12-01. Fuente: instrucciones del responsable del proyecto.
 Este documento registra requisitos; no acredita funcionalidades implementadas.
+
+## Especificación general y entregas incrementales — 2026-12-01
+
+El prompt maestro recibido define el objetivo del producto y no una única entrega.
+[F010](features/F010-evolucion-incremental.md) contrasta los requisitos RF-01–RF-39
+y RNF-01–RNF-13 con el código, registra la línea base y ordena la evolución.
+Cada incremento tendrá alcance, exclusiones, decisiones, aceptación y evidencia.
+Pruebas, seguridad y documentación acompañan cada entrega.
+
+La dirección actual prioriza un perfil general configurable y conserva las
+diferencias por fondo cuando estén justificadas. Las propuestas anteriores de
+perfiles por tipo/subtipo y recuperación vectorial de F009 no guían el alcance
+inicial. No se ha aprobado un backend vectorial ni un nuevo esquema o permisos.
+La unicidad global y normalización de códigos F004B permanecen operativas mientras
+se concreta su revisión; no se reinterpretan documentos históricos.
 
 ## Acordado
 
@@ -10,9 +25,9 @@ Este documento registra requisitos; no acredita funcionalidades implementadas.
 | R01 | Trabajar por features con alcance, documentación, verificación y pendientes propios. |
 | R02 | Mantener estado persistente e historial de documentos y trabajos para identificar avances y fallos. |
 | R03 | Desarrollar inicialmente en Windows. Docker Compose con servicios Linux está aprobado; F008 adelanta un piloto aislado, inicialmente un PDF ficticio y máximo USD 5. El responsable instaló Docker Desktop con motor Linux; F008B verifica el piloto con proveedor simulado; F008C completa una petición real ficticia autorizada. El despliegue institucional completo permanece en FINAL. |
-| R04 | Mover físicamente los archivos desde ingreso/procesamiento hacia `failed` o `success`; retirarlos del origen solo mediante una operación recuperable que preserve su contenido. |
+| R04 | Mover físicamente las copias administradas desde ingreso/procesamiento hacia `failed` o `success` mediante operaciones recuperables. El disco original queda fuera de la aplicación y el disco de trabajo es origen de solo lectura: nunca se retiran sus archivos. |
 | R05 | Ingresar documentos desde una carpeta mediante una interfaz amigable con controles de inicio y parada. Definir pausa y cancelación por separado. |
-| R06 | Omitir una nueva ingestión si su código ya está registrado y dejar constancia del motivo. Ejemplos acordados: CAB01.pdf/CAB02.pdf con códigos completos CAB01/CAB02, conservando ceros. |
+| R06 | Evitar la ingestión duplicada por código y registrar el motivo; conservar códigos completos y ceros (CAB01/CAB02). RF-17 amplía la omisión vigente: distinguir código existente con igual SHA-256 de un conflicto con contenido diferente, sin sobrescribir ni eliminar automáticamente. Cambio previsto en F010C. |
 | R07 | Configurar fondo y metadatos según los archivos o lotes, mediante configuración y prompts. La salida debe respetar un esquema validado. |
 | R08 | Administrar usuarios mediante un superusuario de la aplicación y aplicar mínimo privilegio. |
 | R09 | Distinguir permisos para consultar documentos, ver dashboard y reportes, iniciar, pausar, detener, reencolar y eliminar. El backend debe verificar los permisos. |
@@ -27,14 +42,24 @@ Este documento registra requisitos; no acredita funcionalidades implementadas.
 | R18 | F005 consolida motor OpenAI con API key en .env, perfiles versionados, resultados completos y gestión auditada de fallidos. Aprobada el 2026-11-26. Pruebas sintéticas, sin inferencia de pago; el consumidor piloto Linux se verifica en F008. |
 | R19 | Prioridad institucional de personas/autores y distinción de roles. El sentido de la prioridad y la lista concreta están por aclarar. |
 | R20 | Clasificar cartas y subtipos (presentación, Navidad), artículos y otras agrupaciones. Definir el caso con/sin columna de Guatemala y conservar las características documentales pertinentes. |
-| R21 | Consultar referencias identificadas por tipo mediante un índice vectorial para ayudar a clasificar y hallar relaciones. El backend y el corpus deben concretarse. |
-| R22 | Configurar metadatos mediante perfiles/prompts según clase documental y exportar a Excel por los grupos acordados. |
-| R23 | Mostrar confianza alto/medio/bajo con causa de coincidencia clara, ambigua o no encontrada, en resultados, Excel y registro maestro. El cálculo detallado es propuesta de F009. |
+| R21 | Referencias y recuperación vectorial quedan como objetivo futuro de F009, fuera del alcance inicial del prompt maestro. No instalar índices, generar embeddings ni implementar RAG; backend, corpus y autorizaciones se decidirán en su propia entrega. |
+| R22 | Usar inicialmente un perfil general de campos descriptivos configurables; conservar perfiles por fondo ante diferencias institucionales reales. No crear perfiles únicamente por tipo documental. Exportar el inventario conforme a columnas y filtros acordados. |
+| R23 | Identificar prioridad de revisión mediante evidencia, ambigüedades y contradicciones. La escala alto/medio/bajo de F009 sigue propuesta; no declarar porcentajes calibrados ni definir umbrales sin validación y política institucional. |
 | R24 | Mantener un registro maestro de todo lo procesado y su historia, sujeto a permisos, además de los Excel por grupo. |
 | R25 | Comenzar consumo real de OpenAI mediante F008 aprobada: piloto Linux/Docker aislado, primer PDF ficticio y techo USD 5. Confirmar cada prueba económica concreta antes del envío. Las pruebas automáticas siguen sin consumo de pago. |
 | R26 | Usar un perfil archivístico institucional compatible con estándares de descripción, autoridades y relaciones; no basta clasificar visualmente ni añadir un nombre de norma. |
 | R27 | Pasar a los contenedores solo las variables necesarias mediante Compose en ejecución. No copiar .env ni incorporar secretos en imágenes o frontend. |
 | R28 | El responsable aporta la API key con saldo. Nunca añadir fondos, comprar crédito, cambiar facturación ni aceptar suscripciones. Consultar antes de toda acción económica, incluso dentro del techo del piloto. |
+| R29 | Distinguir disco original, disco de trabajo de solo lectura y almacenamiento administrado. La copia inicial del original es un procedimiento institucional externo. |
+| R30 | Explorar orígenes autorizados mediante identificadores y rutas relativas validadas, con navegación bajo demanda y descubrimiento recursivo controlado de PDF. No aceptar rutas arbitrarias ni gestionar dispositivos físicos. |
+| R31 | Presentar preexploración y confirmación de importación sin copias ni IA: conteos, tamaños, códigos, duplicados potenciales y errores según las verificaciones realizadas. SHA-256 confirma contenido durante admisión, no por semejanza de nombre. |
+| R32 | Copiar por documento a almacenamiento administrado con temporal, hash, validación, publicación sin reemplazo y procedencia; importar por lotes recuperables con capacidad acotada y continuidad de admitidos al desconectar el origen. |
+| R33 | Separar UUID, código archivístico, nombre/ruta original, ruta administrada y SHA-256. Revisar formatos y grafía oficial sin perder ceros, sobrescribir documentos ni cambiar unicidad hasta confirmación. |
+| R34 | Incorporar series opcionales por fondo con integridad en PostgreSQL, asignación explícita y corrección autorizada/auditada. Código, fondo, serie, caja, carpeta y número documental proceden de personas o inventario validado, nunca de IA. |
+| R35 | Conservar campos configurables, evidencia y versiones. Evaluar ausencias, aplicabilidad y fechas históricas sin inventar precisión ni reinterpretar resultados previos; palabras clave como lista, con reglas institucionales pendientes. |
+| R36 | Permitir revisar PDF administrados y corregir/completar/aprobar descripciones con autorización e historia propias. Separar propuesta IA y aprobación archivística; reprocesar no sobrescribe aprobaciones y success conserva su significado técnico. |
+| R37 | Consultar inventario por fondo, serie, código y estados; exportar las 18 columnas recibidas más código/fondo, distinguiendo propuesta y aprobación, preservando ceros/fechas y evitando interpretación como fórmulas. La importación de Excel sigue por concretar. |
+| R38 | Separar explorar, importar/admitir y autorizar IA. Seleccionar una carpeta o admitir documentos no autoriza consumo generativo; reutilizar RabbitMQ/Celery sin infraestructura adicional. |
 
 El superusuario de la aplicación no implica permisos de administrador del sistema,
 de Docker o de PostgreSQL. El acceso a documentos y reportes deberá considerar el
@@ -96,7 +121,9 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F007 — Resultados y operación | Consulta y acciones auditadas sobre fallidos incluidas en F005. Dashboard/reportes avanzados posteriores. |
 | F008 — Piloto real (aprobado) | [Entorno aislado](features/F008-ia-real-piloto-proposal.md) verificado en Docker/Linux con simulador y una inferencia real ficticia autorizada, documentada en [F008C](features/F008C-evaluacion-ahorro-tokens.md). Un PDF ficticio inicial, techo USD 5, Compose con variables en ejecución y confirmación económica antes del consumo. |
 | F008D — Comparación e inducción | [Preparación sin consumo](features/F008D-evaluacion-induccion.md): prompt de cartas, perfil v4, selección acotada de PILOT002, reporte puntual privado y manuales de usuario/técnico/inducción. Otra inferencia exige confirmación concreta. |
-| F009 — Clasificación archivística (propuesta) | [Flujo conjunto](features/F009-clasificacion-archivistica-proposal.md): autoridades/prioridad, tipos/subtipos/facetas, referencias vectoriales, confianza, Excel y maestro. |
+| F009 — Antecedente archivístico (propuesta) | [Propuesta histórica](features/F009-clasificacion-archivistica-proposal.md) reordenada por el prompt maestro. Vectores y perfiles por tipo quedan fuera del alcance inicial; conservar decisiones y preguntas todavía pertinentes. |
+| F010 — Diagnóstico y plan incremental | [Primera entrega documental](features/F010-evolucion-incremental.md): arquitectura y flujos contrastados, brechas, línea base, riesgos y secuencia verificable; sin modificar aplicación ni aplicar migraciones. |
+| F010A–F010G — Entregas previstas | Identidad/series/procedencia → exploración → importación recuperable → progresividad y autorización IA → perfil/revisión → inventario/Excel → cierre de integración. Las propuestas de esquema, permisos e infraestructura se concretan antes de su implementación. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 
 La base técnica y F002/F002B/F003/F004A/F004B/F005/F008 están aprobadas. F008 completa

@@ -28,6 +28,13 @@ acordados. Las publicaciones remotas requieren autorización expresa.
 
 ## Documentación
 
+El [diagnóstico y plan incremental F010](docs/features/F010-evolucion-incremental.md)
+organiza la especificación general recibida el 2026-12-01. La primera entrega
+documenta el estado real y la línea base; las siguientes incorporarán series y
+procedencia, exploración, importación, revisión e inventario por separado.
+El perfil inicial será general configurable. RAG, vectores y OpenRouter quedan
+fuera del alcance inicial; F009 se conserva como antecedente propuesto.
+
 Para conocer y enseñar el programa: [manual de usuario](docs/manual-usuario.md),
 [manual técnico](docs/manual-tecnico.md) y [ruta de inducción](docs/induccion.md).
 
@@ -55,7 +62,7 @@ y [consulta breve para Chat](docs/examples/consulta-generativa-ahorro-tokens.txt
 - [Arrancar el piloto sin consumo de IA](docs/pilot-linux.md).
 - [F008B: manual y preparación de la evaluación](docs/features/F008B-manual-evaluacion-ia.md).
 - [ADR: aislamiento y autorización económica](docs/decisions/0011-piloto-linux.md).
-- [F009 propuesta: clasificación archivística, confianza y Excel](docs/features/F009-clasificacion-archivistica-proposal.md).
+- [F009 antecedente propuesto, reordenado por F010: clasificación, confianza y Excel](docs/features/F009-clasificacion-archivistica-proposal.md).
 - [Contrato OpenAPI del piloto F008](docs/api/F008-openapi.json).
 - [Contrato OpenAPI local F005](docs/api/F005-openapi.json).
 - [Contrato de la entrega F003](docs/api/F003-openapi.json).

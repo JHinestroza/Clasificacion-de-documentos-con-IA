@@ -4,14 +4,37 @@ Actualización 2026-11-26: F008 adelanta el piloto aislado Docker/Linux con un P
 ficticio y techo USD 5. Las referencias históricas a FINAL conservan el despliegue
 institucional; la excepción y el bloqueo económico se describen al final.
 
-Actualizado: 2026-11-30. Cerrar cada decisión antes de implementar la feature afectada.
+Actualizado: 2026-12-01. Cerrar cada decisión antes de implementar la feature afectada.
+
+## Próximas decisiones para la evolución incremental
+
+El [diagnóstico F010](features/F010-evolucion-incremental.md) aplica el prompt maestro
+como especificación general. Perfil general configurable, orígenes de solo lectura
+y exclusión inicial de RAG/vectores/OpenRouter son la dirección recibida. F009 y
+ADR 0010 conservan valor como antecedentes propuestos, con ese alcance actualizado.
+
+| Entrega afectada | Decisión y criterio para avanzar |
+| --- | --- |
+| F010A: identidad | Confirmar alcance institucional/fondo/serie del código, formatos reales, grafía y convención nombre→código. Hasta entonces conservar UNIQUE global, normalización vigente e históricos; diseñar datos originales separados. CAB001 y los prefijos variables ya son compatibles. |
+| F010A: series/procedencia | Presentar contrato de tablas/relaciones, FK del mismo fondo y grants mínimos antes de DDL. No asignar series históricas por nombre de directorio ni ampliar UPDATE general de documentos. |
+| F010B–C: orígenes | Definir responsables de autorizar raíces, permisos por acción/fondo, acceso de solo lectura del proceso y montaje Linux. La raíz visible al backend puede estar en otro equipo que el navegador. |
+| F010C–D: importación e IA | Concretar diario de copia/reanudación y confirmación independiente de IA para documentos admitidos. La admisión actual crea trabajo automáticamente; la nueva separación necesita estado y control backend. Medir espacio/backlog antes de fijar límites. |
+| F010E: descripción | Criterios de campos, Fuente, Personaje, roles/prioridad de autoría, fechas históricas, vocabulario y aplicabilidad; no convertir ejemplos simulados en reglas definitivas. |
+| F010E: revisión | Definir permisos de visor/corrección/aprobación, prioridad de revisión e historia de la descripción vigente. success técnico no depende de aprobar cada propuesta; reprocesar no debe sobrescribir aprobaciones. |
+| F010F: inventario/Excel | Definir propuesta/aprobación exportada, posición de código/fondo respecto de las 18 columnas, exceso de tres palabras clave, filtros y permisos. Confirmar si Excel existente es fuente de datos, borrador o salida; no implementar importador universal. |
+| Operación institucional | Retención de copias administradas, respaldo/recuperación, servidor/dispositivos, cifrado y autorización para enviar documentos sensibles al proveedor. No bloquean diagnóstico o pruebas sintéticas. |
+
+El esquema, las acciones y los grants nuevos todavía son propuestas. No se reabren
+las aprobaciones de TLS, CA de Usuario, identidad F003, ingestión F004B, procesamiento
+F005 ni el piloto F008. La aprobación económica concreta sigue siendo nueva para
+cada consumo; no se infiere de esta especificación.
 
 ## Decisiones cerradas
 
 - FastAPI, PostgreSQL, RabbitMQ, Celery y Docker Compose aprobados.
 - Nuevas ramas `feature/nombre-feature` hasta nueva indicación.
 - `success`: procesamiento de metadatos terminado, sin aprobación humana habitual.
-- Los PDF se mueven físicamente a su carpeta de resultado.
+- Las copias administradas se mueven físicamente a su carpeta de resultado; el disco original queda fuera de alcance y el disco de trabajo no se modifica.
 - Eliminar un fallido: retirarlo del reencolamiento conservando PDF e historial,
   registrando quién, cuándo y por qué. No es una autorización de borrado físico.
 - Docker Desktop Linux instalado por el responsable y verificado para F008.
@@ -37,8 +60,10 @@ Actualizado: 2026-11-30. Cerrar cada decisión antes de implementar la feature a
 ## Antes de ingestión, extracción y metadatos
 
 - El primer fondo es UFM; fondos adicionales se administran en el portal.
-- Resuelto en F004B: normalización ASCII/mayúsculas, código global único y SHA-256
-  como advertencia acotada; entregas completas .part → .pdf.
+- Vigente desde F004B: normalización ASCII/mayúsculas, código global único y SHA-256
+  como advertencia acotada; entregas completas .part → .pdf. El prompt maestro pide
+  revisar grafía/formatos y unicidad; la reevaluación está pendiente, sin cambiar
+  restricciones ni valores históricos en esta entrega.
 - Medir páginas habituales/máximas y picos de carga antes de dimensionar producción.
   Límites iniciales de validación aprobados: 5 000 páginas, 30 segundos y 512 MiB.
 - Controles por lote confirmados: finalizar la admisión iniciada al pausar/detener;
