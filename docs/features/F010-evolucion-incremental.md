@@ -299,7 +299,12 @@ Las brechas y criterios futuros de esta ficha no son pruebas aprobadas ni funcio
 
 Fase 1 entrega diagnóstico contrastado, baseline reproducible y secuencia de trabajo.
 No se alteró comportamiento de aplicación ni se cerraron decisiones archivísticas
-por inferencia. Siguiente entrega: preparar contrato concreto F010A con alternativas
-de identidad, asociación administrativa, procedencia y grants; resolver cada decisión
-antes de ejecutar el cambio que dependa de ella. El resto puede avanzar en diseño
-y fixtures reversibles sin esperar criterios descriptivos definitivos.
+por inferencia.
+
+Actualización del 2026-12-01: el [contrato F010A](F010A-identidad-series-procedencia-proposal.md)
+ya está preparado para revisión. Propone identidad de serie y revisiones inmutables
+de catálogo/contexto, además del contrato de procedencia por entrega que se materializa
+en B/C. Las decisiones D01–D06 y la implementación siguen pendientes; no se ha creado
+ni aplicado una migración. D04/D05 preceden al primer DDL administrativo si se conserva
+la identidad vigente. El resto puede avanzar en diseño y fixtures reversibles sin
+esperar criterios descriptivos definitivos.
