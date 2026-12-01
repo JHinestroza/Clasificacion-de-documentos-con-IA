@@ -1,6 +1,15 @@
 # Manual técnico
 
-Actualizado el 2026-11-30. Referencia para mantener la aplicación y preparar una
+## Actualización F010A — 2026-12-01
+
+[Series y contexto administrativo](series-contexto.md) incorpora catálogo por fondo
+e historial de correcciones. Solo el superusuario crea/renombra/desactiva series
+y corrige datos administrativos; la identidad vigente se conserva.
+La implementación se verifica en bases sintéticas. **La base real y el piloto
+no se han migrado**; las funciones nuevas requieren esquema F010A en su entorno.
+Esta actualización no incorpora revisión/aprobación descriptiva ni procedencia externa.
+
+Guía base del 2026-11-30. Referencia para mantener la aplicación y preparar una
 inducción. La operación institucional, datos sensibles y nuevas integraciones
 conservan sus decisiones pendientes. El piloto utiliza únicamente datos ficticios.
 

@@ -31,8 +31,23 @@ def document_code(name: str) -> str:
     return value.upper()
 
 
+def administrative_text(value: object, limit: int, *, optional: bool = False) -> str | None:
+    """Validate supplied administrative text without normalizing official identifiers."""
+    if value is None and optional:
+        return None
+    if (
+        not isinstance(value, str)
+        or not value.strip()
+        or len(value) > limit
+        or not value.isprintable()
+    ):
+        raise IntakeFault("invalid_context")
+    return value
+
+
 def reason_text(reason: str | None) -> str:
     return {
+        "invalid_context": "Los datos administrativos no son válidos.",
         "invalid_name": (
             "El nombre debe contener un código de 1 a 64 letras, números, guion o guion bajo."
         ),

@@ -26,6 +26,12 @@ scoped results/failed actions and exact failed-queue producer grants was approve
 by the user's Continuemos on 2026-11-26, following the concrete proposal in
 `docs/features/F005-procesamiento-ia-proposal.md`. Do not request that approval again.
 Real inference calls and institutional data remain excluded from automated tests.
+F010A D04/D05 were approved on 2026-12-01: additive series/context revisions and exact
+SELECT/INSERT grants, retaining current document identity. Only the application
+superuser may administer series or correct context; these actions are not delegable.
+Implement and test migrations only in synthetic databases for this delivery.
+Applying F010A to the real database is expressly excluded until separately authorized.
+Do not request D04/D05 approval again.
 F008 advances the isolated Linux pilot; F009 remains a proposal. The user supplies a
 prepaid API key. NEVER add funds, purchase credit, alter billing or accept a paid
 subscription. Ask before every economic action; obtain fresh confirmation for the

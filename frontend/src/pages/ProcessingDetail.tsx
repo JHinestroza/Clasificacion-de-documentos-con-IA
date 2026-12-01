@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { useAuth } from "../auth";
+import { DocumentContext } from "./DocumentContext";
 import { useResource } from "../hooks/useResource";
 import type { MetadataValue } from "../api/processing";
 import { Alert, Busy, Modal } from "../components/common";
@@ -150,6 +151,7 @@ export function DocumentModal({
                             {detail.data.pages} páginas · Historial de
                             procesamiento
                         </p>
+                        <DocumentContext key={id} id={id} />
                         <label className="metadata-attempt-choice">
                             Intento
                             <select

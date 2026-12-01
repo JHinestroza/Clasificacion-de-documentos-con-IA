@@ -18,6 +18,7 @@ from document_platform.domain.ingestion.models import (
     CODE,
     IntakeFault,
     Record,
+    administrative_text,
     reason_text,
 )
 
@@ -48,6 +49,8 @@ class IngestionService:
         admin: bool = False,
         fonds_id: UUID | None = None,
         batch_id: UUID | None = None,
+        series_id: UUID | None = None,
+        document_id: UUID | None = None,
         reason: str | None = None,
         resource_id: UUID | None = None,
     ) -> Record | list[Record]:
@@ -72,12 +75,20 @@ class IngestionService:
                         if batch_id
                         else repo.fonds(fonds_id)
                         if fonds_id
+                        else repo.catalog_series(series_id)
+                        if series_id
+                        else repo.document_identity(document_id)
+                        if document_id
                         else None
                     )
-                    if (batch_id or fonds_id) and context is None:
+                    if (batch_id or fonds_id or series_id or document_id) and context is None:
                         raise PermissionDenied("Resource unavailable")
                     if context:
-                        scope = context["fonds_id"] if batch_id else context["id"]
+                        scope = (
+                            context["fonds_id"]
+                            if batch_id or series_id or document_id
+                            else context["id"]
+                        )
                         if not repo.has_access(actor, scope):
                             raise PermissionDenied("Resource unavailable")
                     if reason is not None and not 3 <= len(reason.strip()) <= 500:
@@ -86,6 +97,9 @@ class IngestionService:
                     if action == "fonds.create":
                         assert isinstance(result, dict)
                         scope = result["id"]
+                    elif action == "series.create":
+                        assert isinstance(result, dict)
+                        resource_id = result["id"]
             except IdentityError as exc:
                 error = exc
             except IntakeFault as exc:
@@ -95,7 +109,7 @@ class IngestionService:
                     uuid4(),
                     actor.id if actor else None,
                     action,
-                    resource_id or batch_id or scope,
+                    resource_id or batch_id or series_id or document_id or scope,
                     "denied" if error else "ok",
                     datetime.now(UTC),
                     "Request denied" if error else reason,
@@ -318,4 +332,226 @@ class IngestionService:
             batch_id=batch_id,
         )
         assert isinstance(value, list)
+        return value
+
+    def series(self, token: str, fonds_id: UUID, limit: int = 20, offset: int = 0) -> list[Record]:
+        """List current series, including inactive entries, within the authorized fonds."""
+        self._page(limit, offset)
+        value = self._run(
+            token,
+            "series.list",
+            lambda r, a, c: r.series(fonds_id, limit, offset),
+            permission="documents.read",
+            fonds_id=fonds_id,
+        )
+        assert isinstance(value, list)
+        return value
+
+    def create_series(
+        self, token: str, csrf: str, fonds_id: UUID, name: str, reason: str
+    ) -> Record:
+        def operation(repo: Repository, actor: User, ctx: Record | None) -> Record:
+            assert ctx is not None
+            administrative_text(name, 200)
+            administrative_text(reason, 500)
+            if not ctx["active"]:
+                raise ConflictError("Fonds is inactive")
+            return repo.create_series(fonds_id, name, actor.id, reason)
+
+        value = self._run(
+            token,
+            "series.create",
+            operation,
+            csrf=csrf,
+            admin=True,
+            permission="series.manage",
+            fonds_id=fonds_id,
+            reason=reason,
+        )
+        assert isinstance(value, dict)
+        return value
+
+    @staticmethod
+    def _expected_revision(value: int) -> None:
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise IdentityError("Invalid expected revision")
+
+    def revise_series(
+        self,
+        token: str,
+        csrf: str,
+        series_id: UUID,
+        expected_revision: int,
+        name: str,
+        active: bool,
+        reason: str,
+    ) -> Record:
+        """Append a catalog snapshot, serializing deactivation with context assignments."""
+
+        def operation(repo: Repository, actor: User, ctx: Record | None) -> Record:
+            assert ctx is not None
+            self._expected_revision(expected_revision)
+            administrative_text(name, 200)
+            administrative_text(reason, 500)
+            if not isinstance(active, bool):
+                raise IdentityError("Invalid activity flag")
+            if ctx["revision"] != expected_revision:
+                raise ConflictError("The series changed; reload its current revision")
+            return repo.append_series_revision(
+                series_id,
+                ctx["fonds_id"],
+                expected_revision + 1,
+                name,
+                active,
+                actor.id,
+                reason,
+            )
+
+        value = self._run(
+            token,
+            "series.revise",
+            operation,
+            csrf=csrf,
+            admin=True,
+            permission="series.manage",
+            series_id=series_id,
+            reason=reason,
+        )
+        assert isinstance(value, dict)
+        return value
+
+    def series_revisions(
+        self,
+        token: str,
+        series_id: UUID,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> list[Record]:
+        self._page(limit, offset)
+        value = self._run(
+            token,
+            "series.history",
+            lambda r, a, c: r.series_revisions(series_id, limit, offset),
+            permission="documents.read",
+            series_id=series_id,
+        )
+        assert isinstance(value, list)
+        return value
+
+    @staticmethod
+    def _empty_context(document: Record) -> Record:
+        return {
+            "document_id": document["id"],
+            "fonds_id": document["fonds_id"],
+            "revision": 0,
+            **dict.fromkeys(
+                (
+                    "series_id",
+                    "series_revision",
+                    "series_name",
+                    "series_current_name",
+                    "series_active",
+                    "box_number",
+                    "folder_number",
+                    "folder_name",
+                    "document_number",
+                    "actor_id",
+                    "created_at",
+                    "reason",
+                )
+            ),
+        }
+
+    def context(self, token: str, document_id: UUID) -> Record:
+        """Return current supplied administrative context; historical absence is revision zero."""
+
+        def operation(repo: Repository, actor: User, ctx: Record | None) -> Record:
+            assert ctx is not None
+            return repo.current_context(document_id) or self._empty_context(ctx)
+
+        value = self._run(
+            token,
+            "documents.context.read",
+            operation,
+            permission="documents.read",
+            document_id=document_id,
+        )
+        assert isinstance(value, dict)
+        return value
+
+    def context_revisions(
+        self,
+        token: str,
+        document_id: UUID,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> list[Record]:
+        self._page(limit, offset)
+        value = self._run(
+            token,
+            "documents.context.history",
+            lambda r, a, c: r.context_revisions(document_id, limit, offset),
+            permission="documents.read",
+            document_id=document_id,
+        )
+        assert isinstance(value, list)
+        return value
+
+    def update_context(
+        self,
+        token: str,
+        csrf: str,
+        document_id: UUID,
+        expected_revision: int,
+        values: Record,
+        reason: str,
+    ) -> Record:
+        """Append a complete snapshot without changing document identity, bytes or AI work."""
+
+        def operation(repo: Repository, actor: User, ctx: Record | None) -> Record:
+            assert ctx is not None
+            self._expected_revision(expected_revision)
+            administrative_text(reason, 500)
+            fields = {"box_number", "folder_number", "folder_name", "document_number"}
+            if set(values) != fields | {"series_id"}:
+                raise IdentityError("A complete administrative snapshot is required")
+            for field in fields:
+                administrative_text(
+                    values[field], 255 if field == "folder_name" else 100, optional=True
+                )
+            selected = values["series_id"]
+            if selected is not None and not isinstance(selected, UUID):
+                raise IdentityError("Invalid series")
+            previous = repo.current_context(document_id) or self._empty_context(ctx)
+            if previous["revision"] != expected_revision:
+                raise ConflictError("The context changed; reload its current revision")
+            observed_revision = None
+            if selected is not None:
+                series = repo.catalog_series(selected)
+                if series is None or series["fonds_id"] != ctx["fonds_id"]:
+                    raise PermissionDenied("Resource unavailable")
+                if not series["active"] and previous["series_id"] != selected:
+                    raise ConflictError("The series is inactive")
+                observed_revision = series["revision"]
+            return repo.append_context_revision(
+                document_id,
+                ctx["fonds_id"],
+                expected_revision + 1,
+                values,
+                observed_revision,
+                actor.id,
+                reason,
+            )
+
+        value = self._run(
+            token,
+            "documents.context.update",
+            operation,
+            csrf=csrf,
+            admin=True,
+            permission="documents.context.update",
+            document_id=document_id,
+            reason=reason,
+        )
+        assert isinstance(value, dict)
         return value

@@ -60,6 +60,7 @@ se concreta su revisión; no se reinterpretan documentos históricos.
 | R36 | Permitir revisar PDF administrados y corregir/completar/aprobar descripciones con autorización e historia propias. Separar propuesta IA y aprobación archivística; reprocesar no sobrescribe aprobaciones y success conserva su significado técnico. |
 | R37 | Consultar inventario por fondo, serie, código y estados; exportar las 18 columnas recibidas más código/fondo, distinguiendo propuesta y aprobación, preservando ceros/fechas y evitando interpretación como fórmulas. La importación de Excel sigue por concretar. |
 | R38 | Separar explorar, importar/admitir y autorizar IA. Seleccionar una carpeta o admitir documentos no autoriza consumo generativo; reutilizar RabbitMQ/Celery sin infraestructura adicional. |
+| R39 | F010A D04/D05 aprobadas el 2026-12-01: catálogo e historial administrativo con identidad vigente; solo el superusuario administra series/corrige contexto. Acciones no delegables y grants SELECT/INSERT en tablas nuevas. Migración solo en bases sintéticas; no aplicarla todavía a la real. |
 
 El superusuario de la aplicación no implica permisos de administrador del sistema,
 de Docker o de PostgreSQL. El acceso a documentos y reportes deberá considerar el
@@ -123,7 +124,7 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F008D — Comparación e inducción | [Preparación sin consumo](features/F008D-evaluacion-induccion.md): prompt de cartas, perfil v4, selección acotada de PILOT002, reporte puntual privado y manuales de usuario/técnico/inducción. Otra inferencia exige confirmación concreta. |
 | F009 — Antecedente archivístico (propuesta) | [Propuesta histórica](features/F009-clasificacion-archivistica-proposal.md) reordenada por el prompt maestro. Vectores y perfiles por tipo quedan fuera del alcance inicial; conservar decisiones y preguntas todavía pertinentes. |
 | F010 — Diagnóstico y plan incremental | [Primera entrega documental](features/F010-evolucion-incremental.md): arquitectura y flujos contrastados, brechas, línea base, riesgos y secuencia verificable; sin modificar aplicación ni aplicar migraciones. |
-| F010A — Contrato preparado, implementación pendiente | [Identidad, series y procedencia](features/F010A-identidad-series-procedencia-proposal.md): decisiones D01–D06, tres tablas de catálogo/historia administrativa propuestas y procedencia por entrega para B/C; no se han creado ni aplicado migraciones. |
+| F010A — Series/contexto aprobados | [Implementación](features/F010A-series-contexto-administrativo.md) de D04/D05: tres tablas con historia inmutable, API/React, edición solo del superusuario y migración verificada únicamente en bases sintéticas. La identidad vigente se conserva; la aplicación real y procedencia B/C siguen pendientes. |
 | F010B–F010G — Entregas previstas | Exploración → importación recuperable → progresividad y autorización IA → perfil/revisión → inventario/Excel → cierre de integración. Las propuestas de esquema, permisos e infraestructura se concretan antes de su implementación. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 

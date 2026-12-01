@@ -150,7 +150,13 @@ def initialize_database(settings: DatabaseAdminSettings) -> None:
                     sql.Identifier(table), role_name
                 )
             )
-        for immutable_table in ("fonds", "documents"):
+        for immutable_table in (
+            "fonds",
+            "documents",
+            "series",
+            "series_revisions",
+            "document_context_revisions",
+        ):
             connection.execute(
                 sql.SQL("GRANT SELECT,INSERT ON ingestion.{} TO {}").format(
                     sql.Identifier(immutable_table), role_name

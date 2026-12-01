@@ -1,4 +1,5 @@
 import { ProcessingApi } from "./processing";
+import { ArchivalApi } from "./archival";
 import type {
     AuditEntry,
     Readiness,
@@ -149,6 +150,9 @@ function intakeEvent(value: unknown): IntakeEvent {
 
 /** Same-origin, verified HTTPS only. The browser keeps HttpOnly cookies; no token storage. */
 export class IdentityApi {
+    readonly archival = new ArchivalApi((path, method, body, signal) =>
+        this.request(path, method, body, signal),
+    );
     readonly processing = new ProcessingApi((path, method, body, signal) =>
         this.request(path, method, body, signal),
     );

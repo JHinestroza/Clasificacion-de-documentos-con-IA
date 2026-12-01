@@ -1,18 +1,20 @@
 # F010A — Contrato de identidad documental, series y procedencia
 
-- Fecha: 2026-12-01. Estado: **contrato preparado para decisión; implementación pendiente**.
+- Fecha: 2026-12-01. Estado: **D04/D05 aprobadas e implementadas; aplicación real pendiente**.
 - Rama: `feature/contrato-identidad-series-procedencia`, base `develop e586769`.
 - Continuidad: [diagnóstico F010](F010-evolucion-incremental.md), [requisitos](../requirements.md)
   y [decisiones pendientes](../open-questions.md).
-- Esta ficha propone contratos y aceptación; no acredita una feature funcional terminada.
-- No se han creado ni aplicado migraciones, alterado permisos o ejecutado inferencias.
+- Actualización: el responsable aprobó D04/D05, con edición solo del superusuario
+  e identidad vigente. [Implementación y resultados](F010A-series-contexto-administrativo.md).
+- Se creó 0004 y se prueba únicamente en bases sintéticas. No se ha aplicado a la real
+  ni se ejecutaron inferencias. Orígenes/procedencia B/C conservan su carácter propuesto.
 
 ## Alcance y límites de esta entrega
 
 Definir identidad, asociación de series y datos administrativos, procedencia de futuras
 entregas y una primera ampliación SQL mínima. Presentar alternativas y decisiones
 D01–D06 antes de implementar el diseño que dependa de ellas.
-Los nombres de tablas, propiedades y acciones nuevas son **propuestos**.
+Las tablas/acciones administrativas D04/D05 están aprobadas; el diseño de orígenes B/C sigue propuesto.
 
 Primera implementación prevista: catálogo de series e historial administrativo con tres
 tablas, consultas y comandos autorizados. Orígenes, explorador y copia pertenecen a
@@ -92,7 +94,7 @@ La comprobación previa mejora mensajes, pero PostgreSQL conserva la garantía c
 
 ## Series y contexto administrativo: primera ampliación propuesta
 
-Se proponen **tres tablas** dentro de `ingestion`. Es la misma estrategia de snapshots
+Se implementan **tres tablas** dentro de `ingestion`. Es la misma estrategia de snapshots
 inmutables para catálogo y asignaciones; no un mecanismo universal de versionado.
 
 | Tabla | Campos y restricciones esenciales |
@@ -208,9 +210,9 @@ procesamiento, no endpoints disponibles ni un backend adicional.
 | Operación conceptual | Autorización backend |
 | --- | --- |
 | `GET /fonds/{id}/series` | `documents.read` y ámbito del fondo. |
-| `POST /fonds/{id}/series`; `POST /series/{id}/revisions` | Nueva acción `series.manage` y ámbito; CSRF y versión esperada cuando corresponda. |
+| `POST /fonds/{id}/series`; `POST /series/{id}/revisions` | Solo superusuario; acción reservada `series.manage`, ámbito, CSRF y versión esperada cuando corresponda. |
 | `GET /documents/{id}/context` | `documents.read` y fondo del documento, sin ampliar acceso al PDF/contenido descriptivo. |
-| `PUT /documents/{id}/context` | Nueva acción `documents.context.update` y fondo; CSRF, motivo y versión esperada. |
+| `PUT /documents/{id}/context` | Solo superusuario; acción reservada `documents.context.update` y fondo; CSRF, motivo y versión esperada. |
 
 Ejemplo sintético de comando de contexto; el backend resuelve documento/fondo por URL,
 actor por sesión y versión observada de serie desde el catálogo:
@@ -230,7 +232,7 @@ actor por sesión y versión observada de serie desde el catálogo:
 El comando es snapshot completo: campos opcionales deben estar presentes y pueden
 ser `null`; omisión o campo extra produce error validado, no una actualización parcial
 ambigua. Un `PUT` autorizado inserta revisión; nunca sobrescribe filas anteriores.
-Permisos nuevos requieren responsables D05 y concesión explícita, sin darlos a todos.
+D05 limita estas mutaciones al superusuario; no son acciones delegables a cuentas ordinarias, incluso si un string fue asignado directamente por SQL.
 
 Runtime: `SELECT, INSERT` sobre las tres tablas, sin `UPDATE/DELETE/TRUNCATE/DDL`.
 Actualizar `domain/identity/models.py::PERMISSIONS`, catálogo SQL y aprovisionador
@@ -251,17 +253,19 @@ rutas privadas ni datos de procedencia.
 | D01 | ¿Código único institucional o por fondo? Por serie añade nulos y cambios de clasificación a identidad. | Mantener global provisional. Cambiarla exige decisión y migración coordinada; diferir por serie. No bloquea primeras tablas si se conserva identidad vigente. |
 | D02 | ¿Mayúsculas distinguen identidad? ¿Qué signos, Unicode y longitud son oficiales? Literal y comparación pueden diferir. | Preservar literal separado; comparación ASCII/mayúsculas/64 vigente hasta decisión. Sin nuevas admisiones fuera de regla ni reinterpretación histórica. |
 | D03 | ¿La convención nombre sin extensión de F004B y del ejemplo ACTA se extiende a cada nuevo origen y al inventario general? | Para ACTA, No. Documento ya es código, no número interno ni ordinal nuevo. Confirmar mapeo del inventario general antes de usar `document_number`; puede seguir nulo, sin bloquear catálogo/contexto. |
-| D04 | ¿Aprobar las tres tablas de revisiones, serie opcional del mismo fondo y números textuales, sin backfill? | Recomiendo este modelo; conserva admisión y corrige con historia. Código/fondo/PDF quedan fuera de corrección ordinaria. **Bloquea primer DDL.** |
-| D05 | ¿Quién administra series y corrige contexto? ¿Aprobar acciones y grants concretos? | `series.manage` y `documents.context.update` con ámbito, revisión esperada y auditoría; lectura `documents.read`. Runtime solo SELECT/INSERT. **Bloquea primer DDL/provisionamiento.** |
+| D04 | **Aprobada el 2026-12-01.** Tres tablas, serie opcional del mismo fondo y números textuales, sin backfill. | Implementar y probar únicamente en bases sintéticas. Código/fondo/PDF quedan fuera de correcciones ordinarias; aplicación real pendiente. |
+| D05 | **Aprobada el 2026-12-01: solo superusuario.** Las acciones no se delegan. | Mutación con admin=True, CSRF, versión y auditoría; lectura documents.read + fondo. Runtime solo SELECT/INSERT en tablas nuevas. |
 | D06 | ¿Quién registra/revincula origen y qué evidencia identifica copia/soporte y subárbol autorizado? | Superusuario para binding privado, ámbito antes de listar y evidencia por entrega. **Bloquea F010B/C**, no las tablas de series/contexto. |
 
-Ninguna alternativa de esta tabla se considera aprobada por preparar el contrato.
-Las aprobaciones previas de F003/F004B/F005/F008 no se vuelven a solicitar.
+D04/D05 quedan cerradas con esa restricción y autorización sintética. D01/D02 conservan
+la identidad vigente por indicación del responsable; D03/D06 siguen condicionando las
+futuras funciones afectadas. No volver a solicitar aprobaciones de F003–F008 o D04/D05.
 
 ## Implementación posterior, riesgos y aceptación prevista
 
-Tras D04/D05, preparar una migración aditiva nueva sobre `0003_processing` y actualizar
+La implementación añade `0004_series_context` sobre `0003_processing` y actualiza
 repositorios/puertos/servicios/controladores/UI junto con permisos y guía operativa.
+La prueba sintética no autoriza aplicarla a la base real.
 No alterar `0001–0003` ni ejecutar downgrade destructivo para volver atrás.
 Validar offline y después online en una base sintética TLS, con fixtures históricos.
 Antes de una base real: respaldo verificado y recuperación ensayada; no DROP/reset.
@@ -278,21 +282,18 @@ Agregar claves reservadas sin más al validador global podría invalidar perfile
 históricos. Inventariar compatibilidad y validar nuevas versiones en `save_profile()`,
 con lectura histórica preservada; no reescribir perfiles activos ni salidas antiguas.
 
-Aceptación funcional **pendiente**, previa a integrar implementación:
+Criterios de aceptación para la implementación, con resultados reales en la ficha enlazada:
 serie nula/histórica y mismo fondo por SQL; rechazo de otro fondo; revisiones consecutivas,
 versión obsoleta y correcciones concurrentes; desactivación/renombre sin perder historia;
 códigos/ceros intactos; filtros sobre estado vigente; permisos/CSRF/revocación; runtime
 sin UPDATE/DELETE/DDL; snapshots y auditoría íntegros; cero inferencias en pruebas.
 F010B/C añadirán traversal, symlinks/junctions, homónimos, desconexión y reconciliación.
 
-Esta entrega no ejecuta pruebas funcionales: la línea base F010 es evidencia histórica,
-no ejecución nueva. Se verifican documentalmente enlaces internos, ejemplo JSON sintético,
-referencias de código, caracteres de control, diff y propietarios Usuario.
-La revisión independiente de identidad/procedencia y permisos no encontró bloqueos;
-se precisó la relación de la auditoría con las revisiones.
-Archivo nuevo: esta ficha. Sin cambios de aplicación, esquema ni datos.
+La entrega original del contrato fue documental. La implementación posterior aprobada
+ejecuta pruebas funcionales y de migración sintética; la [ficha de evidencia](F010A-series-contexto-administrativo.md)
+distingue comprobaciones actuales, omisiones y la aplicación real pendiente.
+La línea base F010 conserva su valor histórico.
 
-La consulta previa sobre D04/D05 deriva de [AGENTS.md](../../AGENTS.md), apartado
-Work and Git: “Consult new architecture, security, authentication, database,
-infrastructure or scope decisions.” Se aplica a las nuevas tablas, acciones y grants,
-no a decisiones ya aprobadas. Aquí se entrega el diseño concreto para resolverla.
+La consulta original derivó de [AGENTS.md](../../AGENTS.md), que exige consultar nuevas
+decisiones de base de datos/seguridad. El responsable ya aprobó D04/D05; no se reabre
+esa consulta. Su aplicación a la base real queda expresamente pendiente.

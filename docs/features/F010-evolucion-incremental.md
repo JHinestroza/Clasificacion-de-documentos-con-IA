@@ -301,10 +301,10 @@ Fase 1 entrega diagnóstico contrastado, baseline reproducible y secuencia de tr
 No se alteró comportamiento de aplicación ni se cerraron decisiones archivísticas
 por inferencia.
 
-Actualización del 2026-12-01: el [contrato F010A](F010A-identidad-series-procedencia-proposal.md)
-ya está preparado para revisión. Propone identidad de serie y revisiones inmutables
-de catálogo/contexto, además del contrato de procedencia por entrega que se materializa
-en B/C. Las decisiones D01–D06 y la implementación siguen pendientes; no se ha creado
-ni aplicado una migración. D04/D05 preceden al primer DDL administrativo si se conserva
-la identidad vigente. El resto puede avanzar en diseño y fixtures reversibles sin
+Actualización del 2026-12-01: [D04/D05 del contrato F010A](F010A-identidad-series-procedencia-proposal.md)
+fueron aprobadas conservando identidad y restringiendo las mutaciones al superusuario.
+La [implementación](F010A-series-contexto-administrativo.md) incorpora catálogo/contexto
+con revisiones y migración aplicada únicamente en bases sintéticas para verificarla.
+La aplicación real sigue pendiente; procedencia por entrega y orígenes se materializan
+en B/C con sus decisiones. El resto puede avanzar en diseño y fixtures reversibles sin
 esperar criterios descriptivos definitivos.

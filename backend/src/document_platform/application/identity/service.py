@@ -10,6 +10,7 @@ from uuid import UUID, uuid4
 from document_platform.application.identity.ports import Passwords, Repository, UnitOfWork
 from document_platform.domain.identity.models import (
     PERMISSIONS,
+    SUPERUSER_ONLY_PERMISSIONS,
     TOKEN_PATTERN,
     Audit,
     AuthenticationError,
@@ -339,6 +340,8 @@ class IdentityService:
                 raise PermissionDenied("Self-assignment of permissions is not allowed")
             if not permissions <= PERMISSIONS:
                 raise IdentityError("Unknown permission")
+            if permissions & SUPERUSER_ONLY_PERMISSIONS:
+                raise PermissionDenied("These actions are reserved to superusers")
             if not 3 <= len(reason.strip()) <= 500:
                 raise IdentityError("An administrative reason of 3 to 500 characters is required")
             user = repo.user_by_id(user_id)
@@ -361,7 +364,11 @@ class IdentityService:
         )
 
     def permission_catalog(self, token: str) -> list[str]:
-        return self._run(token, "permissions.list", lambda repo, user, session: sorted(PERMISSIONS))
+        return self._run(
+            token,
+            "permissions.list",
+            lambda repo, user, session: sorted(PERMISSIONS - SUPERUSER_ONLY_PERMISSIONS),
+        )
 
     def list_audit(self, token: str, limit: int = 50, offset: int = 0) -> list[Audit]:
         self._pagination(limit, offset)
