@@ -310,5 +310,7 @@ en B/C con sus decisiones. El resto puede avanzar en diseño y fixtures reversib
 esperar criterios descriptivos definitivos.
 
 F010B cuenta con [contrato de orígenes y preexploración](F010B-origenes-preexploracion-proposal.md):
-D06.1–D06.6 preparados para decisión, todavía sin implementación. Esa entrega documental
-no consulta ni modifica bases de datos ni discos documentales.
+D06.1–D06.6 aprobados expresamente el 2026-12-01. La
+[implementación](F010B-origenes-preexploracion.md) añade navegación/preexploración
+exclusivas del superusuario, verificadas con orígenes/bases sintéticas. No importa,
+consume IA ni migra la base real. La activación de orígenes reales queda pendiente.

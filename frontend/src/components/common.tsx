@@ -111,8 +111,8 @@ export function Modal({
             ref={dialog}
             aria-labelledby="modal-title"
             onCancel={(event) => {
-                if (busy) event.preventDefault();
-                else onClose();
+                event.preventDefault();
+                if (!busy) onClose();
             }}
         >
             <div className="modal-heading">

@@ -7,11 +7,11 @@ from uuid import UUID, uuid4
 
 import psycopg
 import pytest
+from backend.tests.identity.conftest import TEST_PASSWORD, new_environment
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 from pypdf import PdfWriter
 
-from backend.tests.identity.conftest import TEST_PASSWORD, new_environment
 from document_platform.application.processing.ports import Reply
 from document_platform.domain.identity.models import PermissionDenied
 from document_platform.domain.processing.models import ProcessingFault

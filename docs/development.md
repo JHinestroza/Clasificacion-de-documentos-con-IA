@@ -169,3 +169,12 @@ La prueba negativa de PostgreSQL usa un almacén TLS aislado: la CA autorizada e
 Windows no debe convertir una conexión de prueba sin esa CA en un falso positivo.
 La exclusión general de `storage/` conserva excepciones para el código Python del
 adaptador; los datos operativos permanecen ignorados.
+
+## F010B: orígenes y bases sintéticas
+
+D06.1–D06.6 están aprobadas, con gestión/exploración solo del superusuario. La
+[guía de orígenes](origenes-preexploracion.md) documenta fixtures, configuración y
+límites; la [ficha de entrega](features/F010B-origenes-preexploracion.md) registra
+los resultados efectivos. No ejecutar init-db sobre la configuración real ni activar
+orígenes reales para repetir estas pruebas. No arrancar ingreso ni worker/proveedor IA.
+La compilación frontend se deposita en .local, sin reemplazar frontend/dist operativo.

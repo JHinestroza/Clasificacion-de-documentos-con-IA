@@ -95,6 +95,30 @@ class Settings(BaseSettings):
         default_factory=lambda: Path(__file__).resolve().parents[3] / "frontend" / "dist"
     )
     storage_root: Path = Path(".local/documents")
+    # F010B is disabled until an operator provisions an ignored binding allowlist.
+    source_bindings_file: Path | None = Field(default=None, repr=False)
+    source_step_entries: int = Field(default=1000, ge=1, le=10000)
+    source_step_seconds: float = Field(default=2.0, gt=0, le=5.0)
+    source_max_depth: int = Field(default=128, ge=1, le=128)
+    source_preview_bytes: int = Field(default=64 * 1024 * 1024, ge=1024, le=1024**3)
+    source_total_bytes: int = Field(default=512 * 1024 * 1024, ge=1024, le=16 * 1024**3)
+    source_cursor_seconds: int = Field(default=900, ge=1, le=900)
+    source_result_seconds: int = Field(default=86400, ge=1, le=86400)
+    source_max_active: int = Field(default=2, ge=1, le=2)
+
+    @field_validator("source_bindings_file", mode="before")
+    @classmethod
+    def optional_source_registry(cls, value: object) -> object:
+        return None if value == "" else value
+
+    @model_validator(mode="after")
+    def validate_source_limits(self) -> Self:
+        if self.source_total_bytes < self.source_preview_bytes:
+            raise ValueError("Global source metadata budget must cover one preview")
+        if self.source_result_seconds < self.source_cursor_seconds:
+            raise ValueError("Source results must outlive execution cursors")
+        return self
+
     intake_max_pages: int = Field(default=5000, ge=1, le=50000)
     intake_parser_seconds: int = Field(default=30, ge=1, le=120)
     intake_parser_memory_mb: int = Field(default=512, ge=128, le=2048)

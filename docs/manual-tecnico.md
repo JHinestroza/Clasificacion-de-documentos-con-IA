@@ -175,3 +175,10 @@ ADR 0007 recoge React; 0005, cuentas locales; 0006, ingreso; 0009, OpenAI;
 0011, excepción del piloto Linux. ADR 0010 conserva propuesta archivística.
 El nombre histórico de un archivo terminado en proposal no reemplaza su estado
 de aprobación indicado dentro del documento.
+
+## Orígenes y preexploración F010B
+
+D06 está aprobada; [provisionamiento, solo lectura y cuotas](origenes-preexploracion.md).
+Las nuevas tablas y grants se verifican solo en bases sintéticas. La base real no está
+migrada ni tiene orígenes registrados. Un despliegue posterior necesita autorización
+para aplicar esquema/configuración real, sin repetir las decisiones D06 ya aprobadas.

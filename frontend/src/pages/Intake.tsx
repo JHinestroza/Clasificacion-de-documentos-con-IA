@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../auth";
 import { SeriesCatalog } from "./SeriesCatalog";
+import { SourcesModal } from "./Sources";
 import { errorMessage } from "../api/client";
 import type { Fonds, IntakeBatch } from "../api/models";
 import { useResource } from "../hooks/useResource";
@@ -778,6 +779,14 @@ export function IntakePage() {
                                 )}
                             {user?.is_superuser && (
                                 <>
+                                    {active && (
+                                        <button
+                                            className="button"
+                                            onClick={() => setModal("sources")}
+                                        >
+                                            Orígenes y preexploración
+                                        </button>
+                                    )}
                                     <button
                                         className="button"
                                         onClick={() => setModal("create")}
@@ -839,6 +848,13 @@ export function IntakePage() {
                         />
                     )}
                 </>
+            )}
+            {modal === "sources" && active && user?.is_superuser && (
+                <SourcesModal
+                    key={active.id}
+                    fonds={active}
+                    close={() => setModal("")}
+                />
             )}
             {modal === "series" && active && (
                 <SeriesCatalog
