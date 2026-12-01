@@ -11,6 +11,7 @@ import {
     FileText,
 } from "lucide-react";
 import { useAuth } from "../auth";
+import { SeriesCatalog } from "./SeriesCatalog";
 import { errorMessage } from "../api/client";
 import type { Fonds, IntakeBatch } from "../api/models";
 import { useResource } from "../hooks/useResource";
@@ -763,6 +764,18 @@ export function IntakePage() {
                                     {busy ? "Creando lote…" : "Iniciar lote"}
                                 </button>
                             )}
+                            {active &&
+                                (user?.is_superuser ||
+                                    user?.permissions.includes(
+                                        "documents.read",
+                                    )) && (
+                                    <button
+                                        className="button"
+                                        onClick={() => setModal("series")}
+                                    >
+                                        Series del fondo
+                                    </button>
+                                )}
                             {user?.is_superuser && (
                                 <>
                                     <button
@@ -826,6 +839,13 @@ export function IntakePage() {
                         />
                     )}
                 </>
+            )}
+            {modal === "series" && active && (
+                <SeriesCatalog
+                    key={active.id}
+                    fonds={active}
+                    close={() => setModal("")}
+                />
             )}
             {modal === "create" && (
                 <CreateFonds

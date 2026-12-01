@@ -9,6 +9,38 @@ from typing import Any, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Record = dict[str, Any]
+# New profile definitions cannot claim authority over administrative data.
+# Historical Profile parsing remains unchanged for previously saved definitions/results.
+ADMINISTRATIVE_FIELD_KEYS = frozenset(
+    {
+        "series",
+        "serie",
+        "series_id",
+        "series_revision",
+        "series_name",
+        "serie_id",
+        "box_number",
+        "box",
+        "caja",
+        "folder_number",
+        "folder_name",
+        "carpeta",
+        "numero_carpeta",
+        "nombre_carpeta",
+        "document_number",
+        "numero_documento",
+        "no_documento",
+        "source_id",
+        "source_relative_path",
+        "source_fingerprint",
+        "original_name",
+        "relative_path",
+        "sha256",
+        "size_bytes",
+        "document_id",
+        "fonds_id",
+    }
+)
 CAUSES = frozenset(
     {
         "ai_disabled",
@@ -145,6 +177,14 @@ class Profile(BaseModel):
             },
             "required": ["fields", "warnings"],
         }
+
+
+def profile_for_new_version(definition: Record) -> Profile:
+    """Validate new editable profiles without reinterpreting historical definitions."""
+    profile = Profile.model_validate(definition)
+    if any(field.key in ADMINISTRATIVE_FIELD_KEYS for field in profile.fields):
+        raise ProcessingFault("invalid_metadata")
+    return profile
 
 
 def decode_result(text: str) -> Record:

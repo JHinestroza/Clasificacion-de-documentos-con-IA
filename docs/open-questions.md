@@ -13,16 +13,17 @@ como especificación general. Perfil general configurable, orígenes de solo lec
 y exclusión inicial de RAG/vectores/OpenRouter son la dirección recibida. F009 y
 ADR 0010 conservan valor como antecedentes propuestos, con ese alcance actualizado.
 
-El [contrato F010A](features/F010A-identidad-series-procedencia-proposal.md) prepara las
-respuestas técnicas y mantiene D01–D06 pendientes. D04 (modelo de series/contexto)
-y D05 (acciones/ámbitos/grants) son necesarias antes de la primera migración propuesta,
-si se conserva la identidad vigente. D01–D03 se cierran antes de cambiar admisión
-o los datos que dependan de ellas; D06, antes del catálogo/explorador de orígenes B/C.
+El responsable aprobó **D04 y D05** el 2026-12-01: solo el superusuario administra
+series y corrige contexto; conservar identidad vigente y probar migración en una
+base sintética, sin aplicarla aún a la real. [Implementación F010A](features/F010A-series-contexto-administrativo.md).
+D01/D02 siguen compatibles con las reglas actuales para esta entrega. Su eventual
+revisión, D03 del inventario general y D06 de orígenes se concretan antes de las
+funciones que dependan de ellas; no bloquean F010A ni requieren repetir su aprobación.
 
 | Entrega afectada | Decisión y criterio para avanzar |
 | --- | --- |
 | F010A: identidad, D01–D03 | Resolver alcance global/fondo, comparación/grafía y alcance de la convención nombre→código, ya expresada para CAB01/CAB02 y el ejemplo ACTA; concretar No. Documento en el inventario general. Recomendación provisional: clave vigente y literal separado; no inferir grafía histórica ni sanitizar códigos incompatibles. CAB001 y prefijos variables ya son compatibles. |
-| F010A: modelo y permisos, D04–D05 | Decidir tres tablas append-only: identidad de serie, revisiones de serie y contexto administrativo por documento, con FK del mismo fondo y serie opcional. Propuestos series.manage y documents.context.update por fondo; lectura con documents.read. Nuevas tablas solo SELECT/INSERT; sin UPDATE documentos ni asignaciones históricas inferidas. |
+| F010A: D04–D05 cerradas | Tres tablas de identidad/revisiones y FK del mismo fondo; edición exclusivamente del superusuario, no delegable. Lectura documents.read + fondo y SELECT/INSERT SQL nuevos; no UPDATE documentos ni backfill. Aplicación real de la migración pendiente de autorización posterior. |
 | F010B–C: orígenes, D06 | Decidir responsables de registrar/revincular origen y alcance de subárboles por fondo antes de listar. Propuestos binding privado y evidencia por entrega, también repetida/conflictiva; fuente histórica desconocida y huellas externa/administrada separadas. La raíz es accesible al backend. |
 | F010C–D: importación e IA | Concretar diario de copia/reanudación y confirmación independiente de IA para documentos admitidos. La admisión actual crea trabajo automáticamente; la nueva separación necesita estado y control backend. Medir espacio/backlog antes de fijar límites. |
 | F010E: descripción | Criterios de campos, Fuente, Personaje, roles/prioridad de autoría, fechas históricas, vocabulario y aplicabilidad; no convertir ejemplos simulados en reglas definitivas. |
@@ -30,9 +31,10 @@ o los datos que dependan de ellas; D06, antes del catálogo/explorador de oríge
 | F010F: inventario/Excel | Definir propuesta/aprobación exportada, posición de código/fondo respecto de las 18 columnas, exceso de tres palabras clave, filtros y permisos. Confirmar si Excel existente es fuente de datos, borrador o salida; no implementar importador universal. |
 | Operación institucional | Retención de copias administradas, respaldo/recuperación, servidor/dispositivos, cifrado y autorización para enviar documentos sensibles al proveedor. No bloquean diagnóstico o pruebas sintéticas. |
 
-El esquema, las acciones y los grants nuevos todavía son propuestas. No se reabren
-las aprobaciones de TLS, CA de Usuario, identidad F003, ingestión F004B, procesamiento
-F005 ni el piloto F008. La aprobación económica concreta sigue siendo nueva para
+El esquema/acciones/grants F010A están aprobados con esa restricción de superusuario
+y prueba sintética; los diseños de orígenes/importación y su alcance siguen pendientes.
+No se reabren las aprobaciones de TLS, CA de Usuario, identidad F003, ingestión F004B,
+procesamiento F005 ni el piloto F008. La aprobación económica concreta sigue siendo nueva para
 cada consumo; no se infiere de esta especificación.
 
 ## Decisiones cerradas

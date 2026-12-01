@@ -77,6 +77,120 @@ class IngestionRepository(IdentityRepository):
                 (user_id, fonds_id),
             )
 
+    def catalog_series(self, series_id: UUID) -> Record | None:
+        return self.connection.execute(
+            """SELECT s.id,s.fonds_id,r.revision,r.name,r.active,r.actor_id,r.created_at,r.reason
+            FROM ingestion.series s JOIN LATERAL (
+                SELECT * FROM ingestion.series_revisions WHERE series_id=s.id
+                ORDER BY revision DESC LIMIT 1) r ON true WHERE s.id=%s""",
+            (series_id,),
+        ).fetchone()
+
+    def series(self, fonds_id: UUID, limit: int, offset: int) -> list[Record]:
+        return self.connection.execute(
+            """SELECT s.id,s.fonds_id,r.revision,r.name,r.active,r.actor_id,r.created_at,r.reason
+            FROM ingestion.series s JOIN LATERAL (
+                SELECT * FROM ingestion.series_revisions WHERE series_id=s.id
+                ORDER BY revision DESC LIMIT 1) r ON true
+            WHERE s.fonds_id=%s ORDER BY r.name,s.id LIMIT %s OFFSET %s""",
+            (fonds_id, limit, offset),
+        ).fetchall()
+
+    def series_revisions(self, series_id: UUID, limit: int, offset: int) -> list[Record]:
+        return self.connection.execute(
+            """SELECT series_id AS id,fonds_id,revision,name,active,actor_id,created_at,reason
+            FROM ingestion.series_revisions WHERE series_id=%s
+            ORDER BY revision DESC LIMIT %s OFFSET %s""",
+            (series_id, limit, offset),
+        ).fetchall()
+
+    def create_series(self, fonds_id: UUID, name: str, actor: UUID, reason: str) -> Record:
+        series_id = uuid4()
+        self.connection.execute(
+            "INSERT INTO ingestion.series(id,fonds_id) VALUES(%s,%s)",
+            (series_id, fonds_id),
+        )
+        return self.append_series_revision(series_id, fonds_id, 1, name, True, actor, reason)
+
+    def append_series_revision(
+        self,
+        series_id: UUID,
+        fonds_id: UUID,
+        revision: int,
+        name: str,
+        active: bool,
+        actor: UUID,
+        reason: str,
+    ) -> Record:
+        row = self.connection.execute(
+            """INSERT INTO ingestion.series_revisions(
+                series_id,fonds_id,revision,name,active,actor_id,reason)
+            VALUES(%s,%s,%s,%s,%s,%s,%s)
+            RETURNING series_id AS id,fonds_id,revision,name,active,actor_id,created_at,reason""",
+            (series_id, fonds_id, revision, name, active, actor, reason),
+        ).fetchone()
+        assert row is not None
+        return row
+
+    def document_identity(self, document_id: UUID) -> Record | None:
+        return self.connection.execute(
+            "SELECT id,fonds_id FROM ingestion.documents WHERE id=%s",
+            (document_id,),
+        ).fetchone()
+
+    def current_context(self, document_id: UUID) -> Record | None:
+        rows = self.context_revisions(document_id, 1, 0)
+        return rows[0] if rows else None
+
+    def context_revisions(self, document_id: UUID, limit: int, offset: int) -> list[Record]:
+        return self.connection.execute(
+            """SELECT c.document_id,c.fonds_id,c.revision,c.series_id,c.series_revision,
+                observed.name AS series_name,latest_series.name AS series_current_name,
+                latest_series.active AS series_active,c.box_number,c.folder_number,c.folder_name,
+                c.document_number,c.actor_id,c.created_at,c.reason
+            FROM ingestion.document_context_revisions c
+            LEFT JOIN ingestion.series_revisions observed
+                ON observed.series_id=c.series_id AND observed.revision=c.series_revision
+            LEFT JOIN LATERAL (
+                SELECT name,active FROM ingestion.series_revisions WHERE series_id=c.series_id
+                ORDER BY revision DESC LIMIT 1) latest_series ON true
+            WHERE c.document_id=%s ORDER BY c.revision DESC LIMIT %s OFFSET %s""",
+            (document_id, limit, offset),
+        ).fetchall()
+
+    def append_context_revision(
+        self,
+        document_id: UUID,
+        fonds_id: UUID,
+        revision: int,
+        values: Record,
+        series_revision: int | None,
+        actor: UUID,
+        reason: str,
+    ) -> Record:
+        self.connection.execute(
+            """INSERT INTO ingestion.document_context_revisions(
+                document_id,fonds_id,revision,series_id,series_revision,box_number,
+                folder_number,folder_name,document_number,actor_id,reason)
+            VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+            (
+                document_id,
+                fonds_id,
+                revision,
+                values["series_id"],
+                series_revision,
+                values["box_number"],
+                values["folder_number"],
+                values["folder_name"],
+                values["document_number"],
+                actor,
+                reason,
+            ),
+        )
+        row = self.current_context(document_id)
+        assert row is not None
+        return row
+
     def batches(self, fonds_id: UUID, limit: int, offset: int) -> list[Record]:
         return self.connection.execute(
             (

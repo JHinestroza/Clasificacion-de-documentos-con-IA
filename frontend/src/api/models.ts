@@ -34,6 +34,14 @@ export const permissionLabels: Record<string, string> = {
     "audit.read": "Consultar auditoría",
 };
 export const actionLabels: Record<string, string> = {
+    "series.create": "Creación de serie",
+    "series.list": "Consulta de series",
+    "series.history": "Consulta del historial de serie",
+    "documents.context.read": "Consulta del contexto administrativo",
+    "documents.context.history": "Consulta del historial administrativo",
+    "series.revise": "Cambio de serie",
+    "series.manage": "Administración de series",
+    "documents.context.update": "Corrección de contexto administrativo",
     "auth.login": "Inicio de sesión",
     "auth.logout": "Cierre de sesión",
     "auth.me": "Consulta de sesión",

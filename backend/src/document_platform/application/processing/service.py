@@ -10,7 +10,11 @@ from document_platform.application.identity.service import IdentityService
 from document_platform.application.processing.ports import Repository, UnitOfWork
 from document_platform.config import Settings
 from document_platform.domain.identity.models import Audit, IdentityError, PermissionDenied, User
-from document_platform.domain.processing.models import ProcessingFault, Profile, Record
+from document_platform.domain.processing.models import (
+    ProcessingFault,
+    Record,
+    profile_for_new_version,
+)
 
 Operation = Callable[[Repository, User, Record | None], Record | list[Record]]
 
@@ -150,7 +154,7 @@ class ProcessingService:
             token,
             "profile.created",
             lambda repo, actor, ctx: repo.save_profile(
-                fonds_id, actor.id, Profile.model_validate(definition)
+                fonds_id, actor.id, profile_for_new_version(definition)
             ),
             csrf=csrf,
             admin=True,

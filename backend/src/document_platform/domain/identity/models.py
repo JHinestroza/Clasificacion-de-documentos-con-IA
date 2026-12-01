@@ -7,7 +7,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from uuid import UUID
 
-PERMISSIONS = frozenset(
+# Reserved actions are auditable/catalogued but cannot be delegated to local accounts.
+SUPERUSER_ONLY_PERMISSIONS = frozenset({"series.manage", "documents.context.update"})
+PERMISSIONS = SUPERUSER_ONLY_PERMISSIONS | frozenset(
     {
         "documents.read",
         "documents.content.read",

@@ -39,12 +39,25 @@ backend independiente de IA para esa futura importación. El worker usa la copia
 administrada; desconectar un origen externo después de una copia correcta no debería
 ser una dependencia del procesamiento, pero esa importación aún debe implementarse.
 
-No hay series relacionales, visor PDF ni corrección/aprobación archivística o
-exportador Excel operativos. El perfil general por fondo, su definición JSONB y
+F010A incorpora series relacionales y revisiones de contexto administrativo, con
+migración probada en bases sintéticas y aplicación real pendiente.
+No hay todavía visor PDF, corrección/aprobación descriptiva ni exportador Excel
+operativos. El perfil general por fondo, su definición JSONB y
 la validación de resultados ya existen y se reutilizan. Las propuestas de F009 de
 perfiles por tipo e índices vectoriales quedan diferidas. Nuevos contratos,
 migraciones y permisos se concretarán por entrega; no se alteran los históricos
 ni el significado de success.
+
+## Series y contexto administrativo F010A
+
+[Implementación y evidencia](features/F010A-series-contexto-administrativo.md):
+tres tablas append-only en ingestion, FK del mismo fondo, versiones esperadas y
+auditoría transaccional. Solo el superusuario muta catálogo/contexto; la lectura usa
+documents.read + fondo sin ampliar el permiso de contenido. La identidad admitida
+permanece inmutable y no se crean trabajos IA por corregir contexto.
+Las versiones antiguas de perfiles/resultados siguen legibles; las nuevas
+configuraciones no pueden declarar campos administrativos como autoridad IA.
+La base real no se ha migrado. [Modelo, uso y SQL](series-contexto.md).
 
 ## Responsabilidades
 

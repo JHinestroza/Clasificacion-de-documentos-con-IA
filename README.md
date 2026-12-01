@@ -37,7 +37,10 @@ fuera del alcance inicial; F009 se conserva como antecedente propuesto.
 
 El [contrato F010A](docs/features/F010A-identidad-series-procedencia-proposal.md)
 concreta identidad, series e historia administrativa y procedencia por entrega.
-Incluye decisiones D01–D06 antes de migrar; su diseño y permisos siguen propuestos.
+D04/D05 están aprobadas, con edición solo del superusuario e identidad vigente.
+La [implementación F010A](docs/features/F010A-series-contexto-administrativo.md) incorpora
+catálogo/contexto con revisiones; [uso y verificación](docs/series-contexto.md).
+La migración se prueba en bases sintéticas; su aplicación real queda pendiente.
 
 Para conocer y enseñar el programa: [manual de usuario](docs/manual-usuario.md),
 [manual técnico](docs/manual-tecnico.md) y [ruta de inducción](docs/induccion.md).

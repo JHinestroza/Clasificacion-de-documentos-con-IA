@@ -101,6 +101,18 @@ El worker comparte ajustes, sin necesitar la clave privada API. Celery acepta JS
 resultados, eventos y control remoto permanecen deshabilitados. No iniciar Celery
 worker en Windows: su ejecución soportada se verificará en Linux mediante F008.
 
+## F010A: verificación aislada antes de aplicación real
+
+D04/D05 están aprobadas; la migración 0004 y los nuevos grants se prueban únicamente
+en bases sintéticas. No ejecutar init-db contra la configuración real para aplicar
+F010A en esta entrega. [Comandos seguros y consultas](series-contexto.md).
+Los tests crean nombres document_platform_test_<uuid> y conservan esas bases.
+La compilación de comprobación puede usar una salida aislada:
+
+~~~powershell
+npm.cmd --prefix frontend run build -- --outDir ../.local/test-runs/f010a-web-build
+~~~
+
 ## Comprobaciones
 
 Desde la raíz, con Usuario:
