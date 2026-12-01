@@ -150,16 +150,70 @@ def initialize_database(settings: DatabaseAdminSettings) -> None:
                     sql.Identifier(table), role_name
                 )
             )
-        for immutable_table in (
+        for insert_table in (
             "fonds",
             "documents",
             "series",
             "series_revisions",
             "document_context_revisions",
+            "sources",
+            "source_scopes",
+            "source_admin_events",
+            "source_previews",
+            "source_observations",
         ):
             connection.execute(
                 sql.SQL("GRANT SELECT,INSERT ON ingestion.{} TO {}").format(
-                    sql.Identifier(immutable_table), role_name
+                    sql.Identifier(insert_table), role_name
+                )
+            )
+        # F010B may update only live configuration/counters, never history or admitted identity.
+        for source_table, columns in (
+            (
+                "sources",
+                (
+                    "label",
+                    "binding_ref",
+                    "binding_revision",
+                    "binding_fingerprint",
+                    "revision",
+                    "active",
+                    "actor_id",
+                    "updated_at",
+                ),
+            ),
+            (
+                "source_scopes",
+                (
+                    "label",
+                    "prefix_components",
+                    "code_convention",
+                    "revision",
+                    "active",
+                    "actor_id",
+                    "updated_at",
+                ),
+            ),
+            (
+                "source_previews",
+                (
+                    "state",
+                    "reason",
+                    "counters",
+                    "metadata_bytes",
+                    "observation_bytes",
+                    "step",
+                    "execution_expires_at",
+                    "scan_finished",
+                    "coverage",
+                ),
+            ),
+        ):
+            connection.execute(
+                sql.SQL("GRANT UPDATE({}) ON ingestion.{} TO {}").format(
+                    sql.SQL(",").join(map(sql.Identifier, columns)),
+                    sql.Identifier(source_table),
+                    role_name,
                 )
             )
         connection.execute(

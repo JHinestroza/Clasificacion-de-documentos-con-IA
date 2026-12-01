@@ -15,7 +15,7 @@ La dirección actual prioriza un perfil general configurable y conserva las
 diferencias por fondo cuando estén justificadas. Las propuestas anteriores de
 perfiles por tipo/subtipo y recuperación vectorial de F009 no guían el alcance
 inicial. No se ha aprobado un backend vectorial. El esquema y las acciones F010A
-están aprobados con las restricciones registradas; los de F010B/D06 siguen propuestos.
+y F010B/D06 están aprobados con las restricciones de superusuario y prueba sintética registradas.
 La unicidad global y normalización de códigos F004B permanecen operativas mientras
 se concreta su revisión; no se reinterpretan documentos históricos.
 
@@ -62,6 +62,7 @@ se concreta su revisión; no se reinterpretan documentos históricos.
 | R37 | Consultar inventario por fondo, serie, código y estados; exportar las 18 columnas recibidas más código/fondo, distinguiendo propuesta y aprobación, preservando ceros/fechas y evitando interpretación como fórmulas. La importación de Excel sigue por concretar. |
 | R38 | Separar explorar, importar/admitir y autorizar IA. Seleccionar una carpeta o admitir documentos no autoriza consumo generativo; reutilizar RabbitMQ/Celery sin infraestructura adicional. |
 | R39 | F010A D04/D05 aprobadas el 2026-12-01: catálogo e historial administrativo con identidad vigente; solo el superusuario administra series/corrige contexto. Acciones no delegables y grants SELECT/INSERT en tablas nuevas. Migración solo en bases sintéticas; no aplicarla todavía a la real. |
+| R40 | F010B D06.1–D06.6 aprobadas el 2026-12-01: binding privado de origen local de solo lectura, scopes virtuales, navegación y preexploración de metadatos acotadas, sin lectura PDF/importación/IA. Solo superusuario; probar exclusivamente orígenes/bases sintéticas y mantener la base real sin cambios. |
 
 El superusuario de la aplicación no implica permisos de administrador del sistema,
 de Docker o de PostgreSQL. El acceso a documentos y reportes deberá considerar el
@@ -126,7 +127,7 @@ alcance autorizado, por ejemplo por fondo, además del permiso de ejecutar una a
 | F009 — Antecedente archivístico (propuesta) | [Propuesta histórica](features/F009-clasificacion-archivistica-proposal.md) reordenada por el prompt maestro. Vectores y perfiles por tipo quedan fuera del alcance inicial; conservar decisiones y preguntas todavía pertinentes. |
 | F010 — Diagnóstico y plan incremental | [Primera entrega documental](features/F010-evolucion-incremental.md): arquitectura y flujos contrastados, brechas, línea base, riesgos y secuencia verificable; sin modificar aplicación ni aplicar migraciones. |
 | F010A — Series/contexto aprobados | [Implementación](features/F010A-series-contexto-administrativo.md) de D04/D05: tres tablas con historia inmutable, API/React, edición solo del superusuario y migración verificada únicamente en bases sintéticas. La identidad vigente se conserva; la aplicación real y procedencia B/C siguen pendientes. |
-| F010B — Contrato preparado, implementación pendiente | [Orígenes, navegación y preexploración segura](features/F010B-origenes-preexploracion-proposal.md): D06.1–D06.6 pendientes, raíces virtuales por fondo/subárbol, metadatos observados y cobertura explícita; ninguna migración o cambio de aplicación en esta entrega documental. |
+| F010B — Orígenes/preexploración aprobados | [Implementación](features/F010B-origenes-preexploracion.md) de D06.1–D06.6: catálogo privado, navegación y spool de metadatos por scope, solo superusuario; fuentes/bases sintéticas, sin importación ni IA. Aplicación real pendiente. |
 | F010C–F010G — Entregas previstas | Importación recuperable → progresividad y autorización IA → perfil/revisión → inventario/Excel → cierre de integración. Las propuestas de esquema, permisos e infraestructura se concretan antes de su implementación. |
 | Final — Despliegue Linux | Docker/Compose, servicios PostgreSQL/RabbitMQ reales, workers Linux, cifrado de almacenamiento, integración, reinicios y evidencia de ejecución completa. |
 

@@ -1,12 +1,14 @@
 # F010B — Contrato de orígenes autorizados y preexploración segura
 
-- Fecha: 2026-12-01. Estado: **contrato preparado para decisión; no implementado**.
+- Fecha: 2026-12-01. Estado: **D06.1–D06.6 aprobadas expresamente; implementación y pruebas sintéticas en F010B**.
 - Rama: `feature/contrato-origenes-preexploracion`, desde `develop 985f451`.
 - Continuidad: [F010](F010-evolucion-incremental.md), [contrato F010A](F010A-identidad-series-procedencia-proposal.md)
   e [implementación F010A](F010A-series-contexto-administrativo.md).
-- D06.1–D06.6 permanecen **pendientes**. Diseños y cifras siguientes son propuestas.
-- Esta entrega no cambia runtime, crea migraciones, conecta a PostgreSQL/RabbitMQ,
-  consulta discos documentales, lee secretos ni consume IA. La base real queda sin cambios.
+- El responsable aprobó las recomendaciones e indicó acceso inicial exclusivo del superusuario,
+  pruebas con orígenes/bases sintéticas, sin importación ni IA y base real sin cambios.
+- El texto siguiente conserva el contrato presentado; su implementación y evidencia se
+  registran en [F010B implementada](F010B-origenes-preexploracion.md). La entrega documental
+  original no ejecutó conexiones ni migraciones. No confundir su evidencia con las pruebas nuevas.
 
 ## Alcance y frontera con ingestión
 
@@ -303,7 +305,7 @@ Grants futuros por tabla/columna y operación aprobada; adaptar las listas de
 No ampliar grants de documentos/historia ni broker, ni crear todavía copia,
 item_origins, documentos o trabajos de C.
 
-## Decisiones D06 pendientes
+## Decisiones D06 aprobadas el 2026-12-01
 
 | ID | Decisión y alternativas | Recomendación y dependencia |
 | --- | --- | --- |
@@ -325,7 +327,7 @@ de seguridad, base de datos e infraestructura: D06 presenta esos cambios antes d
 implementarlos. No autoriza modificar la base real; migraciones posteriores se
 verificarán primero en sintético.
 
-## Aceptación futura y cierre documental
+## Criterios de aceptación y evidencia documental original
 
 Probar scopes antes de listar; ancestros/hermanos invisibles; sesión/cursor ajenos o
 revocados; cambio de binding; Unicode/nombres no soportados; symlink/junction/reparse,
@@ -343,4 +345,4 @@ caracteres de control y diff; propietarios Usuario comprobados en el cierre.
 La revisión independiente de ámbitos y almacenamiento resolvió las precisiones sobre
 caducidades, cuotas y paginación; no quedan hallazgos documentales pendientes.
 No se ejecutaron pruebas funcionales, migraciones, exploraciones reales ni conexiones BD.
-Los criterios de aceptación anteriores siguen pendientes de implementación.
+El resultado actual de esos criterios se registra en la ficha de implementación, sin alterar la evidencia histórica de este contrato.

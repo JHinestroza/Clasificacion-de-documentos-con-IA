@@ -34,7 +34,8 @@ a la misma aplicación modular.
 
 Actualmente los lotes parten de incoming administrado por fondo y su descubrimiento
 es plano. La admisión crea documento, trabajo y outbox; todavía no existe un origen
-externo autorizado con exploración/importación persistente, ni un consentimiento
+externo operativo ni importación persistente. F010B añade exploración/preexploración
+de metadatos verificada únicamente con fuentes/bases sintéticas. No existe un consentimiento
 backend independiente de IA para esa futura importación. El worker usa la copia
 administrada; desconectar un origen externo después de una copia correcta no debería
 ser una dependencia del procesamiento, pero esa importación aún debe implementarse.
@@ -59,12 +60,35 @@ Las versiones antiguas de perfiles/resultados siguen legibles; las nuevas
 configuraciones no pueden declarar campos administrativos como autoridad IA.
 La base real no se ha migrado. [Modelo, uso y SQL](series-contexto.md).
 
+## Orígenes y preexploración F010B
+
+[Implementación y evidencia](features/F010B-origenes-preexploracion.md). La API compone
+un SourceService por proceso, con repositorio SQL privado y adaptador de disco de solo
+lectura. No reutiliza el runner de ingreso ni dispone de puerto de proveedor IA.
+El operador provisiona un binding privado; el superusuario registra origen y scopes.
+Cada scope expone una raíz virtual del mismo fondo. El cliente envía componentes JSON,
+nunca una ruta absoluta. Las dos acciones sources.manage/explore no son delegables.
+
+El recorrido usa handles relativos y atributos. Las syscalls son cooperativas: 2 s
+es presupuesto entre llamadas, no timeout garantizado de un disco bloqueado. PostgreSQL
+conserva selecciones/observaciones privadas con cuotas; los iteradores y cursores viven
+en una instancia API. Tras reinicio se interrumpe la ejecución, sin intentar reanudar
+un snapshot inexistente. La lectura conserva hasta 24 h desde creación y nunca admite
+acceso de otro actor. No desplegar varias instancias API para este mecanismo.
+
+Autorización/revisiones antes y después del I/O; ningún bloqueo SQL durante el acceso
+al disco. Cambio de scope/binding o revocación invalida cursores. Los nombres y motivos
+libres no pasan a auditoría general. No hay borrado automático del spool: expiración
+no libera cuota; bytes JSON contabilizados no son un límite físico de índices/WAL.
+La allowlist inicial está deshabilitada y la base real sigue sin 0004/0005.
+[Provisionamiento y límites](origenes-preexploracion.md).
+
 ## Responsabilidades
 
 | Módulo | Responsabilidad |
 | --- | --- |
 | `__main__.py`, `main.py` | Componer y arrancar HTTPS sin proxy de confianza ni credenciales administrativas. |
-| `identity_runtime.py`, `ingestion_runtime.py` | Composición de identidad/ingreso; CLI de operación y depósito. |
+| `identity_runtime.py`, `ingestion_runtime.py`, `source_runtime.py` | Composición de identidad/ingreso/orígenes; CLI de operación y depósito. |
 | `config.py` | Ajustes validados y `.env` literal con errores sin secretos. |
 | `api/` | Contratos HTTP, cookies, Origin/CSRF y errores públicos; sin decisiones de negocio. |
 | `domain/`, `application/` | Identidad, reglas, permisos/ámbitos, lotes y orquestación mediante puertos. |

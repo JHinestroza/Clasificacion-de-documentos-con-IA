@@ -424,3 +424,59 @@
 .archival-reference {
     overflow-wrap: anywhere;
 }
+
+/* Authorized roots use relative labels and bounded result pages. */
+.source-relative {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.source-selection {
+    margin: 1rem 0;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+}
+.source-notice {
+    padding: 0.75rem;
+    background: var(--soft);
+    border-left: 3px solid var(--brand);
+}
+.source-counts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.7rem;
+    margin: 1rem 0;
+}
+.source-counts div {
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+}
+.source-counts dt {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+.source-counts dd {
+    margin: 0.35rem 0 0;
+    font-weight: 700;
+}
+.source-observations {
+    list-style: none;
+    padding: 0;
+}
+.source-observations li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+.source-observations p {
+    margin: 0.35rem 0;
+}
+.source-folder {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+.source-preview {
+    margin-top: 1.2rem;
+}

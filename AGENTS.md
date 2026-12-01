@@ -32,6 +32,12 @@ superuser may administer series or correct context; these actions are not delega
 Implement and test migrations only in synthetic databases for this delivery.
 Applying F010A to the real database is expressly excluded until separately authorized.
 Do not request D04/D05 approval again.
+F010B D06.1-D06.6 were approved on 2026-12-01: authorized local read-only bindings,
+virtual scopes, bounded navigation and metadata-only previews. Only the application
+superuser may manage or explore sources; both actions are not delegable. Implement
+and test the additive migration with synthetic origins/databases only. Keep the real
+database/configuration unchanged. No import/admission, PDF content reads or AI calls
+are authorized by F010B. Do not request D06 approval again.
 F008 advances the isolated Linux pilot; F009 remains a proposal. The user supplies a
 prepaid API key. NEVER add funds, purchase credit, alter billing or accept a paid
 subscription. Ask before every economic action; obtain fresh confirmation for the

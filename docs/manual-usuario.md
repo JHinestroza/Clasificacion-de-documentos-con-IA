@@ -164,3 +164,17 @@ económicas siempre requieren confirmación concreta.
 Si solo se ve estado, revisar el permiso documents.content.read y el fondo.
 Si no aparece un PDF, comprobar el fondo, la extensión final y que se inició un
 lote posterior a la entrega. Para diagnóstico técnico usar [el manual técnico](manual-tecnico.md).
+
+## Orígenes y preexploración F010B
+
+Cuando el entorno tenga el esquema nuevo y orígenes autorizados, el superusuario puede
+abrir **Orígenes y preexploración** desde Ingreso. La navegación permanece dentro del
+subárbol del fondo. **Preexplorar** crea una selección; cada continuación procesa un
+paso de atributos. Consultar cobertura, exclusiones y causa de parada, además de los
+conteos. Un candidato con extensión PDF aún no está validado ni importado.
+
+Los códigos y duplicados solo se comparan si se confirmó la convención del nombre;
+**no comprobado** no equivale a cero duplicados. Cancelar conserva las observaciones
+obtenidas durante su plazo de consulta. Cerrar la ventana intenta cancelar el recorrido
+activo. No existe confirmación de importación o envío IA en esta pantalla.
+[Uso detallado y límites](origenes-preexploracion.md). La base real sigue sin activar F010B.
